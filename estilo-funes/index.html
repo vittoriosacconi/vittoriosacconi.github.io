@@ -164,6 +164,29 @@ footer{background:var(--ink);color:#9a9086;font-size:12px;text-align:center;padd
 .price{margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-size:13px;color:var(--mute);line-height:1.5}
 .price b{display:block;font-family:var(--serif);font-weight:400;font-size:30px;color:var(--ink)}
 @media(max-width:860px){.steps4{width:94vw;gap:8px}.steps4 div{min-height:110px;padding:14px}.steps4 b{font-size:30px}.steps4 strong{font-size:17px}.sw{width:30px;height:30px}}
+
+.more{padding:14vh clamp(20px,6vw,96px) 6vh;max-width:1360px;margin:0 auto}
+.more .tag,.revs .tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--g);margin-bottom:14px}
+.more h2,.revs h2{font-size:clamp(42px,5.4vw,86px);line-height:.95;margin-bottom:36px}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mc{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line)}
+.mc .ph{aspect-ratio:4/3;position:relative;overflow:hidden;background:var(--bg2);cursor:zoom-in}
+.mc .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.mc .ph span{position:absolute;left:12px;bottom:12px;background:rgba(251,247,240,.92);font-size:11.5px;font-weight:700;padding:6px 10px;border-radius:999px}
+.mc .ic{aspect-ratio:4/3;display:grid;place-items:center;background:var(--bg2)}
+.mc .ic svg{width:96px;height:96px}
+.mc .tx{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.mc h3{font-size:30px;line-height:1}
+.mc p{font-size:14.5px;line-height:1.55;color:#5a524a;flex:1}
+.mc a{align-self:flex-start;margin-top:6px;font-size:13.5px;font-weight:700;color:var(--g);border-bottom:1.5px solid currentColor;padding-bottom:2px}
+.revs{padding:6vh clamp(20px,6vw,96px) 16vh;max-width:1360px;margin:0 auto;display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:center}
+.revs .big{font-family:var(--serif);font-size:96px;line-height:1}
+.revs .big small{font-family:"Work Sans";font-size:15px;color:var(--mute);margin-left:8px}
+.revs p{font-size:15.5px;line-height:1.6;color:#5a524a;margin:14px 0 22px;max-width:460px}
+.revs .btns{display:flex;gap:10px;flex-wrap:wrap}
+.revs .pill.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.revs iframe{width:100%;aspect-ratio:4/3;border:0;border-radius:20px;background:var(--bg2)}
+@media (max-width:860px){.mgrid{grid-template-columns:1fr}.mc .ic{aspect-ratio:3/1}.mc .ic svg{width:64px;height:64px}.revs{grid-template-columns:1fr}.revs .big{font-size:72px}}
 </style>
 </head>
 <body>
@@ -237,6 +260,26 @@ footer{background:var(--ink);color:#9a9086;font-size:12px;text-align:center;padd
       </div>
     </section>
     <div class="gal" id="gal"></div>
+    
+    <section class="more" id="servicios">
+      <div class="tag">Además</div>
+      <h2>Más que sillones, <em>todo para tu casa.</em></h2>
+      <div class="mgrid">
+        <div class="mc"><div class="ph" data-z="aparador"><img data-k2="aparador" alt="Aparador antiguo recuperado"><span>Piezas listas para llevar</span></div><div class="tx"><h3>Piezas restauradas en venta</h3><p>Muebles antiguos recuperados en el taller y listos para estrenar: aparadores, cómodas, espejos y juegos de sillas, como las 12 sillas de roble.</p><a class="wa" data-msg="Hola! Vi la página y quiero saber qué piezas restauradas tienen en venta.">Consultar disponibilidad →</a></div></div>
+        <div class="mc"><div class="ph" data-z="gris"><img data-k2="gris" alt="Sofá de líneas curvas en chenille gris"><span>Para casamientos y cumpleaños</span></div><div class="tx"><h3>Alquiler de living para eventos</h3><p>Sillones y livings para armar un espacio lindo en casamientos, cumpleaños, eventos de empresa o producciones de fotos.</p><a class="wa" data-msg="Hola! Vi la página y quiero consultar por el alquiler de living para un evento. La fecha es:">Consultar fecha →</a></div></div>
+        <div class="mc"><div class="ic"><svg viewBox="0 0 96 96" fill="none" stroke="#a34f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M10 30h46v34H10z"/><path d="M56 42h16l12 12v10H56"/><circle cx="24" cy="68" r="7" fill="#f4eee4"/><circle cx="70" cy="68" r="7" fill="#f4eee4"/><path d="M18 46h30M18 38h20"/></svg></div><div class="tx"><h3>Retiro y entrega a domicilio</h3><p>Pasan a buscar tu mueble y te lo devuelven listo. No tenés que cargar nada: vos elegís la tela y ellos se encargan del resto.</p><a class="wa" data-msg="Hola! Quiero que pasen a buscar un mueble para tapizar/restaurar. Estoy en:">Coordinar retiro →</a></div></div>
+      </div>
+    </section>
+    <section class="revs" id="opiniones">
+      <div>
+        <div class="tag">Opiniones y ubicación</div>
+        <h2>Te esperan <em>en Funes.</em></h2>
+        <div class="big">4,4★<small>en Google</small></div>
+        <p>Local y taller sobre la Ruta 9 al 1280. Pasá a ver el muestrario de telas y los trabajos en persona. Si ya hiciste algo con ellos, tu opinión ayuda a que más gente los encuentre.</p>
+        <div class="btns"><a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Estilo+Funes+Ruta+9+1280+Funes">Cómo llegar</a><a class="pill ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Estilo+Funes+Ruta+9+1280+Funes">Dejar una opinión</a></div>
+      </div>
+      <iframe loading="lazy" title="Mapa de Estilo Funes" src="https://maps.google.com/maps?q=Estilo%20Funes%2C%20Ruta%209%201280%2C%20Funes%2C%20Santa%20Fe&z=15&output=embed"></iframe>
+    </section>
     <section class="buy" id="pedir">
       <div class="tag">Estilo Funes · Sillones &amp; Diseño</div>
       <h2>Contanos <em>qué tenés en mente.</em></h2>
@@ -349,5 +392,8 @@ $$('#gal button').forEach(b=>b.onclick=()=>openLb(G.map(k=>({src:PIC[k],cap:CAP[
 chapters(()=>{});sync();
 })();
 </script>
+
+<script>(()=>{const W='5493415157002';document.querySelectorAll('img[data-k2]').forEach(i=>i.src=PIC[i.dataset.k2]);
+document.querySelectorAll('a.wa').forEach(a=>{a.href='https://wa.me/'+W+'?text='+encodeURIComponent(a.dataset.msg);a.target='_blank';a.rel='noopener'})})();</script>
 </body>
 </html>
