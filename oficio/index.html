@@ -29,6 +29,7 @@ section{padding:30px 18px 8px}
 .it{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);align-items:flex-start}
 .it .th{width:74px;height:74px;border-radius:12px;object-fit:cover;flex:none;cursor:zoom-in}
 .it .tx{flex:1;min-width:0}
+.vlist{margin-top:8px}.vrow{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px dashed var(--line)}.vrow span{flex:1;font-size:13px;color:var(--txt)}.vrow .add{flex:none}
 .it.big{flex-wrap:wrap}.it.big .th{width:100%;height:auto;aspect-ratio:16/10;border-radius:14px;order:-1}
 .it h4{font-size:14.5px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .it p{font-size:12.5px;color:var(--mute);margin-top:2px}
@@ -121,9 +122,10 @@ function itemHTML(it){
   const tags=(it.t||[]).map(t=>`<span class="tg ${t==='Nuevo'?'new':''}">${t}</span>`).join('');
   const img=it.img&&IMG[it.img]?`<img class="th" src="${IMG[it.img]}" alt="${esc(it.n)}" data-cap="${esc(it.n)}">`:'';
   let right;
+  if(it.v&&(it.v.length>2||it.v.some(v=>v.l.length>10))){return `<div class="it many" data-id="${it.id}">${img}<div class="tx"><h4>${esc(it.n)}${tags}</h4>${it.d?`<p>${esc(it.d)}</p>`:''}<div class="vlist">${it.v.map((v,i)=>`<div class="vrow"><span>${esc(v.l)}</span><b class="pr">${fmt(v.p)}</b><button class="add" data-add="${it.id}" data-v="${i}">+ Anotar</button></div>`).join('')}</div></div></div>`}
   if(it.v){right=`<div class="vars">${it.v.map((v,i)=>`<button class="vbtn" data-add="${it.id}" data-v="${i}">${esc(v.l)} <b>${fmt(v.p)}</b></button>`).join('')}</div>`}
-  else right=`<span class="pr">${it.p?fmt(it.p):'Consultar'}</span>${it.p?`<button class="add" data-add="${it.id}" aria-label="Anotar">+ Anotar</button>`:''}`;
-  const mods=(it.m||[]).length?`<div class="mods">${it.m.map((m,i)=>`<button class="mod" data-mod="${it.id}" data-mi="${i}">${esc(m.l)} +${fmt(m.p)}</button>`).join('')}</div>`:'';
+  else right=`<span class="pr">${it.p?fmt(it.p):((it.t||[]).includes('Gratis')?'Gratis':'Consultar')}</span>${it.p?`<button class="add" data-add="${it.id}" aria-label="Anotar">+ Anotar</button>`:''}`;
+  const mods=(it.m||[]).length?`<div class="mods">${it.m.map((m,i)=>`<button class="mod" data-mod="${it.id}" data-mi="${i}">${esc(m.l)}${m.p?' +'+fmt(m.p):''}</button>`).join('')}</div>`:'';
   return `<div class="it${img&&CFG.big?' big':''}" data-id="${it.id}">${img}<div class="tx"><h4>${esc(it.n)}${tags}</h4>${it.d?`<p>${esc(it.d)}</p>`:''}${mods}</div><div class="side">${right}</div></div>`;
 }
 function render(){
