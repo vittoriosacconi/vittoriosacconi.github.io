@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cochecito Maxi-Cosi Leona² Twillic: asiento reversible, reclinable y regulable en altura, plegado con una mano. 12 cuotas sin interés y envío gratis.">
+<meta name="theme-color" content="#f4f1ec">
+<title>Leona² Twillic — Maxi-Cosi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efede9;--ink:#141414;--mute:#86837b;--line:rgba(20,20,20,.1);--accent:#8a5a3b;--ease:cubic-bezier(.22,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);scroll-behavior:auto}
+body{color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;background:radial-gradient(120% 80% at 50% 40%,#fbfaf7 0%,#efece6 58%,#e5e1d9 100%) fixed}
+body.lock{overflow:hidden}
+h1,h2,h3,h4{font-family:"Inter Tight",Inter,sans-serif;font-weight:500;letter-spacing:-.04em}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.ico{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- fixed scene ---------- */
+#bgTitle{position:fixed;inset:0;display:flex;align-items:flex-start;justify-content:center;z-index:0;pointer-events:none;padding-top:calc(76px + 2.2vh)}
+#bgTitle h1{font-size:min(clamp(80px,25vw,420px),17vh);line-height:.86;white-space:nowrap;text-align:center}
+#bgTitle h1 sup{font-size:.36em;vertical-align:1.15em;color:var(--accent);font-weight:400}
+#stage{position:fixed;inset:0;z-index:1;pointer-events:none;perspective:1600px;overflow:hidden}
+.layer{position:absolute;left:50%;top:50%;opacity:0;visibility:hidden;will-change:transform,opacity}
+.layer .pic{position:relative;transform:translate(-50%,-50%)}
+.cut .pic img{display:block;height:var(--h);width:auto;max-width:none;filter:drop-shadow(0 28px 26px rgba(40,30,20,.15))}
+.cut .pic::after{content:"";position:absolute;left:10%;right:10%;bottom:-2%;height:5%;background:radial-gradient(closest-side,rgba(40,30,20,.26),transparent);z-index:-1;filter:blur(5px)}
+.stack img{position:absolute;left:0;top:0;opacity:0;transition:opacity .7s var(--ease)}
+.stack img.base{position:relative;visibility:hidden}
+.stack img.on{opacity:1}
+#L-main{--h:min(76svh,58vw)}
+#L-cfg{--h:min(70svh,39vw)}
+#L-cfg .flip{transition:transform .45s cubic-bezier(.5,0,.2,1);transform-style:preserve-3d}
+#L-cfg .flip{transform:perspective(1400px) rotateY(0deg)}
+#L-cfg .flip.mid{transform:perspective(1400px) rotateY(88deg) scale(.96)}
+.card .pic{height:min(64svh,580px,48vw);aspect-ratio:4/5;border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 50px 100px -40px rgba(40,30,20,.35),0 0 0 1px rgba(0,0,0,.04)}
+.card .pic img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(var(--z,1.06))}
+.card .lbl{position:absolute;left:18px;bottom:18px;font-size:12px;font-weight:500;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.9)}
+
+/* text layer */
+#texts{position:fixed;inset:0;z-index:2;pointer-events:none}
+.panel{position:absolute;top:50%;max-width:min(430px,35vw);opacity:0;visibility:hidden;will-change:opacity,transform}
+.panel.l{left:max(6vw,56px)}
+.panel.r{right:max(5vw,48px)}
+@media(min-width:1181px){.panel.l{left:max(6vw,190px)}}
+.panel.c{left:50%;top:auto;bottom:118px;text-align:center;max-width:640px}
+.panel.live{pointer-events:auto}
+.tag{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.panel.c .tag{justify-content:center}
+.tag::before{content:"";width:22px;height:1px;background:currentColor}
+.panel h2{font-size:clamp(34px,4.4vw,68px);line-height:.98}
+.panel h2 .serif{font-size:1.08em}
+.panel p{margin-top:20px;font-size:17px;line-height:1.6;color:#46443f;max-width:400px}
+.panel.c p{margin-left:auto;margin-right:auto}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.chip{font-size:12px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.65);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.act{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 18px 0 14px;border-radius:999px;background:#fff;font-size:13.5px;font-weight:500;box-shadow:0 0 0 1px rgba(0,0,0,.07),0 10px 24px -14px rgba(0,0,0,.35);transition:transform .3s var(--ease),background .3s,color .3s}
+.act:hover{transform:translateY(-1px)}
+.act.on{background:var(--ink);color:#fff}
+.panel.live .act:not(.on){animation:invite 2.6s 1s infinite}
+@keyframes invite{0%,100%{box-shadow:0 0 0 1px rgba(0,0,0,.07),0 10px 24px -14px rgba(0,0,0,.35)}50%{box-shadow:0 0 0 4px rgba(138,90,59,.22),0 10px 24px -14px rgba(0,0,0,.35)}}
+.act .ico{width:18px;height:18px}
+.state{margin-top:14px;font-size:12.5px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.state i{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.swatches{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:26px;max-width:340px}
+.sw{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;border-radius:16px;font-size:14px;color:#56544f;background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 1px rgba(0,0,0,.05);transition:background .3s,color .3s,box-shadow .3s}
+.sw i{width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1),inset 0 8px 12px rgba(255,255,255,.15)}
+.sw.on{background:#fff;color:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}
+@media(max-width:860px){
+  .panel,.panel.l,.panel.r,.panel.c{left:12px;right:12px;top:auto;bottom:88px;max-width:none;text-align:left;background:rgba(246,244,240,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:18px 18px 20px;border-radius:22px}
+  .panel.c .tag{justify-content:flex-start}
+  .panel h2{font-size:27px}.panel p{font-size:14px;margin-top:8px;line-height:1.5}.tag{margin-bottom:10px;font-size:10.5px}
+  #L-main{--h:min(41svh,120vw)}#L-cfg{--h:min(36svh,86vw)}
+  .card .pic{height:min(40svh,100vw)}
+  .chips{display:none}.acts{margin-top:14px}.act{height:40px;font-size:13px}
+  .swatches{grid-template-columns:repeat(4,1fr);max-width:none}.sw span{display:none}.sw{justify-content:center;padding:8px}
+}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,3.4vw,48px);transition:opacity .5s}
+.brand{font-family:"Inter Tight";font-weight:600;font-size:15px;letter-spacing:-.02em}
+.brand span{font-weight:400;color:var(--mute);margin-left:8px}
+.navr{display:flex;gap:10px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:var(--ink);color:#fff;font-size:13px;font-weight:500;transition:transform .35s var(--ease),background .3s}
+.pill:hover{transform:translateY(-1px);background:#000}
+.pill.light{background:rgba(255,255,255,.72);color:var(--ink);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.pill.light:hover{background:#fff}
+nav.dark .brand{color:#f1efeb}nav.dark .pill.light{background:rgba(255,255,255,.12);color:#f1efeb}nav.dark .pill:not(.light){background:#f1efeb;color:#111}
+body.lock nav{opacity:0;pointer-events:none}
+@media(max-width:560px){nav .pill.light span{display:none}}
+
+/* step controller */
+#steps{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:25;display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:rgba(255,255,255,.75);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 24px 50px -24px rgba(0,0,0,.35);transition:opacity .5s,transform .5s var(--ease)}
+#steps.hide{opacity:0;transform:translate(-50%,24px);pointer-events:none}
+#steps .sb{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#45433f;transition:background .25s,opacity .25s}
+#steps .sb:hover{background:rgba(0,0,0,.06)}
+#steps .sb:disabled{opacity:.3;cursor:default;background:none}
+#steps .meta{display:flex;flex-direction:column;align-items:center;min-width:128px;padding:0 6px;line-height:1.15}
+#steps .meta b{font-family:"Inter Tight";font-weight:500;font-size:14px}
+#steps .meta small{font-size:11px;color:var(--mute);letter-spacing:.06em}
+#steps .next{height:40px;padding:0 16px 0 18px;border-radius:999px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;transition:background .3s}
+#steps .next:hover{background:#000}
+#steps .prog{position:absolute;left:22px;right:22px;bottom:2px;height:2px;border-radius:2px;background:rgba(0,0,0,.06);overflow:hidden}
+#steps .prog i{display:block;height:100%;width:0;background:var(--ink);transition:width .6s var(--ease)}
+body.lock #steps{opacity:0;pointer-events:none}
+
+/* rail */
+#rail{position:fixed;left:clamp(20px,3.4vw,48px);top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:10px;transition:opacity .5s}
+#rail button{display:flex;align-items:center;gap:12px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:transparent;transition:color .4s}
+#rail button i{width:12px;height:1px;background:#b6b2aa;transition:width .4s var(--ease),background .4s}
+#rail button.on{color:var(--ink)}#rail button.on i{width:30px;background:var(--ink)}
+#rail button:hover{color:var(--mute)}
+#rail.hide,body.lock #rail{opacity:0;pointer-events:none}
+@media(max-width:1180px){#rail{display:none}}
+
+/* scroll spacers */
+main{position:relative;z-index:3;pointer-events:none}
+.sp{height:135svh}
+.sp.hero{height:100svh;position:relative}
+.hero-foot{position:fixed;left:0;right:0;bottom:0;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;padding:0 clamp(20px,3.4vw,48px) 28px;gap:20px;pointer-events:none}
+.hero-foot p{max-width:320px;font-size:15px;line-height:1.5;color:#46443f}
+.hero-foot .k{display:flex;gap:30px}
+.hero-foot .k div{font-size:12px;color:var(--mute)}
+.hero-foot .k b{display:block;font-family:"Inter Tight";font-weight:500;font-size:22px;color:var(--ink);letter-spacing:-.03em}
+@media(max-width:860px){.hero-foot{flex-direction:column;align-items:flex-start;padding-bottom:92px}.hero-foot p{display:none}}
+
+/* solid */
+.solid{position:relative;z-index:4;background:var(--bg);pointer-events:auto}
+.specs{padding:18vh clamp(20px,6vw,96px) 14vh;display:grid;grid-template-columns:1fr 1.4fr;gap:6vw;max-width:1360px;margin:0 auto}
+.specs h2{font-size:clamp(44px,5.6vw,84px);line-height:.96;position:sticky;top:120px;align-self:start}
+.row{display:grid;grid-template-columns:1fr 1.5fr;padding:22px 0;border-bottom:1px solid var(--line);font-size:15.5px;gap:20px}
+.row:first-child{border-top:1px solid var(--line)}
+.row span:first-child{color:var(--mute)}
+@media(max-width:860px){.specs{grid-template-columns:1fr}.specs h2{position:static}}
+.awards{display:flex;gap:clamp(24px,5vw,80px);justify-content:center;padding:0 20px 16vh;flex-wrap:wrap}
+.award{text-align:center}.award b{display:block;font-family:"Inter Tight";font-weight:500;font-size:22px;letter-spacing:-.02em}.award span{font-size:12px;color:var(--mute);letter-spacing:.1em;text-transform:uppercase}
+.buy{background:#111;color:#f1efeb;border-radius:36px 36px 0 0;padding:16vh clamp(20px,5vw,72px) 8vh;text-align:center}
+.buy .tag{color:#8c8982;justify-content:center}
+.buy h2{font-size:clamp(52px,8vw,128px);line-height:.92}
+.paytabs{display:inline-flex;margin-top:40px;padding:5px;background:#1e1e1e;border-radius:999px;gap:4px}
+.paytabs button{padding:10px 18px;border-radius:999px;font-size:13px;color:#a3a09a;transition:.3s}
+.paytabs button.on{background:#f1efeb;color:#111}
+.price{margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:140px}
+.price s{color:#75726c;font-size:15px}
+.price b{font-family:"Inter Tight";font-weight:400;font-size:clamp(48px,6vw,80px);letter-spacing:-.045em}
+.price small{color:#aeaba4;font-size:14px}
+.cta{margin-top:30px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.buy .pill{background:#f1efeb;color:#111;padding:15px 26px;font-size:15px}
+.buy .pill.ghost{background:transparent;color:#f1efeb;box-shadow:inset 0 0 0 1px #3a3a3a}
+.perks{display:flex;justify-content:center;gap:40px;margin-top:70px;font-size:13px;color:#8c8982;flex-wrap:wrap}
+footer{background:#111;color:#66635e;font-size:12px;text-align:center;padding:28px 20px 40px;border-top:1px solid #222}
+
+/* ---------- viewer ---------- */
+#viewer{position:fixed;inset:0;z-index:60;background:radial-gradient(120% 90% at 50% 45%,#fcfbf8 0%,#efece6 60%,#e4e0d8 100%);opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility .5s}
+#viewer.open{opacity:1;visibility:visible}
+#vp{position:absolute;inset:0;overflow:hidden;cursor:grab;touch-action:none}
+#vp.drag{cursor:grabbing}
+#zw{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform}
+#zimg{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);height:84svh;aspect-ratio:775/1110}
+#zimg img{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-drag:none;opacity:0;transition:opacity .6s var(--ease)}
+#zimg img.on{opacity:1}
+.hs{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;display:grid;place-items:center;transform:scale(var(--is,1));z-index:2}
+.hs::before{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(255,255,255,.65);backdrop-filter:blur(6px);box-shadow:0 0 0 1px rgba(0,0,0,.08),0 6px 16px -6px rgba(0,0,0,.35);animation:pulse 2.4s infinite}
+.hs::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink);position:relative;transition:transform .3s var(--ease),background .3s}
+.hs:hover::after,.hs.on::after{transform:scale(1.5);background:var(--accent)}
+.hs span{position:absolute;left:26px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:12px;font-weight:500;background:#fff;padding:6px 10px;border-radius:8px;box-shadow:0 8px 20px -8px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .25s}
+.hs:hover span{opacity:1}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.vtop{position:absolute;top:22px;left:clamp(20px,3.4vw,48px);right:clamp(20px,3.4vw,48px);display:flex;justify-content:space-between;align-items:center;z-index:3}
+.vtop h3{font-size:18px;letter-spacing:-.02em}.vtop h3 span{color:var(--mute);font-weight:400;margin-left:8px;font-family:Inter;font-size:13px;letter-spacing:0}
+.vhint{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);font-size:12px;color:var(--mute);background:rgba(255,255,255,.7);padding:8px 14px;border-radius:999px;white-space:nowrap;transition:opacity .6s;z-index:3}
+.vhint.gone{opacity:0}
+.dock{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;padding:7px;border-radius:22px;background:rgba(255,255,255,.78);backdrop-filter:blur(20px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 30px 60px -30px rgba(0,0,0,.35);z-index:3;max-width:calc(100vw - 24px);overflow-x:auto}
+.dock .sep{width:1px;height:26px;background:var(--line);margin:0 4px;flex:none}
+.db{flex:none;height:38px;min-width:38px;padding:0 12px;border-radius:14px;font-size:12.5px;font-weight:500;color:#45433f;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .25s}
+.db:hover{background:rgba(0,0,0,.05)}
+.zl{font-variant-numeric:tabular-nums;font-size:12px;color:var(--mute);width:44px;text-align:center;flex:none}
+.dot{flex:none;width:28px;height:28px;border-radius:50%;margin:0 2px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);position:relative;transition:transform .3s var(--ease)}
+.dot.on::after{content:"";position:absolute;inset:-5px;border-radius:50%;box-shadow:0 0 0 1.5px var(--ink)}
+.vcard{position:absolute;right:clamp(20px,3.4vw,48px);top:50%;width:330px;transform:translate(20px,-50%);opacity:0;pointer-events:none;transition:opacity .45s,transform .45s var(--ease);background:rgba(255,255,255,.92);backdrop-filter:blur(20px);border-radius:24px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05),0 40px 80px -40px rgba(0,0,0,.4);z-index:3}
+.vcard.show{opacity:1;transform:translate(0,-50%);pointer-events:auto}
+.vcard .ph{aspect-ratio:4/3;background:#fff center/cover no-repeat;display:none}
+.vcard .bd{padding:22px 24px 24px}
+.vcard small{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.vcard h4{font-size:24px;margin:8px 0}
+.vcard p{font-size:14px;line-height:1.55;color:#55534e}
+.vcard .x{position:absolute;right:12px;top:12px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.9)}
+.vcard .nav2{display:flex;gap:8px;margin-top:16px}
+.vcard .nav2 button{font-size:12.5px;font-weight:500;padding:8px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+@media(max-width:760px){.vcard{left:12px;right:12px;width:auto;top:auto;bottom:92px;transform:translateY(20px)}.vcard.show{transform:none}.vcard .ph{display:none!important}.vcard .bd{padding:16px 18px 18px}.vcard h4{font-size:20px;margin:4px 0}.vcard p{font-size:13px}}
+
+#loader{position:fixed;inset:0;z-index:100;background:#efede9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity .9s var(--ease),visibility .9s}
+#loader.done{opacity:0;visibility:hidden}
+#loader b{font-family:"Inter Tight";font-weight:500;font-size:28px;letter-spacing:-.03em}
+#loader .bar{width:160px;height:1px;background:rgba(0,0,0,.12);overflow:hidden}
+#loader .bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}
+</style>
+</head>
+<body>
+<div id="loader"><b>Leona²</b><div class="bar"><i id="lbar"></i></div></div>
+
+<div id="bgTitle"><h1>Leona<sup>2</sup></h1></div>
+
+<div id="stage">
+  <div class="layer cut" id="L-main"><div class="pic stack">
+    <img class="base" src="img/truffle.webp" alt="">
+    <img src="img/truffle.webp" data-c="truffle" class="on" alt="Leona² Twillic Truffle">
+    <img src="img/black.webp" data-c="black" alt="Leona² Twillic Black">
+    <img src="img/graphite.webp" data-c="graphite" alt="Leona² Twillic Graphite">
+    <img src="img/green.webp" data-c="green" alt="Leona² Twillic Green">
+  </div></div>
+  <div class="layer cut" id="L-cfg"><div class="pic"><div class="flip stack" id="cfgStack">
+    <img class="base" src="img/s_world.webp" alt="">
+    <img src="img/s_world.webp" data-s="world" class="on" alt="Asiento mirando al mundo">
+    <img src="img/s_parent.webp" data-s="parent" alt="Asiento mirando hacia vos">
+    <img src="img/s_recline.webp" data-s="recline" alt="Asiento reclinado">
+    <img src="img/s_low.webp" data-s="low" alt="Respaldo en posición baja">
+    <img src="img/s_plow.webp" data-s="plow" alt="Respaldo bajo mirando hacia vos">
+    <img src="img/s_fold.webp" data-s="fold" alt="Cochecito plegado">
+  </div></div></div>
+  <div class="layer card" id="L-canopy"><div class="pic"><img src="img/canopy.webp" style="object-position:28% 35%" alt="Capota con ventana de supervisión"><span class="lbl">Ventana de supervisión</span></div></div>
+  <div class="layer card" id="L-harness"><div class="pic"><img src="img/harness.webp" style="object-position:42% 40%" alt="Arnés de 5 puntos"><span class="lbl">Arnés de 5 puntos</span></div></div>
+  <div class="layer card" id="L-wheel"><div class="pic"><img src="img/wheel.webp" style="object-position:38% 60%" alt="Suspensión y freno"><span class="lbl">Suspensión y freno</span></div></div>
+</div>
+
+<div class="hero-foot" id="heroFoot">
+  <p>El cochecito que acompaña a tu bebé <span class="serif">desde el primer día</span> hasta los 22&nbsp;kg.</p>
+  <div class="k"><div><b>0–4</b>años</div><div><b>22 kg</b>capacidad</div><div><b>UV50+</b>capota</div></div>
+</div>
+
+<div id="texts">
+  <div class="panel l" data-i="1">
+    <div class="tag">01 · Diseño</div>
+    <h2>Premiado por <span class="serif">cómo se ve</span>, elegido por cómo se usa.</h2>
+    <p>Telas Twillic suaves, acolchadas y fáciles de limpiar, con detalles símil cuero en el manillar y la barra frontal.</p>
+    <div class="chips"><span class="chip">iF Design Award 2022</span><span class="chip">Red Dot 2023</span><span class="chip">MansAdvisor 2023</span></div>
+  </div>
+  <div class="panel r" data-i="2">
+    <div class="tag">02 · Asiento reversible</div>
+    <h2>Mirando hacia vos. <span class="serif">O hacia el mundo.</span></h2>
+    <p>Cambiá la orientación del asiento en segundos. Probalo:</p>
+    <div class="acts"><button class="act" data-a="rev"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>Girar asiento</button></div>
+    <div class="state"><i></i><span data-st></span></div>
+  </div>
+  <div class="panel l" data-i="3">
+    <div class="tag">03 · Crece con tu bebé</div>
+    <h2>Un respaldo <span class="serif">que crece.</span></h2>
+    <p>El respaldo se ajusta en altura a medida que tu bebé crece, desde recién nacido hasta los 22 kg.</p>
+    <div class="acts"><button class="act" data-a="height"><svg class="ico" viewBox="0 0 24 24"><path d="M12 4v16M7 9l5-5 5 5M7 15l5 5 5-5"/></svg>Ajustar altura</button></div>
+    <div class="state"><i></i><span data-st></span></div>
+  </div>
+  <div class="panel r" data-i="4">
+    <div class="tag">04 · Reclinable</div>
+    <h2>La siesta, <span class="serif">en cualquier lugar.</span></h2>
+    <p>Varias posiciones de reclinado y apoyapiés regulable en 3 posiciones.</p>
+    <div class="acts"><button class="act" data-a="recline"><svg class="ico" viewBox="0 0 24 24"><path d="M5 18h14M7 18l3-9 9 5"/><circle cx="8" cy="6" r="2"/></svg>Reclinar</button></div>
+    <div class="state"><i></i><span data-st></span></div>
+  </div>
+  <div class="panel l" data-i="5">
+    <div class="tag">05 · Protección solar</div>
+    <h2>Sombra con <span class="serif">UV50+.</span></h2>
+    <p>Capota extensible con protección UV50+ y una ventana de supervisión para verlo siempre, sin molestarlo.</p>
+  </div>
+  <div class="panel r" data-i="6">
+    <div class="tag">06 · Seguridad</div>
+    <h2>Arnés de <span class="serif">5 puntos.</span></h2>
+    <p>Hombreras acolchadas, hebilla central y barra frontal desmontable para que viaje seguro y cómodo.</p>
+  </div>
+  <div class="panel l" data-i="7">
+    <div class="tag">07 · Andar</div>
+    <h2>Suspensión en <span class="serif">las cuatro ruedas.</span></h2>
+    <p>Amortiguación en cada rueda para paseos suaves en cualquier vereda, con freno de pie y ruedas delanteras con bloqueo.</p>
+  </div>
+  <div class="panel r" data-i="8">
+    <div class="tag">08 · Plegado</div>
+    <h2>Se pliega <span class="serif">con una mano.</span></h2>
+    <p>Con el asiento puesto y en cualquier orientación. Ultracompacto y se mantiene de pie solo.</p>
+    <div class="acts"><button class="act" data-a="fold"><svg class="ico" viewBox="0 0 24 24"><path d="M6 4l6 8 6-8M6 20l6-8 6 8"/></svg><span data-foldlbl>Plegar</span></button></div>
+    <div class="state"><i></i><span data-st></span></div>
+  </div>
+  <div class="panel r" data-i="9">
+    <div class="tag">09 · Probalo vos</div>
+    <h2>Configuralo <span class="serif">a tu manera.</span></h2>
+    <p>Tocá cada opción y mirá cómo cambia el Leona².</p>
+    <div class="acts">
+      <button class="act" data-a="rev"><svg class="ico" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>Girar asiento</button>
+      <button class="act" data-a="recline"><svg class="ico" viewBox="0 0 24 24"><path d="M5 18h14M7 18l3-9 9 5"/><circle cx="8" cy="6" r="2"/></svg>Reclinar</button>
+      <button class="act" data-a="height"><svg class="ico" viewBox="0 0 24 24"><path d="M12 4v16M7 9l5-5 5 5M7 15l5 5 5-5"/></svg>Altura</button>
+      <button class="act" data-a="fold"><svg class="ico" viewBox="0 0 24 24"><path d="M6 4l6 8 6-8M6 20l6-8 6 8"/></svg><span data-foldlbl>Plegar</span></button>
+    </div>
+    <div class="state"><i></i><span data-st></span></div>
+  </div>
+  <div class="panel r" data-i="10">
+    <div class="tag">10 · Colores</div>
+    <h2>Cuatro tonos <span class="serif">Twillic.</span></h2>
+    <p id="colorTxt">Truffle: cálido y natural, con detalles símil cuero.</p>
+    <div class="swatches" id="swatches"></div>
+  </div>
+  <div class="panel l" data-i="11">
+    <div class="tag">11 · En detalle</div>
+    <h2>Miralo <span class="serif">de cerca.</span></h2>
+    <p>Acercate, alejate y tocá cada punto para conocer los detalles.</p>
+    <div class="acts"><button class="act on" data-open><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M11 8v6M8 11h6"/></svg>Ver de cerca</button></div>
+  </div>
+</div>
+
+<nav>
+  <a class="brand" href="../index.html">Maxi-Cosi<span>Leona² Twillic</span></a>
+  <div class="navr">
+    <a class="pill light" href="../index.html#/p/cochecito-leona-2-twillic"><svg class="ico" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Volver</span></a>
+    <button class="pill light" data-open><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M11 8v6M8 11h6"/></svg><span>Ver de cerca</span></button>
+    <a class="pill" href="#comprar">Comprar</a>
+  </div>
+</nav>
+<div id="rail"></div>
+
+<div id="steps">
+  <button class="sb" id="prev" aria-label="Anterior"><svg class="ico" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  <div class="meta"><b id="stName">Inicio</b><small id="stNum">01 / 12</small></div>
+  <button class="next" id="next"><span id="nextLbl">Comenzar</span><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></button>
+  <div class="prog"><i id="prog"></i></div>
+</div>
+
+<main>
+  <div class="sp hero" data-name="Inicio"></div>
+  <div class="sp" data-name="Diseño"></div>
+  <div class="sp" data-name="Reversible"></div>
+  <div class="sp" data-name="Crece"></div>
+  <div class="sp" data-name="Descanso"></div>
+  <div class="sp" data-name="Capota"></div>
+  <div class="sp" data-name="Seguridad"></div>
+  <div class="sp" data-name="Suspensión"></div>
+  <div class="sp" data-name="Plegado"></div>
+  <div class="sp" data-name="Probalo"></div>
+  <div class="sp" data-name="Colores"></div>
+  <div class="sp" data-name="De cerca"></div>
+
+  <div class="solid" id="specs">
+    <section class="specs">
+      <h2>Ficha<br><span class="serif">técnica.</span></h2>
+      <div>
+        <div class="row"><span>Edad</span><span>De 0 a 4 años</span></div>
+        <div class="row"><span>Capacidad</span><span>Hasta 22 kg</span></div>
+        <div class="row"><span>Peso del cochecito</span><span>10,7 kg</span></div>
+        <div class="row"><span>Medidas</span><span>48 × 32 × 59 cm</span></div>
+        <div class="row"><span>Plegado</span><span>Ultracompacto, con una mano</span></div>
+        <div class="row"><span>Seguridad</span><span>Arnés de 5 puntos · Ruedas delanteras con bloqueo</span></div>
+        <div class="row"><span>Confort</span><span>Suspensión en 4 ruedas · Respaldo reclinable y regulable en altura · Apoyapiés de 3 posiciones</span></div>
+        <div class="row"><span>Capota</span><span>UV50+ con ventana de supervisión</span></div>
+        <div class="row"><span>Terminaciones</span><span>Telas acolchadas fáciles de limpiar · Detalles símil cuero</span></div>
+        <div class="row"><span>Colores</span><span>Twillic Black · Graphite · Green · Truffle</span></div>
+      </div>
+    </section>
+    <div class="awards">
+      <div class="award"><b>iF Design Award</b><span>2022</span></div>
+      <div class="award"><b>Red Dot Winner</b><span>2023</span></div>
+      <div class="award"><b>MansAdvisor</b><span>2023</span></div>
+    </div>
+    <section class="buy" id="comprar">
+      <div class="tag">Disponible ahora</div>
+      <h2>Leona² <span class="serif">es tuyo.</span></h2>
+      <div class="paytabs" id="paytabs">
+        <button class="on" data-pay="card">Precio</button>
+        <button data-pay="cuotas">12 cuotas</button>
+        <button data-pay="transfer">Transferencia</button>
+      </div>
+      <div class="price" id="price"><b>$1.079.990</b><small>Envío gratis a todo el país</small></div>
+      <div class="cta">
+        <a class="pill" href="https://maxicosi.com.ar/coches/cochecito-leona-2-twillic/" target="_blank" rel="noopener">Comprar en maxicosi.com.ar →</a>
+        <a class="pill ghost" href="https://www.youtube.com/watch?v=nmmAVc2EXIo" target="_blank" rel="noopener">▶ Ver el video</a>
+      </div>
+      <div class="perks"><div>Envío gratis a todo el país</div><div>Entrega en el día en AMBA*</div><div>12 cuotas sin interés</div></div>
+    </section>
+    <footer>Leona² Twillic · Maxi-Cosi · Imágenes del producto: maxicosi.com.ar. Precios en pesos argentinos, sujetos a cambios. *Sujeto a zona de cobertura.</footer>
+  </div>
+</main>
+
+<!-- viewer -->
+<div id="viewer" aria-hidden="true">
+  <div id="vp"><div id="zw"><div id="zimg">
+    <img data-src="img/truffle_hd.webp" src="img/truffle.webp" data-c="truffle" class="on" alt="" draggable="false">
+    <img data-src="img/black_hd.webp" src="img/black.webp" data-c="black" alt="" draggable="false">
+    <img data-src="img/graphite_hd.webp" src="img/graphite.webp" data-c="graphite" alt="" draggable="false">
+    <img data-src="img/green_hd.webp" src="img/green.webp" data-c="green" alt="" draggable="false">
+  </div></div></div>
+  <div class="vtop"><h3>Leona²<span>Vista de detalle</span></h3><button class="pill light" id="vclose"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Cerrar</button></div>
+  <div class="vhint" id="vhint">Rueda o pellizco para zoom · Arrastrá para moverte · Doble clic para enfocar</div>
+  <div class="vcard" id="vcard"><div class="ph" id="vph"></div><button class="x" id="vcx" aria-label="Cerrar"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="bd"><small id="vk"></small><h4 id="vt"></h4><p id="vtx"></p><div class="nav2"><button id="hprev">← Anterior</button><button id="hnext">Siguiente →</button></div></div></div>
+  <div class="dock">
+    <div id="vdots" style="display:flex;align-items:center"></div>
+    <span class="sep"></span>
+    <button class="db" id="zout" aria-label="Alejar"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <span class="zl" id="zl">100%</span>
+    <button class="db" id="zin" aria-label="Acercar"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button class="db" id="zreset" aria-label="Ver completo"><svg class="ico" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <span class="sep"></span>
+    <button class="db" id="tour"><svg class="ico" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>Recorrido</button>
+  </div>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const lerp=(a,b,t)=>a+(b-a)*t,clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const smooth=t=>t*t*(3-2*t);
+const easeIO=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const isMobile=()=>innerWidth<860;
+
+/* loader */
+const imgs=$$('#stage img');let loaded=0;const done=()=>$('#loader').classList.add('done');
+imgs.forEach(im=>{const f=()=>{loaded++;$('#lbar').style.width=(loaded/imgs.length*100)+'%';if(loaded===imgs.length)setTimeout(done,200)};if(im.complete)f();else{im.addEventListener('load',f);im.addEventListener('error',f)}});
+setTimeout(done,7000);
+
+/* ---------- configurator state ---------- */
+const C={facing:'world',high:true,recline:false,fold:false};
+const LABEL={world:'Mirando al mundo · respaldo alto',parent:'Mirando hacia vos · respaldo alto',recline:'Reclinado · mirando hacia vos',low:'Mirando al mundo · respaldo bajo',plow:'Mirando hacia vos · respaldo bajo',fold:'Plegado'};
+const FACING={world:'w',low:'w',parent:'p',plow:'p',recline:'p',fold:'f'};
+function cfgKey(){if(C.fold)return'fold';if(C.recline)return'recline';if(C.facing==='parent')return C.high?'parent':'plow';return C.high?'world':'low'}
+let shown='world',busy=false;
+function renderCfg(force){
+  const k=cfgKey();
+  $$('[data-st]').forEach(s=>s.textContent=LABEL[k]);
+  $$('[data-foldlbl]').forEach(s=>s.textContent=C.fold?'Desplegar':'Plegar');
+  $$('.act[data-a]').forEach(b=>{const a=b.dataset.a;b.classList.toggle('on',(a==='rev'&&C.facing==='parent'&&!C.fold)||(a==='recline'&&C.recline&&!C.fold)||(a==='height'&&!C.high&&!C.fold&&!C.recline)||(a==='fold'&&C.fold))});
+  if(k===shown&&!force)return;
+  const flip=FACING[shown]!==FACING[k]&&k!=='fold'&&shown!=='fold';
+  const st=$('#cfgStack');const swap=()=>$$('#cfgStack img[data-s]').forEach(im=>im.classList.toggle('on',im.dataset.s===k));
+  if(flip&&!force){st.classList.add('mid');setTimeout(()=>{$$('#cfgStack img[data-s]').forEach(im=>{im.style.transition='none'});swap();requestAnimationFrame(()=>{st.classList.remove('mid');setTimeout(()=>$$('#cfgStack img[data-s]').forEach(im=>im.style.transition=''),60)})},450)}
+  else swap();
+  shown=k;
+}
+function act(a){
+  if(a==='rev'){C.fold=false;C.recline=false;C.facing=C.facing==='world'?'parent':'world'}
+  if(a==='recline'){C.fold=false;C.recline=!C.recline;if(C.recline)C.facing='parent'}
+  if(a==='height'){C.fold=false;C.recline=false;C.high=!C.high}
+  if(a==='fold'){C.fold=!C.fold}
+  userCfg=true;renderCfg();
+}
+$$('.act[data-a]').forEach(b=>b.addEventListener('click',()=>act(b.dataset.a)));
+let userCfg=false;
+const CHSTATE={2:{facing:'world',high:true,recline:false,fold:false},3:{facing:'world',high:true,recline:false,fold:false},4:{facing:'parent',high:true,recline:false,fold:false},8:{facing:'world',high:true,recline:false,fold:true},9:null};
+
+/* ---------- chapters ---------- */
+// x,y in vw/vh; s scale
+const CH=[
+  {L:'main',x:0,  y:10, s:.76},
+  {L:'main',x:22, y:1,  s:1},
+  {L:'cfg', x:-23,y:2,  s:1},
+  {L:'cfg', x:23, y:2,  s:1},
+  {L:'cfg', x:-23,y:2,  s:1},
+  {L:'canopy',x:23,y:0,s:1},
+  {L:'harness',x:-23,y:0,s:1},
+  {L:'wheel',x:23,y:0,s:1},
+  {L:'cfg', x:-23,y:2,  s:1},
+  {L:'cfg', x:-23,y:2,  s:1},
+  {L:'main',x:-21,y:1,  s:1.02},
+  {L:'main',x:22, y:1,  s:1},
+];
+const sps=$$('main > .sp');const N=sps.length;
+const panels=$$('.panel');const panelOf={};panels.forEach(p=>panelOf[+p.dataset.i]=p);
+const layers={};$$('.layer').forEach(l=>layers[l.id.slice(2)]=l);
+const rail=$('#rail');
+sps.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML=`<i></i>${s.dataset.name}`;b.onclick=()=>go(i);rail.appendChild(b)});
+const railBtns=[...rail.children];
+let centers=[];function measure(){centers=sps.map((s,i)=>i===0?innerHeight/2:s.offsetTop+s.offsetHeight/2)}
+measure();addEventListener('resize',measure);addEventListener('load',measure);
+function targetP(){const mid=scrollY+innerHeight/2;if(mid<=centers[0])return 0;for(let i=0;i<N-1;i++){if(mid<centers[i+1])return i+(mid-centers[i])/(centers[i+1]-centers[i])}return N-1+Math.min(.6,(mid-centers[N-1])/innerHeight)}
+
+/* smooth programmatic scroll */
+let anim=null;
+function scrollToY(y,dur=1100){const y0=scrollY,t0=performance.now();cancelAnimationFrame(anim);const step=n=>{const k=clamp((n-t0)/dur);scrollTo(0,y0+(y-y0)*easeIO(k));if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
+['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,e=>{if(ev!=='keydown'||!['ArrowDown','ArrowUp','ArrowLeft','ArrowRight','PageDown','PageUp',' '].includes(e.key))cancelAnimationFrame(anim)},{passive:true}));
+function go(i){
+  if(i>=N){scrollToY($('#specs').offsetTop);return}
+  i=clamp(i,0,N-1);scrollToY(Math.max(0,centers[i]-innerHeight/2));
+}
+let active=0;
+$('#next').onclick=()=>go(Math.round(P)+1);
+$('#prev').onclick=()=>go(Math.round(P)-1);
+addEventListener('keydown',e=>{
+  if(viewerOpen){if(e.key==='Escape')closeViewer();return}
+  const inStory=$('#specs').getBoundingClientRect().top>innerHeight*.5;
+  if(['ArrowDown','ArrowRight','PageDown',' '].includes(e.key)&&inStory){e.preventDefault();go(Math.round(P)+1)}
+  if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)&&$('#specs').getBoundingClientRect().top>0){e.preventDefault();go(Math.round(P)-1)}
+});
+
+const mouse={x:0,y:0,sx:0,sy:0};
+addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth-.5;mouse.y=e.clientY/innerHeight-.5});
+
+function place(L,x,y,s,o){
+  const el=layers[L];
+  const mob=isMobile(),mx=mob?0:x,my=mob?(P<.5?-4-14*clamp(P*2):-18):y,ms=mob?1:s;
+  el.style.opacity=o;el.style.visibility=o<0.003?'hidden':'visible';
+  el.style.transform=`translate3d(${mx}vw,${my}vh,0) rotateY(${mouse.sx*-5}deg) rotateX(${mouse.sy*3}deg) scale(${ms})`;
+}
+let P=0,last=performance.now(),intro=0;
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  const T=targetP();P+= (T-P)*(1-Math.exp(-dt*7.5));if(Math.abs(T-P)<1e-4)P=T;
+  mouse.sx=lerp(mouse.sx,mouse.x,1-Math.exp(-dt*3));mouse.sy=lerp(mouse.sy,mouse.y,1-Math.exp(-dt*3));
+  intro=Math.min(1,intro+dt/1.4);const ie=1-Math.pow(1-intro,3);
+  const pc=clamp(P,0,N-1);const i=Math.min(N-2,Math.floor(pc));const t=pc-i;
+  const A=CH[i],B=CH[i+1];const used={};
+  if(A.L===B.L){const e=easeIO(t);place(A.L,lerp(A.x,B.x,e),lerp(A.y,B.y,e)+(1-ie)*6,lerp(A.s,B.s,e)*(.96+.04*ie),ie);used[A.L]=1}
+  else{
+    const e=easeIO(t),dx=B.x-A.x;
+    const oa=smooth(clamp(1-(t-.28)/.34)),ob=smooth(clamp((t-.38)/.34));
+    place(A.L,A.x+dx*.16*e,A.y,A.s*lerp(1,.93,e),oa);used[A.L]=1;
+    place(B.L,B.x-dx*.16*(1-e),B.y+2.5*(1-e),B.s*lerp(.93,1,e),ob);used[B.L]=1;
+    if(layers[B.L].classList.contains('card'))layers[B.L].style.setProperty('--z',lerp(1.16,1.04,e));
+  }
+  for(const k in layers)if(!used[k]&&layers[k].style.visibility!=='hidden'){layers[k].style.opacity=0;layers[k].style.visibility='hidden'}
+  // panels
+  for(const k in panelOf){const p=panelOf[k],d=P-k;const o=clamp(1-(Math.abs(d)-.2)/.28);
+    p.style.opacity=o;p.style.visibility=o<.01?'hidden':'visible';p.classList.toggle('live',o>.6);
+    const c=p.classList.contains('c')||isMobile();p.style.transform=(isMobile()?'':(p.classList.contains('c')?'translateX(-50%) ':'translateY(-50%) '))+`translateY(${-d*50}px)`}
+  // active chapter
+  const a=clamp(Math.round(P),0,N-1);
+  if(a!==active){active=a;onChapter(a)}
+  // hero bits
+  const h=clamp(P/.6);$('#bgTitle').style.opacity=(1-h)*ie;$('#bgTitle').style.transform=`translateY(${-h*70}px) scale(${1-h*.05})`;
+  $('#heroFoot').style.opacity=(1-clamp(P/.25))*ie;
+  const sp=$('#specs').getBoundingClientRect().top;
+  $('#steps').classList.toggle('hide',sp<innerHeight*.75);
+  rail.classList.toggle('hide',sp<innerHeight*.6);
+  const vis=sp>-10;$('#stage').style.visibility=vis?'visible':'hidden';$('#texts').style.visibility=vis?'visible':'hidden';
+  $('nav').classList.toggle('dark',$('#comprar').getBoundingClientRect().top<70);
+  requestAnimationFrame(frame);
+}
+function onChapter(a){
+  railBtns.forEach((b,j)=>b.classList.toggle('on',j===a));
+  $('#stName').textContent=sps[a].dataset.name;$('#stNum').textContent=String(a+1).padStart(2,'0')+' / '+N;
+  $('#nextLbl').textContent=a===0?'Comenzar':(a===N-1?'Ficha técnica':'Siguiente');
+  $('#prev').disabled=a===0;$('#prog').style.width=((a+1)/N*100)+'%';
+  if(a in CHSTATE&&CHSTATE[a]&&!(a===9)){Object.assign(C,CHSTATE[a]);renderCfg()}
+}
+onChapter(0);renderCfg(true);
+requestAnimationFrame(frame);
+
+/* ---------- colors ---------- */
+const COLORS=[
+ {id:'truffle',n:'Truffle',ui:'#9a8372',t:'Truffle: cálido y natural, con detalles símil cuero.'},
+ {id:'black',n:'Black',ui:'#232325',t:'Black: negro total, sobrio y fácil de combinar.'},
+ {id:'graphite',n:'Graphite',ui:'#5d6166',t:'Graphite: gris profundo con manillar símil cuero.'},
+ {id:'green',n:'Green',ui:'#1f5a45',t:'Green: un verde intenso con carácter.'}];
+function setColor(id){
+  $$('#L-main img[data-c],#zimg img').forEach(im=>im.classList.toggle('on',im.dataset.c===id));
+  $$('.sw').forEach(b=>b.classList.toggle('on',b.dataset.c===id));$$('.dot').forEach(b=>b.classList.toggle('on',b.dataset.c===id));
+  $('#colorTxt').textContent=COLORS.find(c=>c.id===id).t;
+}
+COLORS.forEach((c,i)=>{
+  const b=document.createElement('button');b.className='sw'+(i?'':' on');b.dataset.c=c.id;b.innerHTML=`<i style="background:${c.ui}"></i><span>${c.n}</span>`;b.onclick=()=>setColor(c.id);$('#swatches').appendChild(b);
+  const d=document.createElement('button');d.className='dot'+(i?'':' on');d.dataset.c=c.id;d.style.background=c.ui;d.title='Twillic '+c.n;d.onclick=()=>setColor(c.id);$('#vdots').appendChild(d);
+});
+
+/* pay tabs */
+const PRICES={card:`<b>$1.079.990</b><small>Envío gratis a todo el país</small>`,cuotas:`<s>Total $1.079.990</s><b>12 × $89.999</b><small>Sin interés</small>`,transfer:`<s>$1.079.990</s><b>$917.992</b><small>15% off pagando por transferencia</small>`};
+$$('#paytabs button').forEach(b=>b.onclick=()=>{$$('#paytabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const p=$('#price');p.innerHTML=PRICES[b.dataset.pay];p.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:450,easing:'cubic-bezier(.22,.8,.2,1)'})});
+
+/* ---------- viewer ---------- */
+const vp=$('#vp'),zw=$('#zw'),zimg=$('#zimg');
+const Z={s:1,x:0,y:0,ts:1,tx:0,ty:0};const MIN=1,MAX=3.4;
+let viewerOpen=false,hdLoaded=false;
+const HS=[
+  {x:52,y:9, k:'Capota',t:'Capota UV50+',p:'Extensible, con protección solar UV50+ y ventana de supervisión para ver a tu bebé sin molestarlo.',ph:'img/canopy.webp',pp:'28% 30%'},
+  {x:86,y:4, k:'Manillar',t:'Manillar ergonómico',p:'Con terminación símil cuero y una altura cómoda para empujar con una sola mano.'},
+  {x:42,y:36,k:'Seguridad',t:'Arnés de 5 puntos',p:'Hombreras acolchadas y hebilla central, fácil de abrir para vos y difícil para él.',ph:'img/harness.webp',pp:'45% 35%'},
+  {x:26,y:37,k:'Barra frontal',t:'Barra símil cuero',p:'Barra frontal acolchada con terminación símil cuero, a juego con el manillar.'},
+  {x:30,y:56,k:'Asiento',t:'Asiento reversible',p:'Telas Twillic suaves y fáciles de limpiar. Apoyapiés regulable en 3 posiciones.'},
+  {x:65,y:52,k:'Plegado',t:'Plegado con una mano',p:'Ultracompacto, con el asiento puesto y en cualquier orientación. Se mantiene de pie solo.'},
+  {x:50,y:73,k:'Canasto',t:'Canasto amplio',p:'Espacio de sobra para el bolso, la manta y las compras del día.'},
+  {x:76,y:77,k:'Ruedas traseras',t:'Suspensión y freno',p:'Suspensión en las 4 ruedas y freno de pie para frenar al instante.',ph:'img/wheel.webp',pp:'40% 60%'},
+  {x:47,y:90,k:'Ruedas delanteras',t:'Giratorias con bloqueo',p:'Giran 360° para maniobrar en la ciudad y se bloquean para terrenos irregulares.'},
+];
+HS.forEach((h,i)=>{const b=document.createElement('button');b.className='hs';b.style.left=h.x+'%';b.style.top=h.y+'%';b.innerHTML=`<span>${h.t}</span>`;b.addEventListener('pointerdown',e=>e.stopPropagation());b.onclick=e=>{e.stopPropagation();focusHS(i)};zimg.appendChild(b);h.el=b});
+let curHS=-1,tourTimer=null;
+function clampT(){const r=zimg.getBoundingClientRect();const w=r.width/Z.s,h=r.height/Z.s;
+  const mx=Math.max(0,(w*Z.ts-innerWidth*.6)/2+innerWidth*.2),my=Math.max(0,(h*Z.ts-innerHeight*.6)/2+innerHeight*.2);
+  Z.tx=clamp(Z.tx,-mx,mx);Z.ty=clamp(Z.ty,-my,my)}
+function zoomAt(px,py,ns){ns=clamp(ns,MIN,MAX);const cx=px-innerWidth/2,cy=py-innerHeight/2;const ux=(cx-Z.tx)/Z.ts,uy=(cy-Z.ty)/Z.ts;Z.ts=ns;Z.tx=cx-ns*ux;Z.ty=cy-ns*uy;if(ns<=1.001){Z.tx=0;Z.ty=0}clampT()}
+function vloop(){if(!viewerOpen)return;const k=.16;Z.s=lerp(Z.s,Z.ts,k);Z.x=lerp(Z.x,Z.tx,k);Z.y=lerp(Z.y,Z.ty,k);
+  zw.style.transform=`translate3d(${Z.x}px,${Z.y}px,0) scale(${Z.s})`;zw.style.setProperty('--is',1/Z.s);$('#zl').textContent=Math.round(Z.s*100)+'%';requestAnimationFrame(vloop)}
+function openViewer(){
+  if(!hdLoaded){hdLoaded=true;$$('#zimg img').forEach(im=>{const hd=new Image();hd.onload=()=>{im.src=im.dataset.src};hd.src=im.dataset.src})}
+  viewerOpen=true;document.body.classList.add('lock');$('#viewer').classList.add('open');$('#viewer').setAttribute('aria-hidden','false');
+  Object.assign(Z,{s:.9,x:0,y:20,ts:1,tx:0,ty:0});requestAnimationFrame(vloop);
+  $('#vhint').classList.remove('gone');setTimeout(()=>$('#vhint').classList.add('gone'),5000)}
+function closeViewer(){viewerOpen=false;stopTour();document.body.classList.remove('lock');$('#viewer').classList.remove('open');$('#viewer').setAttribute('aria-hidden','true');closeCard()}
+$$('[data-open]').forEach(b=>b.addEventListener('click',openViewer));
+$('#vclose').onclick=closeViewer;
+function focusHS(i,fromTour){
+  if(!fromTour)stopTour();curHS=(i+HS.length)%HS.length;const h=HS[curHS];HS.forEach((x,j)=>x.el.classList.toggle('on',j===curHS));
+  const r=zimg.getBoundingClientRect();const bx=(r.left+r.width*h.x/100)-innerWidth/2,by=(r.top+r.height*h.y/100)-innerHeight/2;
+  const ux=(bx-Z.x)/Z.s,uy=(by-Z.y)/Z.s;const ns=2.5;const offX=isMobile()?0:-innerWidth*.14,offY=isMobile()?-innerHeight*.18:0;
+  Z.ts=ns;Z.tx=offX-ns*ux;Z.ty=offY-ns*uy;
+  $('#vk').textContent=h.k;$('#vt').textContent=h.t;$('#vtx').textContent=h.p;
+  const ph=$('#vph');if(h.ph){ph.style.display='block';ph.style.backgroundImage=`url(${h.ph})`;ph.style.backgroundPosition=h.pp}else ph.style.display='none';
+  $('#vcard').classList.add('show')}
+function closeCard(){$('#vcard').classList.remove('show');HS.forEach(x=>x.el.classList.remove('on'));curHS=-1}
+$('#vcx').onclick=()=>{stopTour();closeCard();Z.ts=1;Z.tx=0;Z.ty=0};
+$('#hnext').onclick=()=>focusHS(curHS+1);$('#hprev').onclick=()=>focusHS(curHS-1);
+$('#zin').onclick=()=>{stopTour();zoomAt(innerWidth/2,innerHeight/2,Z.ts*1.4)};
+$('#zout').onclick=()=>{stopTour();zoomAt(innerWidth/2,innerHeight/2,Z.ts/1.4)};
+$('#zreset').onclick=()=>{stopTour();closeCard();Z.ts=1;Z.tx=0;Z.ty=0};
+function stopTour(){clearInterval(tourTimer);tourTimer=null;$('#tour').innerHTML='<svg class="ico" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>Recorrido'}
+$('#tour').onclick=()=>{if(tourTimer){stopTour();return}focusHS(curHS+1,true);tourTimer=setInterval(()=>focusHS(curHS+1,true),3800);$('#tour').innerHTML='<svg class="ico" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>Pausar'};
+vp.addEventListener('wheel',e=>{e.preventDefault();stopTour();const f=Math.exp(-e.deltaY*(e.ctrlKey?.01:.0018));zoomAt(e.clientX,e.clientY,Z.ts*f)},{passive:false});
+vp.addEventListener('dblclick',e=>{stopTour();if(Z.ts<1.6)zoomAt(e.clientX,e.clientY,2.6);else{Z.ts=1;Z.tx=0;Z.ty=0;closeCard()}});
+const ptrs=new Map();let pinch=null,dragStart=null;
+vp.addEventListener('pointerdown',e=>{vp.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});stopTour();
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),s:Z.ts}}else{dragStart={x:e.clientX,y:e.clientY,tx:Z.tx,ty:Z.ty};vp.classList.add('drag')}});
+vp.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pinch&&ptrs.size===2){const [a,b]=[...ptrs.values()];zoomAt((a.x+b.x)/2,(a.y+b.y)/2,pinch.s*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d)}
+  else if(dragStart){Z.tx=dragStart.tx+(e.clientX-dragStart.x);Z.ty=dragStart.ty+(e.clientY-dragStart.y);clampT();Z.x=Z.tx;Z.y=Z.ty}});
+const up=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(!ptrs.size){dragStart=null;vp.classList.remove('drag')}};
+vp.addEventListener('pointerup',up);vp.addEventListener('pointercancel',up);
+window.__t={go,act,setColor};
+})();
+</script>
+</body>
+</html>
