@@ -4,153 +4,96 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kentucky Club House · Carta</title>
-<meta name="description" content="Restaurante, cafetería, vinos, quincho y helados Renato. Armá tu pedido y mandalo por WhatsApp.">
+<meta name="description" content="Restaurant, cafetería, vinos, quincho y Renato Gelateria.">
 <meta property="og:title" content="Kentucky Club House · Carta">
-<meta property="og:description" content="Restaurante, cafetería, vinos y helados Renato. Armá tu pedido y mandalo por WhatsApp.">
+<meta property="og:description" content="Restaurant · Cafetería · Vinos · Quincho · Renato Gelateria">
 <meta property="og:image" content="https://vittoriosacconi.github.io/kentucky-club-house/img/og.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#A12D15">
 <link rel="icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
 <style>
-:root{--r:#A12D15;--rd:#7E2210;--cr:#F4EFE6;--cr2:#EBE3D5;--ink:#2A211C;--mut:#7A6D63;--line:#DCD2C3;--w:#FFFDF9}
+:root{--r:#A12D15;--cr:#F3EEE5;--ink:#2B211B;--mut:#8A7B6E;--line:#D9CEBE}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-body{background:var(--r);font-family:Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
-.app{max-width:560px;margin:0 auto;background:var(--cr);min-height:100vh;position:relative;box-shadow:0 0 60px rgba(0,0,0,.25)}
-.serif{font-family:Fraunces,Georgia,serif}
-/* hero */
-.hero{background:var(--r);color:#fff;padding:46px 26px 30px;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;right:-70px;bottom:-60px;width:260px;height:230px;background:rgba(255,255,255,.06);clip-path:polygon(50% 0,100% 100%,0 100%)}
-.hero img.logo{width:78%;max-width:330px;display:block}
-.hero .sub{margin-top:18px;font-size:14px;letter-spacing:.02em;opacity:.9}
-.status{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:rgba(255,255,255,.14);border-radius:99px;padding:7px 14px 7px 11px;font-size:13px;font-weight:500}
-.status i{width:8px;height:8px;border-radius:50%;background:#7CE38B;box-shadow:0 0 0 4px rgba(124,227,139,.2)}
-.status.off i{background:#F2B8A8;box-shadow:0 0 0 4px rgba(242,184,168,.2)}
-.ctas{display:flex;gap:10px;margin-top:22px;position:relative;z-index:1}
-.btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:14px 10px;font:600 14px Inter;text-decoration:none;border:0;cursor:pointer}
-.btn.w{background:#fff;color:var(--r)}
-.btn.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
-.btn svg{width:18px;height:18px}
-/* sticky nav */
-.nav{position:sticky;top:0;z-index:20;background:var(--cr);border-bottom:1px solid var(--line)}
-.search{display:flex;align-items:center;gap:10px;margin:12px 16px 4px;background:var(--w);border:1px solid var(--line);border-radius:12px;padding:0 14px}
-.search svg{width:17px;height:17px;color:var(--mut);flex:none}
-.search input{flex:1;border:0;background:transparent;font:16px Inter;padding:12px 0;color:var(--ink);outline:none}
-.search button{border:0;background:none;color:var(--mut);font-size:20px;line-height:1;cursor:pointer;display:none}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 16px 0;scrollbar-width:none}
-.tabs::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
-.tab{flex:none;border:0;background:none;font:500 15px Inter;color:var(--mut);padding:8px 10px 12px;cursor:pointer;position:relative;white-space:nowrap}
-.tab.on{color:var(--r);font-weight:600}
-.tab.on:after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--r)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 12px;scrollbar-width:none;border-top:1px solid var(--line)}
-.chip{flex:none;border:1px solid var(--line);background:var(--w);color:var(--ink);font:500 13px Inter;padding:7px 13px;border-radius:99px;cursor:pointer;white-space:nowrap}
-.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
-/* content */
-main{padding:8px 0 130px}
-.group{padding:26px 22px 6px;scroll-margin-top:150px}
-.gh{display:flex;align-items:baseline;gap:12px;margin-bottom:4px}
-.gh h2{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:28px;color:var(--r);letter-spacing:-.01em}
-.gh .tag{font:600 10px Inter;letter-spacing:.12em;text-transform:uppercase;color:#3C7A4A;background:#E1EEDD;padding:4px 8px;border-radius:6px}
-.note{font-size:13px;color:var(--mut);margin:2px 0 8px}
-.item{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
-.item:last-child{border-bottom:0}
-.it{flex:1;min-width:0}
-.it .n{font-family:Fraunces,Georgia,serif;font-size:17.5px;font-weight:500;line-height:1.25}
-.it .d{font-size:13.5px;color:var(--mut);margin-top:3px;line-height:1.4}
-.it .badge{display:inline-block;margin-top:6px;font:600 9.5px Inter;letter-spacing:.1em;text-transform:uppercase;color:#3C7A4A;background:#E1EEDD;padding:3px 7px;border-radius:5px}
-.pr{flex:none;display:flex;align-items:center;gap:12px;padding-top:1px}
-.pr .p{font:600 15px Inter;white-space:nowrap;font-variant-numeric:tabular-nums}
-.pr .p.s{font-weight:500;color:var(--mut);font-size:13px}
-.add{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--r);background:transparent;color:var(--r);font:500 20px/1 Inter;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.qty{display:flex;align-items:center;background:var(--r);border-radius:99px;color:#fff}
-.qty button{width:32px;height:32px;border:0;background:none;color:#fff;font:500 18px/1 Inter;cursor:pointer}
-.qty span{min-width:16px;text-align:center;font:600 14px Inter}
-.flav{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 6px}
-.flav span{background:var(--w);border:1px solid var(--line);border-radius:99px;padding:7px 12px;font-size:13.5px}
-.tip{margin:18px 16px 0;background:var(--w);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;gap:14px;align-items:center}
-.tip b{display:block;font:600 14px Inter;margin-bottom:2px}.tip span{font-size:13px;color:var(--mut);line-height:1.4}
-.tip .ic{flex:none;width:38px;height:38px;border-radius:50%;background:var(--r);color:#fff;display:flex;align-items:center;justify-content:center;font:500 22px/1 Inter}
-.empty{padding:60px 30px;text-align:center;color:var(--mut)}
-.sh{font:600 11px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding:24px 22px 0}
-/* footer */
-footer{background:var(--r);color:#fff;padding:40px 26px 150px;text-align:left}
-footer img{width:200px}
-footer p{font-size:14px;opacity:.9;margin-top:14px;line-height:1.6}
-footer a{color:#fff}
-/* cart bar */
-.bar{position:fixed;left:50%;transform:translate(-50%,140%);bottom:calc(16px + env(safe-area-inset-bottom));width:min(528px,calc(100% - 32px));z-index:40;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.bar.show{transform:translate(-50%,0)}
-.bar button{width:100%;display:flex;align-items:center;justify-content:space-between;background:var(--ink);color:#fff;border:0;border-radius:16px;padding:16px 20px;font:600 15px Inter;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.3)}
-.bar .c{background:var(--r);border-radius:99px;min-width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;margin-right:10px;font-size:13px}
-/* sheet */
-.ov{position:fixed;inset:0;background:rgba(20,12,8,.45);z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
-.ov.show{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,100%);width:min(560px,100%);max-height:92vh;overflow:auto;background:var(--cr);z-index:60;border-radius:22px 22px 0 0;padding:10px 22px calc(26px + env(safe-area-inset-bottom));transition:transform .32s cubic-bezier(.2,.8,.2,1)}
-.sheet.show{transform:translate(-50%,0)}
-.grab{width:42px;height:5px;border-radius:5px;background:var(--line);margin:4px auto 14px}
-.sheet h3{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:26px;color:var(--r)}
-.ci{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.ci .n{flex:1;font-size:15px}
-.ci .n small{display:block;color:var(--mut);font-size:12.5px}
-.ci .qty{background:var(--ink)}
-.ci .p{font:600 14px Inter;min-width:78px;text-align:right}
-.tot{display:flex;justify-content:space-between;font:600 18px Inter;padding:16px 0 6px}
-.f{margin-top:14px}
-.f label{display:block;font:600 12px Inter;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:7px}
-.f input,.f textarea{width:100%;border:1px solid var(--line);background:var(--w);border-radius:12px;padding:12px 14px;font:16px Inter;color:var(--ink);outline:none}
-.f textarea{resize:none;height:64px}
-.seg{display:flex;gap:8px}
-.seg button{flex:1;border:1px solid var(--line);background:var(--w);border-radius:12px;padding:12px 6px;font:500 14px Inter;color:var(--ink);cursor:pointer}
-.seg button.on{border-color:var(--r);background:#F7E4DE;color:var(--r);font-weight:600}
-.two{display:flex;gap:10px}.two .f{flex:1}
-.send{margin-top:20px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#1FA855;color:#fff;border:0;border-radius:14px;padding:16px;font:600 16px Inter;cursor:pointer;text-decoration:none}
-.send svg{width:20px;height:20px}
-.fine{font-size:12px;color:var(--mut);text-align:center;margin-top:10px}
-.toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-150%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font:500 13.5px Inter;z-index:70;transition:transform .25s}
-.toast.show{transform:translate(-50%,0)}
+html,body{background:var(--r)}
+body{font-family:Fraunces,Georgia,serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+/* ---------- portada ---------- */
+#cover{min-height:100svh;background:var(--r);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 28px;position:relative;overflow:hidden}
+#cover .tri{position:absolute;width:520px;height:450px;background:rgba(255,255,255,.05);clip-path:polygon(50% 0,100% 100%,0 100%);bottom:-170px;right:-200px;animation:drift 14s ease-in-out infinite alternate}
+#cover .tri.b{width:300px;height:260px;left:-150px;top:-90px;right:auto;bottom:auto;transform:rotate(180deg);animation-duration:18s}
+@keyframes drift{to{translate:-30px -24px}}
+#cover img{width:min(290px,72vw);opacity:0;animation:up 1s .15s cubic-bezier(.2,.7,.2,1) forwards}
+#cover nav{margin-top:64px;display:flex;flex-direction:column;align-items:center;gap:26px}
+#cover nav a{font-weight:300;font-size:21px;letter-spacing:.01em;opacity:0;animation:up .8s cubic-bezier(.2,.7,.2,1) forwards;position:relative;padding-bottom:4px}
+#cover nav a:after{content:"";position:absolute;left:50%;right:50%;bottom:0;height:1px;background:#fff;transition:.35s}
+#cover nav a:hover:after,#cover nav a:active:after{left:0;right:0}
+#cover .foot{position:absolute;bottom:26px;font-size:12.5px;font-style:italic;opacity:0;animation:up .8s 1.4s forwards;letter-spacing:.02em}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* ---------- carta ---------- */
+#carta{display:none;min-height:100svh;background:var(--cr)}
+body.in #cover{display:none}body.in #carta{display:block}
+.bar{position:sticky;top:0;z-index:5;background:var(--r);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;transition:box-shadow .3s}
+.bar.sh{box-shadow:0 6px 20px rgba(60,15,5,.25)}
+.bar a{font-size:14px;font-weight:300;display:flex;align-items:center;gap:8px;opacity:.95}
+.bar img{height:30px}
+.tabs{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;padding:12px 22px 0;background:var(--r);position:sticky;top:58px;z-index:4}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;color:rgba(255,255,255,.62);font-size:15px;font-weight:300;padding-bottom:11px;position:relative;white-space:nowrap;transition:color .3s}
+.tabs a.on{color:#fff}
+.tabs a i{position:absolute;left:0;right:0;bottom:0;height:2px;background:#fff;transform:scaleX(0);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.tabs a.on i{transform:scaleX(1)}
+.page{max-width:560px;margin:0 auto;padding:30px 26px 40px;animation:pg .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes pg{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.ph{text-align:center;padding:26px 0 6px}
+.ph .tri{width:16px;height:14px;background:var(--r);clip-path:polygon(50% 0,100% 100%,0 100%);margin:0 auto 14px}
+.ph h1{font-weight:400;font-size:38px;color:var(--r);letter-spacing:-.01em}
+.ph p{font-style:italic;font-weight:300;color:var(--mut);font-size:14.5px;margin-top:6px}
+.grp{margin-top:44px}
+.gt{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.gt h2{font-style:italic;font-weight:400;font-size:24px;color:var(--r);white-space:nowrap}
+.gt span{flex:1;height:1px;background:var(--line);transform-origin:left;transform:scaleX(0);transition:transform 1s .1s cubic-bezier(.2,.7,.2,1)}
+.gt.v span{transform:scaleX(1)}
+.gn{font-style:italic;font-weight:300;font-size:13.5px;color:var(--mut);margin:-8px 0 14px}
+.it{padding:9px 0;opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.it.v{opacity:1;transform:none}
+.row{display:flex;align-items:flex-end;gap:8px}
+.row .n{font-size:17px;font-weight:400;line-height:1.3}
+.row .d{flex:1;min-width:14px;border-bottom:1.5px dotted #BFAF9C;margin-bottom:6px}
+.row .p{font-size:16px;font-weight:400;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums;line-height:1.3}
+.row .p.c{font-style:italic;font-weight:300;color:var(--mut);font-size:14.5px}
+.ds{font-style:italic;font-weight:300;font-size:14px;color:var(--mut);margin-top:2px;line-height:1.4;padding-right:24px}
+.tag{display:inline-block;font-style:normal;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--r);border:1px solid var(--r);border-radius:3px;padding:2px 6px 1px;margin-left:8px;vertical-align:3px}
+.flav{columns:2;column-gap:22px}
+.flav div{font-size:15.5px;font-weight:300;padding:6px 0;break-inside:avoid;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
+.flav div.v{opacity:1;transform:none}
+.flav div:before{content:"";display:inline-block;width:6px;height:5px;background:var(--r);clip-path:polygon(50% 0,100% 100%,0 100%);margin-right:9px;vertical-align:2px}
+.next{display:block;text-align:center;margin:60px auto 0;font-size:15px;font-weight:300;color:var(--mut)}
+.next b{display:block;font-weight:400;font-size:24px;color:var(--r);margin-top:6px}
+.next b:after{content:" →";transition:margin .3s}
+.end{background:var(--r);color:#fff;text-align:center;padding:40px 24px 46px;margin-top:60px}
+.end img{width:150px;opacity:.95}
+.end p{font-weight:300;font-size:14px;margin-top:14px;line-height:1.7;opacity:.92}
+.end a{border-bottom:1px solid rgba(255,255,255,.5)}
 </style>
 </head>
 <body>
-<div class="app">
- <header class="hero">
-  <img class="logo" src="img/logo-blanco.png" alt="Kentucky Club House">
-  <div class="sub">Restaurant · Cafetería · Delivery a tu lote</div>
-  <div class="status" id="status"><i></i><span>Abierto · 09:00 a 23:30</span></div>
-  <div class="ctas">
-   <button class="btn w" onclick="document.querySelector('.nav').scrollIntoView({behavior:'smooth'})">Ver la carta</button>
-   <a class="btn o" id="reservar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg>Reservar</a>
-  </div>
- </header>
- <nav class="nav">
-  <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscá un plato, un vino, un sabor…" autocomplete="off"><button id="qx" aria-label="Borrar">×</button></div>
-  <div class="tabs" id="tabs"></div>
-  <div class="chips" id="chips"></div>
- </nav>
- <main id="main"></main>
- <footer>
-  <img src="img/logo-blanco.png" alt="Kentucky Club House">
-  <p>Kentucky Club de Campo · Funes<br>Todos los días de 09:00 a 23:30<br>Restaurant, delivery y alquiler de vajilla para quincho<br><a id="wafoot" target="_blank" rel="noopener">WhatsApp +54 9 341 242-8092</a></p>
- </footer>
-</div>
-
-<div class="bar" id="bar"><button onclick="openSheet()"><span><span class="c" id="bc">0</span>Ver mi pedido</span><span id="bt">$ 0</span></button></div>
-<div class="ov" id="ov" onclick="closeSheet()"></div>
-<div class="sheet" id="sheet">
- <div class="grab"></div>
- <h3>Tu pedido</h3>
- <div id="clist"></div>
- <div class="tot"><span>Total</span><span id="ctot">$ 0</span></div>
- <div class="f"><label>Entrega</label><div class="seg" id="modo"><button class="on" data-v="Delivery a mi lote">Delivery al lote</button><button data-v="Retiro en el Club House">Retiro</button><button data-v="Para comer en el Club House">Para la mesa</button></div></div>
- <div class="two"><div class="f"><label>Nombre</label><input id="nom" autocomplete="name"></div><div class="f" id="lotef"><label>Lote</label><input id="lote" inputmode="numeric"></div></div>
- <div class="f"><label>Pago</label><div class="seg" id="pago"><button class="on" data-v="Efectivo">Efectivo</button><button data-v="Transferencia">Transferencia</button></div></div>
- <div class="f"><label>Aclaraciones</label><textarea id="obs" placeholder="Ej: la milanesa con papas, sin sal, para las 21:30…"></textarea></div>
- <a class="send" id="send" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Enviar pedido por WhatsApp</a>
- <p class="fine">Se abre WhatsApp con tu pedido escrito. El Club House te confirma el horario y el total.</p>
-</div>
-<div class="toast" id="toast"></div>
-
+<section id="cover">
+ <div class="tri"></div><div class="tri b"></div>
+ <img src="img/logo-blanco.png" alt="Kentucky Club House">
+ <nav id="menu"></nav>
+ <div class="foot">Todos los días · 09:00 a 23:30</div>
+</section>
+<section id="carta">
+ <div class="bar" id="bar"><a href="#">‹ Inicio</a><img src="img/logo-blanco.png" alt="Kentucky Club House"></div>
+ <div class="tabs" id="tabs"></div>
+ <div id="page"></div>
+ <div class="end">
+  <img src="img/logo-blanco.png" alt="">
+  <p>Kentucky Club de Campo · Funes<br>Todos los días de 09:00 a 23:30<br>Pedidos y reservas: <a id="wa" target="_blank" rel="noopener">WhatsApp 341 242-8092</a></p>
+ </div>
+</section>
 <script>
 // Carta Kentucky Club House — datos tomados de su carta actual (dic 2026)
 const C = "Consultar";
@@ -369,60 +312,35 @@ const SECTIONS = [
 ]}
 ];
 
-const PHONE="5493412428092";
-const fmt=n=>typeof n==="number"?"$ "+n.toLocaleString("es-AR"):n;
+const SUB={restaurante:"Cocina del Club House",cafeteria:"Para empezar el día o cortar la tarde",vinos:"Bodegas argentinas y algo más",quincho:"Para tu evento y para los más chicos",renato:"Helado artesanal"};
 const $=s=>document.querySelector(s);
-const wa=t=>"https://api.whatsapp.com/send?phone="+PHONE+"&text="+encodeURIComponent(t);
-$("#reservar").href=wa("Hola! Quiero reservar una mesa en el Club House.\nNombre: \nPersonas: \nDía y hora: ");
-$("#wafoot").href=wa("Hola! ");
-// estado abierto/cerrado (hora de Argentina)
-(function(){const p=new Intl.DateTimeFormat("es-AR",{timeZone:"America/Argentina/Cordoba",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
- const h=+p.find(x=>x.type==="hour").value%24,m=+p.find(x=>x.type==="minute").value,t=h*60+m,open=t>=540&&t<1410;
- const s=$("#status");if(!open){s.classList.add("off");s.querySelector("span").textContent="Cerrado ahora · abre a las 09:00"}else{s.querySelector("span").textContent="Abierto ahora · hasta las 23:30"}})();
-let cur=SECTIONS[0].id;const cart=new Map();
-const key=(s,g,i)=>s+"|"+g+"|"+i;
-function itemHTML(s,g,it,i){const [n,d,p]=it;const k=key(s.id,g.id,i);const q=cart.get(k)?.q||0;
- const buy=typeof p==="number";
- const ctl=!buy?"":(q?`<div class="qty"><button onclick="chg('${k}',-1)">−</button><span>${q}</span><button onclick="chg('${k}',1)">+</button></div>`:`<button class="add" aria-label="Agregar" onclick="chg('${k}',1)">+</button>`);
- return `<div class="item"><div class="it"><div class="n">${n}</div>${d?`<div class="d">${d}</div>`:""}${g.tag?`<span class="badge">${g.tag}</span>`:""}</div><div class="pr"><div class="p ${buy?"":"s"}">${fmt(p)}</div>${ctl}</div></div>`}
-function groupHTML(s,g,filter){
- if(g.chips){const list=g.items.filter(x=>!filter||filter(x));if(!list.length)return"";return `<section class="group" id="g-${g.id}"><div class="gh"><h2>${g.title}</h2></div><div class="flav">${list.map(x=>`<span>${x}</span>`).join("")}</div></section>`}
- const rows=g.items.map((it,i)=>[it,i]).filter(([it])=>!filter||filter(it[0]+" "+it[1]+" "+g.title));
- if(!rows.length)return"";
- return `<section class="group" id="g-${g.id}"><div class="gh"><h2>${g.title}</h2>${g.tag?`<span class="tag">${g.tag}</span>`:""}</div>${g.note&&!filter?`<p class="note">${g.note}</p>`:""}${rows.map(([it,i])=>itemHTML(s,g,it,i)).join("")}</section>`}
-function render(){const q=$("#q").value.trim();$("#qx").style.display=q?"block":"none";
- $("#tabs").innerHTML=SECTIONS.map(s=>`<button class="tab ${!q&&s.id===cur?"on":""}" onclick="go('${s.id}')">${s.title}</button>`).join("");
- if(q){const nq=norm(q);const f=t=>norm(t).includes(nq);let h="";
-  for(const s of SECTIONS){const inner=s.groups.map(g=>groupHTML(s,g,f)).join("");if(inner)h+=`<div class="sh">${s.title}</div>`+inner}
-  $("#chips").style.display="none";$("#main").innerHTML=h||`<div class="empty">No encontramos «${q}».<br>Probá con otra palabra.</div>`;return}
- const s=SECTIONS.find(x=>x.id===cur);$("#chips").style.display=s.groups.length>1?"flex":"none";
- $("#chips").innerHTML=s.groups.map((g,i)=>`<button class="chip ${i===0?"on":""}" data-g="${g.id}" onclick="jump('${g.id}')">${g.title}</button>`).join("");
- $("#main").innerHTML=(cart.size===0?`<div class="tip"><div class="ic">+</div><div><b>Armá tu pedido acá mismo</b><span>Tocá + en lo que quieras y mandalo por WhatsApp. Te llega al lote.</span></div></div>`:"")+s.groups.map(g=>groupHTML(s,g)).join("");spy()}
-const norm=t=>t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
-function go(id){cur=id;$("#q").value="";render();const t=document.querySelector(".tab.on");if(t)t.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});const n=$(".nav");if(n.getBoundingClientRect().top<=1)window.scrollTo({top:n.offsetTop,behavior:"smooth"})}
-function jump(id){const el=document.getElementById("g-"+id);if(el)window.scrollTo({top:el.offsetTop-$(".nav").offsetHeight+2,behavior:"smooth"})}
-let spyT;function spy(){const navH=$(".nav").offsetHeight;let act=null;document.querySelectorAll(".group").forEach(g=>{if(g.getBoundingClientRect().top-navH<80)act=g.id.slice(2)});
- document.querySelectorAll(".chip").forEach((c,i)=>{const on=act?c.dataset.g===act:i===0;if(on!==c.classList.contains("on")){c.classList.toggle("on",on);if(on)c.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})}})}
-addEventListener("scroll",()=>{clearTimeout(spyT);spyT=setTimeout(spy,60)},{passive:true});
-$("#q").addEventListener("input",render);$("#qx").onclick=()=>{$("#q").value="";render()};
-function find(k){const [si,gi,i]=k.split("|");const s=SECTIONS.find(x=>x.id===si),g=s.groups.find(x=>x.id===gi),it=g.items[+i];return{n:it[0],d:it[1],p:it[2],g:g.title}}
-function chg(k,d){const c=cart.get(k)||{...find(k),q:0};c.q+=d;if(c.q<=0)cart.delete(k);else cart.set(k,c);
- if(d>0&&c.q===1)toast("Agregado: "+c.n);render();bar();if($("#sheet").classList.contains("show"))sheet()}
-function totals(){let n=0,t=0;cart.forEach(c=>{n+=c.q;t+=c.q*c.p});return{n,t}}
-function bar(){const{n,t}=totals();$("#bc").textContent=n;$("#bt").textContent=fmt(t);$("#bar").classList.toggle("show",n>0);if(!n)closeSheet()}
-function sheet(){$("#clist").innerHTML=[...cart].map(([k,c])=>`<div class="ci"><div class="n">${c.n}${c.d?`<small>${c.d}</small>`:""}</div><div class="qty"><button onclick="chg('${k}',-1)">−</button><span>${c.q}</span><button onclick="chg('${k}',1)">+</button></div><div class="p">${fmt(c.q*c.p)}</div></div>`).join("");
- $("#ctot").textContent=fmt(totals().t);upd()}
-function openSheet(){sheet();$("#sheet").classList.add("show");$("#ov").classList.add("show")}
-function closeSheet(){$("#sheet").classList.remove("show");$("#ov").classList.remove("show")}
-document.querySelectorAll(".seg").forEach(sg=>sg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sg.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));upd()}));
-["nom","lote","obs"].forEach(i=>$("#"+i).addEventListener("input",upd));
-function upd(){const modo=$("#modo .on").dataset.v,pago=$("#pago .on").dataset.v;$("#lotef").style.display=modo.startsWith("Delivery")?"block":"none";
- let t="Hola! Quiero hacer un pedido:\n";cart.forEach(c=>{t+=`• ${c.q} × ${c.n}${c.d&&c.d.length<40?" ("+c.d+")":""} — ${fmt(c.q*c.p)}\n`});
- t+=`Total: ${fmt(totals().t)}\n\n`;const nom=$("#nom").value.trim(),lote=$("#lote").value.trim(),obs=$("#obs").value.trim();
- if(nom)t+=`Nombre: ${nom}\n`;t+=`Entrega: ${modo}${modo.startsWith("Delivery")&&lote?" · Lote "+lote:""}\nPago: ${pago}\n`;if(obs)t+=`Aclaraciones: ${obs}\n`;
- $("#send").href=wa(t)}
-let tt;function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("show"),1400)}
-render();
+const fmt=p=>typeof p==="number"?"$ "+p.toLocaleString("es-AR"):p;
+$("#wa").href="https://api.whatsapp.com/send?phone=5493412428092&text="+encodeURIComponent("Hola! ");
+$("#menu").innerHTML=SECTIONS.map((s,i)=>`<a href="#${s.id}" style="animation-delay:${.55+i*.12}s">${s.title}</a>`).join("");
+let io;
+function show(id){
+ const idx=SECTIONS.findIndex(s=>s.id===id);
+ if(idx<0){document.body.classList.remove("in");scrollTo(0,0);return}
+ document.body.classList.add("in");const s=SECTIONS[idx],nx=SECTIONS[(idx+1)%SECTIONS.length];
+ $("#tabs").innerHTML=SECTIONS.map(x=>`<a href="#${x.id}" class="${x.id===id?"on":""}">${x.title}<i></i></a>`).join("");
+ let h=`<div class="page"><div class="ph"><div class="tri"></div><h1>${s.title}</h1><p>${SUB[s.id]||""}</p></div>`;
+ for(const g of s.groups){
+  h+=`<div class="grp"><div class="gt"><h2>${g.title}</h2><span></span></div>${g.note?`<p class="gn">${g.note}</p>`:""}`;
+  if(g.chips){h+=`<div class="flav">${g.items.map(x=>`<div>${x}</div>`).join("")}</div>`}
+  else for(const [n,d,p] of g.items){
+   const pr=p===C?"":`<span class="p ${typeof p==="number"?"":"c"}">${fmt(p)}</span>`;
+   h+=`<div class="it"><div class="row"><span class="n">${n}${g.tag?`<span class="tag">${g.tag}</span>`:""}</span>${pr?`<span class="d"></span>${pr}`:""}</div>${d?`<div class="ds">${d}</div>`:""}</div>`}
+  h+=`</div>`}
+ h+=`<a class="next" href="#${nx.id}">Seguí con<b>${nx.title}</b></a></div>`;
+ $("#page").innerHTML=h;scrollTo(0,0);
+ const on=document.querySelector(".tabs a.on");if(on)on.scrollIntoView({inline:"center",block:"nearest"});
+ if(io)io.disconnect();
+ io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("v");io.unobserve(e.target)}}),{rootMargin:"0px 0px -6% 0px"});
+ document.querySelectorAll(".it,.gt,.flav div").forEach((el,i)=>{el.style.transitionDelay=(el.getBoundingClientRect().top<innerHeight?Math.min(i,12)*45:0)+"ms";io.observe(el)});
+}
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+addEventListener("scroll",()=>$("#bar").classList.toggle("sh",scrollY>10),{passive:true});
+show(location.hash.slice(1));
 </script>
 </body>
 </html>
