@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mar Bella · Centro de Estética en Funes</title>
+<meta name="description" content="Faciales, corporales y depilación en Funes. Turnos por WhatsApp. Juan Elorza 1357, Local 2.">
+<meta property="og:title" content="Mar Bella · Centro de Estética en Funes">
+<meta property="og:description" content="Tratamientos faciales, corporales y depilación. Reservá tu turno por WhatsApp.">
+<meta property="og:image" content="https://vittoriosacconi.github.io/marbella-estetica/img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#15a39c;--deep:#1d4b48;--cream:#faf5ec;--sand:#f1e8d9;--cta:#f06b55;--ink:#24403e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Jost,sans-serif;font-weight:300;color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:500;color:var(--deep);line-height:1.1}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--cta);color:#fff;text-decoration:none;font-weight:500;padding:16px 26px;border-radius:999px;font-size:16px;letter-spacing:.02em;box-shadow:0 10px 26px -10px rgba(240,107,85,.7);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:20px;height:20px;fill:#fff}
+.link{color:var(--teal);font-weight:500;text-decoration:none;border-bottom:1px solid currentColor}
+nav{position:sticky;top:0;z-index:20;background:rgba(250,245,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(29,75,72,.08)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+nav img{height:38px}
+nav ul{display:flex;gap:26px;list-style:none;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+nav ul a{text-decoration:none;color:var(--deep)}
+@media(max-width:700px){nav ul{display:none}}
+.hero{position:relative;overflow:hidden;padding:70px 0 90px;text-align:center}
+.hero:before{content:"";position:absolute;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(21,163,156,.14),transparent 65%);top:-220px;left:50%;transform:translateX(-50%)}
+.hero .logo{width:min(300px,70vw);position:relative}
+.hero .tag{font-size:13px;letter-spacing:.35em;text-transform:uppercase;color:var(--teal);margin:6px 0 34px;font-weight:400}
+.hero h1{font-size:clamp(40px,7vw,72px);max-width:760px;margin:0 auto}
+.hero h1 em{color:var(--teal)}
+.hero p.lead{max-width:520px;margin:22px auto 34px;font-size:18px}
+.rating{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:28px;font-size:14px;color:var(--deep)}
+.stars{color:var(--teal);letter-spacing:2px;font-size:16px}
+.rating b{font-weight:500}
+section{padding:80px 0}
+.kicker{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--teal);font-weight:500;margin-bottom:10px}
+h2{font-size:clamp(34px,5vw,50px);margin-bottom:16px}
+.intro{max-width:560px;font-size:17px;margin-bottom:44px}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.cat{background:#fff;border-radius:22px;padding:32px 28px;border:1px solid rgba(29,75,72,.08)}
+.cat .ico{width:54px;height:54px;border-radius:50%;background:var(--sand);display:grid;place-items:center;margin-bottom:18px}
+.cat .ico svg{width:28px;height:28px;stroke:var(--teal);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.cat h3{font-size:30px;margin-bottom:14px}
+.cat ul{list-style:none}
+.cat li{padding:10px 0;border-top:1px solid rgba(29,75,72,.08);display:flex;justify-content:space-between;gap:10px}
+.cat li span{color:var(--teal);font-size:13px;white-space:nowrap}
+.steps{background:var(--deep);color:#e9f1ef}
+.steps h2,.steps .kicker{color:#fff}
+.steps .kicker{color:#7fd6cf}
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:34px;margin-top:40px}
+.step .n{font-family:'Cormorant Garamond',serif;font-size:64px;color:#7fd6cf;line-height:1}
+.step h3{color:#fff;font-size:28px;margin:8px 0}
+.book{text-align:center}
+.picker{background:#fff;border-radius:28px;padding:40px 28px;max-width:720px;margin:0 auto;border:1px solid rgba(29,75,72,.08)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0 30px}
+.chip{border:1px solid rgba(29,75,72,.2);background:transparent;color:var(--deep);padding:10px 18px;border-radius:999px;font:inherit;font-size:15px;cursor:pointer;transition:.15s}
+.chip.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.when{display:flex;gap:10px;justify-content:center;margin-bottom:28px;flex-wrap:wrap}
+.preview{font-size:14px;color:#6c7f7d;margin-top:18px;font-style:italic}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:28px;overflow:hidden;background:#fff;border:1px solid rgba(29,75,72,.08)}
+.info .txt{padding:44px 38px}
+.info dl{display:grid;grid-template-columns:auto 1fr;gap:14px 22px;margin:26px 0 30px}
+.info dt{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);padding-top:3px}
+.open{display:inline-block;font-size:13px;padding:4px 12px;border-radius:999px;background:var(--sand);color:var(--deep);margin-left:6px}
+.info iframe{width:100%;height:100%;min-height:360px;border:0;filter:grayscale(.35)}
+@media(max-width:760px){.info{grid-template-columns:1fr}.info .txt{padding:34px 24px}}
+footer{padding:50px 0 120px;text-align:center;font-size:14px;color:#6c7f7d}
+footer img{height:44px;opacity:.9;margin-bottom:10px}
+.float{position:fixed;right:18px;bottom:18px;z-index:30}
+.float .btn{padding:15px 22px}
+@media(min-width:900px){.float{display:none}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a href="#"><img src="img/logo.png" alt="Mar Bella"></a>
+<ul><li><a href="#tratamientos">Tratamientos</a></li><li><a href="#turno">Turnos</a></li><li><a href="#visitanos">Visitanos</a></li></ul>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+<img class="logo" src="img/logo.png" alt="Mar Bella">
+<div class="tag">Centro de estética · Funes</div>
+<h1>Tu piel, en manos que <em>la conocen.</em></h1>
+<p class="lead">Faciales, corporales y depilación con un plan pensado para vos. Escribinos y te asesoramos sin compromiso.</p>
+<a class="btn wa" href="#"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.5-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Reservá tu turno</a>
+<div class="rating"><span class="stars">★★★★★</span><span><b>5,0</b> en Google · más de 440 reseñas</span></div>
+</div></header>
+
+<section id="tratamientos"><div class="wrap">
+<div class="kicker reveal">Tratamientos</div>
+<h2 class="reveal">Lo que hacemos</h2>
+<p class="intro reveal">Cada tratamiento arranca con una consulta: miramos tu piel, escuchamos qué querés lograr y armamos el plan juntas.</p>
+<div class="cats">
+<div class="cat reveal"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="6"/><path d="M9 11c1 1 2 1.3 3 1.3S14 12 15 11M9.5 8.5h.01M14.5 8.5h.01M7 20c1.5-2 3-2.8 5-2.8s3.5.8 5 2.8"/></svg></div>
+<h3>Faciales</h3><ul>
+<li>Higiene facial profunda <span>Limpieza</span></li>
+<li>Radiofrecuencia facial <span>Firmeza</span></li>
+<li>Tratamiento de acné <span>Piel grasa</span></li>
+<li>Skincare personalizado <span>Rutina</span></li></ul></div>
+<div class="cat reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M8 3c0 4 1 6 0 9s-1 6 0 9M16 3c0 4-1 6 0 9s1 6 0 9M8 12c2.5 1 5.5 1 8 0"/></svg></div>
+<h3>Corporales</h3><ul>
+<li>Remodelación corporal <span>Silueta</span></li>
+<li>Restauración de estrías <span>Textura</span></li>
+<li>Masajes <span>Relax</span></li></ul></div>
+<div class="cat reveal"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></div>
+<h3>Depilación</h3><ul>
+<li>Zonas chicas y grandes <span>Consultá</span></li>
+<li>Asesoría personalizada <span>Sin cargo</span></li></ul></div>
+</div>
+</div></section>
+
+<section class="steps"><div class="wrap">
+<div class="kicker reveal">Tu primera vez</div>
+<h2 class="reveal">Así es tu primer turno</h2>
+<div class="steps-grid">
+<div class="step reveal"><div class="n">01</div><h3>Nos escribís</h3><p>Por WhatsApp, contanos qué te gustaría mejorar. Te respondemos con días y horarios.</p></div>
+<div class="step reveal"><div class="n">02</div><h3>Evaluamos tu piel</h3><p>En el centro miramos tu caso y te explicamos qué tratamiento conviene y cuántas sesiones.</p></div>
+<div class="step reveal"><div class="n">03</div><h3>Empezás tu plan</h3><p>Seguimos tu evolución sesión a sesión y ajustamos lo que haga falta.</p></div>
+</div>
+</div></section>
+
+<section id="turno" class="book"><div class="wrap">
+<div class="kicker reveal">Turnos</div>
+<h2 class="reveal">Pedí tu turno en 10 segundos</h2>
+<div class="picker reveal">
+<p>¿Qué tratamiento te interesa?</p>
+<div class="chips" id="chips"></div>
+<p>¿Qué momento te queda mejor?</p>
+<div class="when chips" id="when"></div>
+<a class="btn wa" id="send" href="#"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.5-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Enviar por WhatsApp</a>
+<p class="preview" id="preview"></p>
+</div>
+</div></section>
+
+<section id="visitanos" style="padding-top:20px"><div class="wrap">
+<div class="info reveal">
+<div class="txt">
+<div class="kicker">Visitanos</div>
+<h2>Te esperamos en Funes</h2>
+<dl>
+<dt>Dirección</dt><dd>Juan Elorza 1357, Local 2<br>Funes, Santa Fe</dd>
+<dt>Horario</dt><dd>Lunes a viernes de 8 a 20 h <span class="open" id="open"></span></dd>
+<dt>Instagram</dt><dd><a class="link" href="https://www.instagram.com/marbella_estetica/" target="_blank">@marbella_estetica</a></dd>
+</dl>
+<a class="link" href="https://www.google.com/maps/search/?api=1&query=Juan+Elorza+1357+Funes+Santa+Fe" target="_blank">Cómo llegar →</a>
+</div>
+<iframe loading="lazy" src="https://www.google.com/maps?q=Juan+Elorza+1357,+Funes,+Santa+Fe&output=embed" title="Mapa"></iframe>
+</div>
+</div></section>
+
+<footer><img src="img/logo.png" alt=""><br>Mar Bella · Centro de Estética · Funes</footer>
+<div class="float"><a class="btn wa" href="#"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.5-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Turnos</a></div>
+
+<script>
+var PHONE='5493416744109';
+var T=['Higiene facial','Radiofrecuencia','Tratamiento de acné','Remodelación corporal','Estrías','Masajes','Depilación','No sé, quiero asesoramiento'];
+var W=['Mañana','Tarde','Me da igual'];
+var sel=T[0],when=W[2];
+function wa(msg){return 'https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg)}
+function chips(el,list,get,set){el.innerHTML='';list.forEach(function(t){var b=document.createElement('button');b.className='chip'+(t===get()?' on':'');b.textContent=t;b.onclick=function(){set(t);render()};el.appendChild(b)})}
+function msg(){var m='¡Hola Mar Bella! Quería pedir un turno para '+(sel.indexOf('No sé')===0?'una consulta de asesoramiento':sel.toLowerCase())+'.';if(when!=='Me da igual')m+=' Si puede ser, a la '+when.toLowerCase()+'.';return m}
+function render(){chips(document.getElementById('chips'),T,function(){return sel},function(t){sel=t});chips(document.getElementById('when'),W,function(){return when},function(t){when=t});document.getElementById('send').href=wa(msg());document.getElementById('preview').textContent='“'+msg()+'”'}
+render();
+document.querySelectorAll('.wa').forEach(function(a){if(a.id!=='send')a.href=wa('¡Hola Mar Bella! Quería consultar por un turno.');a.target='_blank'});
+(function(){var d=new Date(),day=d.getDay(),h=d.getHours()+d.getMinutes()/60,o=document.getElementById('open');o.textContent=(day>=1&&day<=5&&h>=8&&h<20)?'Abierto ahora':'Cerrado ahora'})();
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script>
+</body>
+</html>

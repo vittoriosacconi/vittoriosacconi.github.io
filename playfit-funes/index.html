@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PlayFit Funes · Entrená. Conectá. Transformá.</title>
+<meta name="description" content="Gimnasio en Funes: Bodypump, Funcional, Hyrox, Bodycombat, Step, Bodybalance y más. Yrigoyen 2272.">
+<meta property="og:title" content="PlayFit Funes · Horarios y clases">
+<meta property="og:description" content="Mirá qué clase hay hoy y reservá tu clase de prueba por WhatsApp.">
+<meta property="og:image" content="https://vittoriosacconi.github.io/playfit-funes/img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1215;--blue:#13a4e4;--paper:#f4f6f8;--cta:#e8157c;--line:rgba(15,18,21,.1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,sans-serif;color:var(--ink);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;line-height:.95;letter-spacing:.01em}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--cta);color:#fff;text-decoration:none;font-weight:800;padding:17px 28px;border-radius:12px;font-size:16px;text-transform:uppercase;letter-spacing:.04em;box-shadow:0 14px 30px -12px rgba(232,21,124,.8);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:20px;height:20px;fill:#fff}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+nav img{height:34px}
+nav ul{display:flex;gap:26px;list-style:none;font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.05em}
+nav ul a{text-decoration:none}
+@media(max-width:700px){nav ul{display:none}}
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--ink)}
+.hero .bg{position:absolute;inset:0;background:url(img/salon.jpg) center 35%/cover;opacity:.55}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,18,21,.1),rgba(15,18,21,.92))}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:64px}
+.hero h1{font-size:clamp(54px,13vw,150px)}
+.hero h1 span{display:block}
+.hero h1 .b{color:var(--blue)}
+.hero p{font-size:19px;max-width:520px;margin:22px 0 30px;color:#d6dde3}
+.next{display:inline-flex;gap:14px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:12px 18px;border-radius:12px;margin-left:16px;font-size:15px;vertical-align:middle}
+.next b{color:var(--blue);font-weight:800}
+@media(max-width:640px){.next{margin:16px 0 0}}
+.stats{background:var(--ink);color:#fff;padding:26px 0}
+.stats .wrap{display:flex;justify-content:space-around;gap:20px;flex-wrap:wrap;text-align:center}
+.stats b{font-family:Anton,sans-serif;font-size:42px;color:var(--blue);display:block;line-height:1;font-weight:400}
+.stats span{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:#aab4bd}
+section{padding:90px 0}
+.kicker{font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+h2{font-size:clamp(46px,7vw,80px);margin-bottom:18px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:34px 0 22px}
+.days button{flex:none;font:inherit;font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.05em;padding:12px 18px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+.days button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.days button small{display:block;font-weight:500;font-size:11px;opacity:.6;text-transform:none;letter-spacing:0}
+.grid{border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.cls{display:grid;grid-template-columns:90px 1fr auto;align-items:center;gap:16px;padding:16px 22px;border-top:1px solid var(--line);transition:background .2s}
+.cls:first-child{border-top:0}
+.cls .h{font-family:Anton,sans-serif;font-size:28px}
+.cls .n{font-weight:800;text-transform:uppercase;letter-spacing:.03em}
+.cls .d{font-size:14px;color:#5d6873}
+.cls .tag{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--blue)}
+.cls.past{opacity:.4}
+.cls.nx{background:#eaf7fd}
+.note{font-size:13px;color:#6b7680;margin-top:12px}
+.classes{background:var(--paper)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:40px}
+.card{background:#fff;border-radius:18px;padding:26px;border:1px solid var(--line)}
+.card h3{font-size:30px;margin-bottom:8px}
+.card p{font-size:15px;color:#4b5660}
+.card .lvl{display:flex;gap:4px;margin-top:14px}
+.card .lvl i{width:22px;height:5px;border-radius:3px;background:#dfe5ea}
+.card .lvl i.f{background:var(--blue)}
+.photos{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px;margin-top:40px;height:420px}
+.photos div{border-radius:18px;background-size:cover;background-position:center}
+@media(max-width:760px){.photos{grid-template-columns:1fr 1fr;height:auto;grid-auto-rows:200px}.photos div:first-child{grid-column:span 2}}
+.trial{background:var(--ink);color:#fff;text-align:center}
+.trial h2{color:#fff}
+.trial h2 span{color:var(--blue)}
+.trial p{font-size:19px;color:#c3ccd4;max-width:540px;margin:0 auto 32px}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.visit dl{display:grid;grid-template-columns:auto 1fr;gap:14px 24px;margin:24px 0;font-size:17px}
+.visit dt{font-weight:800;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--blue);padding-top:4px}
+.visit iframe{width:100%;height:380px;border:0;border-radius:18px}
+.visit a.l{font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.05em;text-decoration:none;border-bottom:2px solid var(--blue)}
+@media(max-width:820px){.visit{grid-template-columns:1fr}}
+footer{padding:44px 0 120px;text-align:center;font-size:14px;color:#6b7680;border-top:1px solid var(--line)}
+footer img{height:40px;margin-bottom:8px}
+.float{position:fixed;right:18px;bottom:18px;z-index:30}
+@media(min-width:900px){.float{display:none}}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a href="#"><img src="img/logo.png" alt="PlayFit"></a>
+<ul><li><a href="#horarios">Horarios</a></li><li><a href="#clases">Clases</a></li><li><a href="#visitanos">Dónde estamos</a></li></ul>
+</div></nav>
+
+<header class="hero"><div class="bg"></div><div class="wrap">
+<h1><span>Entrená.</span><span class="b">Conectá.</span><span>Transformá.</span></h1>
+<p>Clases grupales todos los días en Funes: fuerza, funcional, Hyrox, Bodypump, Bodycombat y más. Tu primera clase es para conocernos.</p>
+<a class="btn wa" href="#"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.5-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Quiero una clase de prueba</a>
+<span class="next" id="next"></span>
+</div></header>
+
+<div class="stats"><div class="wrap">
+<div><b>+9</b><span>años en Funes</span></div>
+<div><b>10</b><span>tipos de clase</span></div>
+<div><b id="nWeek">60</b><span>clases por semana</span></div>
+<div><b>+4.400</b><span>en la comunidad</span></div>
+</div></div>
+
+<section id="horarios"><div class="wrap">
+<div class="kicker reveal">Horarios</div>
+<h2 class="reveal">¿Qué hay hoy?</h2>
+<p class="reveal" style="font-size:18px;max-width:560px">Elegí el día y mirá todas las clases. La próxima siempre aparece marcada.</p>
+<div class="days" id="days"></div>
+<div class="grid" id="grid"></div>
+<p class="note">Horarios sujetos a cambios. Confirmá tu lugar por WhatsApp.</p>
+</div></section>
+
+<section id="clases" class="classes"><div class="wrap">
+<div class="kicker reveal">Clases</div>
+<h2 class="reveal">Elegí tu forma de moverte</h2>
+<div class="cgrid" id="cards"></div>
+<div class="photos">
+<div class="reveal" style="background-image:url(img/clase.jpg)"></div>
+<div class="reveal" style="background-image:url(img/stretching.jpg)"></div>
+<div class="reveal" style="background-image:url(img/balance.jpg)"></div>
+</div>
+</div></section>
+
+<section class="trial"><div class="wrap">
+<h2 class="reveal">Tu primera clase<br><span>la elegís vos</span></h2>
+<p class="reveal">Escribinos qué clase te tienta y en qué horario, y te esperamos. Sin vueltas.</p>
+<a class="btn wa reveal" href="#"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.5-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Reservar por WhatsApp</a>
+</div></section>
+
+<section id="visitanos"><div class="wrap visit">
+<div class="reveal">
+<div class="kicker">Dónde estamos</div>
+<h2>Yrigoyen 2272</h2>
+<dl>
+<dt>Lun a Vie</dt><dd>7:30 a 21 h</dd>
+<dt>Sábados</dt><dd>8 a 12 h</dd>
+<dt>Instagram</dt><dd><a href="https://www.instagram.com/playfit.funes/" target="_blank">@playfit.funes</a></dd>
+</dl>
+<a class="l" href="https://www.google.com/maps/search/?api=1&query=Play+Fit+Funes+Yrigoyen+2272" target="_blank">Cómo llegar →</a>
+</div>
+<iframe class="reveal" loading="lazy" src="https://www.google.com/maps?q=Hip%C3%B3lito+Yrigoyen+2272,+Funes,+Santa+Fe&output=embed" title="Mapa"></iframe>
+</div></section>
+
+<footer><img src="img/logo.png" alt=""><br>PlayFit Funes · Tu mejor versión</footer>
+<div class="float"><a class="btn wa" href="#"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.5-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Clase de prueba</a></div>
+
+<script>
+var PHONE='5493416490085';
+function wa(m){return 'https://wa.me/'+PHONE+'?text='+encodeURIComponent(m)}
+var C={
+ 'Programa de Fuerza':['Fuerza','Rutina guiada con barras y pesas para ganar fuerza de verdad.',3],
+ 'Bodypump':['Pesas','Barra y discos al ritmo de la música. Tonifica todo el cuerpo.',2],
+ 'Funcional':['Cardio + fuerza','Circuitos dinámicos para moverte mejor en el día a día.',2],
+ 'Hyrox':['Competición','Entrenamiento estilo Hyrox: correr, empujar, tirar. Para los que van por más.',3],
+ 'GAP':['Glúteos · abdomen · piernas','Trabajo localizado, ideal para tonificar.',2],
+ 'Bodycombat':['Cardio','Golpes y patadas de artes marciales, sin contacto. Puro desahogo.',2],
+ 'Step':['Cardio','Coreografías sobre el step. Divertido y para todos los niveles.',1],
+ 'Stretching':['Movilidad','Elongación y movilidad para soltar tensiones.',1],
+ 'Abdominales':['Core','Media hora enfocada en zona media.',2],
+ 'Bodybalance':['Mente y cuerpo','Yoga, tai chi y pilates en una clase para bajar un cambio.',1]};
+var LMV=[['07:15','Programa de Fuerza'],['08:15','Bodypump'],['09:30','Funcional'],['14:30','Hyrox'],['15:00','Bodypump'],['16:15','GAP'],['17:00','Funcional'],['17:00','Programa de Fuerza'],['18:00','Funcional'],['19:00','Bodypump'],['20:00','Bodycombat']];
+var MJ=[['08:15','Step'],['09:15','Bodypump'],['10:30','Stretching'],['15:00','Bodycombat'],['16:00','Bodypump'],['17:00','Funcional'],['17:30','Abdominales'],['18:00','Funcional'],['18:15','Bodybalance'],['19:00','Hyrox'],['19:15','Step'],['20:00','Bodypump']];
+var S={1:LMV,2:MJ,3:LMV,4:MJ,5:LMV.slice(0,10),6:[['08:30','Hyrox'],['09:30','Hyrox'],['09:30','Bodypump'],['10:30','Bodybalance']]};
+var N=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],NL=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+var now=new Date(),today=now.getDay(),mins=now.getHours()*60+now.getMinutes(),cur=today===0?1:today;
+function m(t){var p=t.split(':');return +p[0]*60+ +p[1]}
+function nextOf(d){var l=S[d]||[];for(var i=0;i<l.length;i++)if(d!==today||m(l[i][0])>mins)return l[i];return null}
+function render(){
+ var dd=document.getElementById('days');dd.innerHTML='';
+ [1,2,3,4,5,6].forEach(function(d){var b=document.createElement('button');b.className=d===cur?'on':'';b.innerHTML=N[d]+(d===today?'<small>hoy</small>':'<small>'+S[d].length+' clases</small>');b.onclick=function(){cur=d;render()};dd.appendChild(b)});
+ var g=document.getElementById('grid');g.innerHTML='';var nx=cur===today?nextOf(cur):null;
+ S[cur].forEach(function(c){var r=document.createElement('div'),past=cur===today&&m(c[0])<=mins;r.className='cls'+(past?' past':'')+(nx===c?' nx':'');
+  r.innerHTML='<div class="h">'+c[0]+'</div><div><div class="n">'+c[1]+'</div><div class="d">'+C[c[1]][0]+'</div></div><div class="tag">'+(nx===c?'Próxima':'')+'</div>';g.appendChild(r)});
+}
+render();
+(function(){var el=document.getElementById('next'),n=S[today]?nextOf(today):null;
+ if(n)el.innerHTML='Próxima clase hoy: <b>'+n[0]+' · '+n[1]+'</b>';
+ else{var d=today,f=null;for(var i=1;i<8&&!f;i++){d=(today+i)%7;if(S[d])f=S[d][0]}el.innerHTML='Próxima clase: <b>'+NL[d]+' '+f[0]+' · '+f[1]+'</b>'}})();
+var tot=0;for(var k in S)tot+=S[k].length;document.getElementById('nWeek').textContent=tot;
+var cd=document.getElementById('cards');Object.keys(C).forEach(function(k){var c=C[k],e=document.createElement('div');e.className='card reveal';e.innerHTML='<div class="kicker" style="margin-bottom:6px">'+c[0]+'</div><h3>'+k+'</h3><p>'+c[1]+'</p><div class="lvl" title="Intensidad">'+[1,2,3].map(function(i){return '<i class="'+(i<=c[2]?'f':'')+'"></i>'}).join('')+'</div>';cd.appendChild(e)});
+document.querySelectorAll('.wa').forEach(function(a){a.href=wa('¡Hola PlayFit! Quiero hacer una clase de prueba. ¿Qué días tienen lugar?');a.target='_blank'});
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script>
+</body>
+</html>

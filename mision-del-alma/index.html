@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Misión del Alma · Vivero amigable en Funes</title>
+<meta name="description" content="Vivero y deco en Funes. Plantas de interior y exterior, flores, macetas y regalos. Córdoba 1115.">
+<meta property="og:title" content="Misión del Alma · Vivero amigable en Funes">
+<meta property="og:description" content="Plantas, flores, macetas y deco. Consultá stock por WhatsApp.">
+<meta property="og:image" content="https://vittoriosacconi.github.io/mision-del-alma/img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1f6b5a;--deep:#163f36;--cream:#f5f0e5;--paper:#fbf8f1;--cta:#e0703a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:#2b3a35;background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fraunces,serif;font-weight:400;color:var(--deep);line-height:1.05}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--cta);color:#fff;text-decoration:none;font-weight:700;padding:16px 26px;border-radius:14px;font-size:16px;box-shadow:0 12px 28px -12px rgba(224,112,58,.8);transition:transform .2s;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:20px;height:20px;fill:#fff}
+.ghost{color:var(--green);font-weight:700;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:2px}
+nav{position:absolute;top:0;left:0;right:0;z-index:20}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:86px}
+nav img{height:62px;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+nav ul{display:flex;gap:26px;list-style:none;font-weight:500;font-size:15px}
+nav ul a{text-decoration:none;color:#fff}
+@media(max-width:700px){nav ul{display:none}}
+.hero{background:var(--deep);color:#fff;padding:130px 0 80px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:50px;align-items:center}
+.hero .pics{position:relative;height:560px}
+.hero .pics div{position:absolute;border-radius:26px;background-size:cover;background-position:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.hero .p1{inset:0 18% 12% 0;background-image:url(img/orquidea.jpg)}
+.hero .p2{width:46%;height:52%;right:0;bottom:0;background-image:url(img/cala.jpg);border:6px solid var(--deep)}
+@media(max-width:820px){.hero{padding:110px 0 60px}.hero .wrap{grid-template-columns:1fr}.hero .pics{height:380px;order:-1}}
+.hero .pill{display:inline-block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.15);backdrop-filter:blur(6px);padding:7px 14px;border-radius:999px;margin-bottom:20px}
+.hero h1{color:#fff;font-size:clamp(46px,6.5vw,84px)}
+.hero h1 em{font-style:italic;color:#bfe3c9}
+.hero p{font-size:19px;max-width:520px;margin:20px 0 32px;color:#e7efe9}
+.hero .row{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.hero .open{font-size:15px;display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;background:#bfe3c9;box-shadow:0 0 0 4px rgba(191,227,201,.25)}
+section{padding:90px 0}
+.kicker{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--green);font-weight:700;margin-bottom:12px}
+h2{font-size:clamp(36px,5.5vw,58px);margin-bottom:18px}
+h2 em{font-style:italic;color:var(--green)}
+.lead{font-size:18px;max-width:560px}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:46px}
+.cat{background:var(--cream);border-radius:20px;padding:26px 24px}
+.cat .e{font-size:30px;margin-bottom:10px}
+.cat h3{font-size:25px;margin-bottom:6px}
+.cat p{font-size:15px;color:#52615c}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px;margin-top:46px}
+.gallery div{border-radius:18px;background-size:cover;background-position:center;position:relative;overflow:hidden}
+.gallery div span{position:absolute;left:14px;bottom:12px;color:#fff;font-family:Fraunces,serif;font-size:20px;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.g1{grid-row:span 2}.g4{grid-column:span 2}
+@media(max-width:760px){.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:180px}.g4{grid-column:span 2}}
+.ask{background:var(--deep);color:#dbe8e2;border-radius:32px;padding:60px 40px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.ask h2{color:#fff}.ask h2 em{color:#bfe3c9}.ask .kicker{color:#bfe3c9}
+.form{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:26px}
+.form label{font-size:14px;color:#bfd2ca;display:block;margin-bottom:8px}
+.form input{width:100%;font:inherit;font-size:17px;padding:15px 16px;border-radius:12px;border:0;margin-bottom:14px;background:#fff;color:#22312c}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.sugg button{font:inherit;font-size:13px;background:transparent;color:#dbe8e2;border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:999px;cursor:pointer}
+.form .btn{width:100%;justify-content:center}
+@media(max-width:820px){.ask{grid-template-columns:1fr;padding:44px 24px}}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.hours{list-style:none;margin:26px 0}
+.hours li{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid rgba(22,63,54,.12);font-size:17px}
+.hours li.today{font-weight:700;color:var(--green)}
+.visit iframe{width:100%;height:420px;border:0;border-radius:24px}
+@media(max-width:820px){.visit{grid-template-columns:1fr}}
+.ig{text-align:center;background:var(--cream)}
+.ig .big{font-family:Fraunces,serif;font-size:clamp(56px,10vw,110px);color:var(--green);line-height:1}
+footer{padding:46px 0 120px;text-align:center;font-size:14px;color:#6b7b75}
+footer img{width:80px;border-radius:50%;margin-bottom:10px}
+.float{position:fixed;right:18px;bottom:18px;z-index:30}
+@media(min-width:900px){.float{display:none}}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a href="#"><img src="img/logo.png" alt="Misión del Alma"></a>
+<ul><li><a href="#plantas">Plantas</a></li><li><a href="#consulta">Consultá stock</a></li><li><a href="#visitanos">Visitanos</a></li></ul>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+<div>
+<span class="pill">Vivero &amp; Deco · Funes</span>
+<h1>Plantas con <em>alma</em>, gente que sabe.</h1>
+<p>El vivero amigable de Funes: plantas de interior y exterior, flores de estación, macetas, deco y regalos. Vení a recorrerlo o preguntanos por WhatsApp.</p>
+<div class="row">
+<a class="btn wa" href="#"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.5-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Escribinos</a>
+<span class="open"><span class="dot"></span><span id="openTxt"></span></span>
+</div>
+</div>
+<div class="pics"><div class="p1"></div><div class="p2"></div></div>
+</div></header>
+
+<section id="plantas"><div class="wrap">
+<div class="kicker reveal">Qué vas a encontrar</div>
+<h2 class="reveal">Todo para tu <em>verde</em></h2>
+<p class="lead reveal">Desde la plantita para el escritorio hasta el jardín completo. Y si no sabés qué elegir, te ayudamos según tu luz, tu espacio y cuánto tiempo le podés dedicar.</p>
+<div class="cats">
+<div class="cat reveal"><div class="e">🪴</div><h3>Plantas de interior</h3><p>Alocasias, calas, potus, orquídeas y las que aguantan poca luz.</p></div>
+<div class="cat reveal"><div class="e">🌿</div><h3>Exterior y jardín</h3><p>Arbustos, aromáticas, sansevierias y plantas de estación.</p></div>
+<div class="cat reveal"><div class="e">🌸</div><h3>Flores para regalar</h3><p>Ramos y arreglos para cumpleaños, el día de la madre o porque sí.</p></div>
+<div class="cat reveal"><div class="e">🏺</div><h3>Macetas &amp; deco</h3><p>Macetas, cestería, adornos de jardín y objetos para la casa.</p></div>
+<div class="cat reveal"><div class="e">🧪</div><h3>Tierra y cuidados</h3><p>Sustratos, fertilizantes y todo lo que tu planta necesita.</p></div>
+<div class="cat reveal"><div class="e">💬</div><h3>Asesoramiento</h3><p>¿Se te está muriendo una planta? Mandanos una foto y te decimos qué hacer.</p></div>
+</div>
+<div class="gallery">
+<div class="g1 reveal" style="background-image:url(img/invernadero.jpg)"><span>El invernadero</span></div>
+<div class="reveal" style="background-image:url(img/orquidea.jpg)"><span>Orquídeas</span></div>
+<div class="reveal" style="background-image:url(img/claveles.jpg)"><span>Flores de estación</span></div>
+<div class="g1 reveal" style="background-image:url(img/local.jpg)"><span>Atención de verdad</span></div>
+<div class="g4 reveal" style="background-image:url(img/mostrador.jpg)"><span>Deco y regalos</span></div>
+</div>
+</div></section>
+
+<section id="consulta" style="padding-top:20px"><div class="wrap">
+<div class="ask reveal">
+<div><div class="kicker">Consultá stock</div>
+<h2>¿Lo tienen? <em>Preguntá antes de venir.</em></h2>
+<p>Escribí qué estás buscando y te llega directo a nuestro WhatsApp. Te respondemos con foto y precio.</p></div>
+<div class="form">
+<label for="q">¿Qué planta o producto buscás?</label>
+<input id="q" placeholder="Ej: una alocasia grande">
+<div class="sugg" id="sugg"></div>
+<button class="btn" id="askBtn"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.5-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Preguntar por WhatsApp</button>
+</div>
+</div>
+</div></section>
+
+<section id="visitanos"><div class="wrap visit">
+<div class="reveal">
+<div class="kicker">Visitanos</div>
+<h2>Córdoba 1115,<br><em>Funes</em></h2>
+<ul class="hours" id="hours"></ul>
+<a class="ghost" href="https://www.google.com/maps/search/?api=1&query=Vivero+Misi%C3%B3n+del+Alma+C%C3%B3rdoba+1115+Funes" target="_blank">Cómo llegar →</a>
+</div>
+<iframe class="reveal" loading="lazy" src="https://www.google.com/maps?q=C%C3%B3rdoba+1115,+Funes,+Santa+Fe&output=embed" title="Mapa"></iframe>
+</div></section>
+
+<section class="ig"><div class="wrap">
+<div class="big reveal">+8.500</div>
+<p class="reveal" style="font-size:19px;margin:10px 0 24px">personas ya siguen nuestros reels (sí, los del vivero que te hacen reír).</p>
+<a class="ghost reveal" href="https://www.instagram.com/misiondelalmavivero/" target="_blank">@misiondelalmavivero</a>
+</div></section>
+
+<footer><img src="img/logo.png" alt=""><br>Misión del Alma · Vivero amigable · Funes</footer>
+<div class="float"><a class="btn wa" href="#"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.5-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Consultar</a></div>
+
+<script>
+var PHONE='5493413525357';
+function wa(m){return 'https://wa.me/'+PHONE+'?text='+encodeURIComponent(m)}
+document.querySelectorAll('.wa').forEach(function(a){a.href=wa('¡Hola Misión del Alma! Quería hacer una consulta.');a.target='_blank'});
+var S=['Orquídea','Alocasia','Ramo de flores','Maceta grande','Tierra / sustrato','Algo para regalar'];
+var sg=document.getElementById('sugg'),q=document.getElementById('q');
+S.forEach(function(s){var b=document.createElement('button');b.textContent=s;b.onclick=function(){q.value=s;q.focus()};sg.appendChild(b)});
+document.getElementById('askBtn').onclick=function(){var v=q.value.trim();window.open(wa(v?'¡Hola! ¿Tienen '+v.toLowerCase()+'? Me pasarían foto y precio 🙌':'¡Hola Misión del Alma! Quería consultar por stock.'),'_blank')};
+var H=[['Domingo',9.5,13,'9:30 a 13 h'],['Lunes',9,19,'9 a 19 h'],['Martes',9,19,'9 a 19 h'],['Miércoles',9,19,'9 a 19 h'],['Jueves',9,19,'9 a 19 h'],['Viernes',9,19,'9 a 19 h'],['Sábado',9.5,19,'9:30 a 19 h']];
+var d=new Date(),day=d.getDay(),h=d.getHours()+d.getMinutes()/60,ul=document.getElementById('hours');
+[1,2,3,4,5,6,0].forEach(function(i){var li=document.createElement('li');if(i===day)li.className='today';li.innerHTML='<span>'+H[i][0]+(i===day?' · hoy':'')+'</span><span>'+H[i][3]+'</span>';ul.appendChild(li)});
+var t=H[day],open=h>=t[1]&&h<t[2];
+document.getElementById('openTxt').textContent=open?'Abierto ahora · hasta las '+t[3].split(' a ')[1]:'Ahora cerrado · abrimos '+(h<t[1]?'hoy':'mañana')+' a las '+(h<t[1]?t[3]:H[(day+1)%7][3]).split(' a ')[0]+' h';
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script>
+</body>
+</html>
