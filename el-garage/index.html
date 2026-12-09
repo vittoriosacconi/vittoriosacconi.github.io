@@ -42,7 +42,7 @@ img{display:block;max-width:100%}
 .hint{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.22em;color:var(--mut)}
 .hint i{width:1px;height:38px;background:linear-gradient(var(--txt),transparent);animation:drip 1.6s infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-.shot{position:relative;height:min(82vh,860px);aspect-ratio:1045/1853;justify-self:center;border-radius:22px;overflow:hidden;--e:calc(var(--p,0)*135% - 18%);box-shadow:0 40px 120px #000a}
+.shot{position:relative;width:min(100%,calc(78vh * 1045 / 1110));aspect-ratio:1045/1110;justify-self:center;border-radius:22px;overflow:hidden;--e:calc(var(--p,0)*135% - 18%);box-shadow:0 40px 120px #000a}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .dirt{-webkit-mask-image:linear-gradient(100deg,transparent calc(var(--e) - 4%),#000 calc(var(--e) + 6%));mask-image:linear-gradient(100deg,transparent calc(var(--e) - 4%),#000 calc(var(--e) + 6%))}
 .foam{-webkit-mask-image:linear-gradient(100deg,transparent calc(var(--e) - 16%),#000 calc(var(--e) - 7%),#000 calc(var(--e) + 1%),transparent calc(var(--e) + 7%));mask-image:linear-gradient(100deg,transparent calc(var(--e) - 16%),#000 calc(var(--e) - 7%),#000 calc(var(--e) + 1%),transparent calc(var(--e) + 7%))}
@@ -102,12 +102,13 @@ footer{padding:40px clamp(18px,4vw,64px);border-top:1px solid var(--line);displa
 @media (max-width:860px){
   .wash{height:260vh}
   .stage{grid-template-columns:1fr;padding:0;align-items:end}
-  .shot{position:absolute;inset:0;height:100%;width:100%;aspect-ratio:auto;border-radius:0}
-  .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(#0f101200 35%,#0f1012f0 82%)}
-  .meter{top:76px;bottom:auto}
-  .copy{z-index:2;min-height:46vh}
-  .step{justify-content:flex-end;inset:0 20px 30px}
-  .step h1,.step h2{font-size:clamp(40px,12vw,64px)}
+  .stage{display:flex;flex-direction:column;justify-content:flex-start;padding:74px 0 0;gap:0}
+  .shot{order:-1;width:100%;border-radius:0;box-shadow:none}
+  .meter{left:12px;right:12px;bottom:12px}
+  .copy{z-index:2;flex:1;width:100%;min-height:0}
+  .step{justify-content:flex-start;inset:0 20px;padding-top:22px;gap:14px}
+  .step h1,.step h2{font-size:clamp(36px,10.5vw,56px)}
+  .step p{font-size:15px}
   .row{grid-template-columns:1fr;gap:10px}
   .row .go{justify-self:start}
   .gal{grid-template-columns:repeat(2,1fr)}
@@ -148,9 +149,9 @@ footer{padding:40px clamp(18px,4vw,64px);border-top:1px solid var(--line);displa
       </div>
     </div>
     <div class="shot" id="shot" role="img" aria-label="BMW M340i en el taller de El Garage, antes y después del lavado">
-      <img src="img/m340.jpg" alt="" fetchpriority="high">
-      <img class="dirt" src="img/dirt.webp" alt="">
-      <img class="foam" src="img/foam.webp" alt="">
+      <img src="img/m340c.jpg" alt="" fetchpriority="high">
+      <img class="dirt" src="img/dirtc.webp" alt="">
+      <img class="foam" src="img/foamc.webp" alt="">
       <div class="gloss"></div>
       <div class="meter"><span id="pct">SUCIO</span><b></b><span>M340i</span></div>
     </div>
