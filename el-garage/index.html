@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El Garage Detailing · Funes</title>
+<meta name="description" content="Detailing en Funes: preparación integral, tratamiento cerámico, PPF y corrección de pintura. Reservá tu turno en 30 segundos.">
+<meta property="og:title" content="El Garage Detailing · Funes">
+<meta property="og:description" content="Traelo sucio. Te lo devolvemos como nunca lo viste. Reservá tu turno en 30 segundos.">
+<meta property="og:image" content="https://vittoriosacconi.github.io/el-garage/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f1012">
+<style>
+@font-face{font-family:Archivo;src:url(Archivo.ttf) format("truetype");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--bg:#0f1012;--bg2:#17181b;--line:#2a2c30;--txt:#f1f1ee;--mut:#8d9198;--cta:#41d7ef;--ctaInk:#04252b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:Archivo,system-ui,sans-serif;font-stretch:100%;-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wide{font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:.92}
+:focus-visible{outline:2px solid var(--cta);outline-offset:3px}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(18px,4vw,48px);background:linear-gradient(#0f1012e6,#0f101200)}
+.brand{display:flex;align-items:center;gap:12px}
+.badge{font-stretch:125%;font-weight:900;font-size:13px;line-height:.95;color:#0f1012;background:var(--txt);padding:7px 10px 6px;border-radius:6px 14px 6px 14px;transform:rotate(-4deg);text-align:center}
+.brand span{font-size:12px;letter-spacing:.28em;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--cta);color:var(--ctaInk);font-weight:700;font-size:15px;padding:13px 20px;border-radius:999px;border:0;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+
+/* HERO: lavado con el scroll */
+.wash{height:290vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(20px,4vw,64px);padding:90px clamp(18px,4vw,64px) 40px;overflow:hidden}
+.copy{position:relative;min-height:46vh}
+.step{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:22px;opacity:0;transform:translateY(16px);transition:opacity .45s,transform .45s;pointer-events:none}
+.step.on{opacity:1;transform:none;pointer-events:auto}
+.step h1,.step h2{font-size:clamp(46px,7.4vw,112px)}
+.step h1 em,.step h2 em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--txt)}
+.step p{color:var(--mut);font-size:clamp(16px,1.4vw,19px);max-width:34ch}
+.hint{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.22em;color:var(--mut)}
+.hint i{width:1px;height:38px;background:linear-gradient(var(--txt),transparent);animation:drip 1.6s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.shot{position:relative;height:min(82vh,860px);aspect-ratio:1045/1853;justify-self:center;border-radius:22px;overflow:hidden;--e:calc(var(--p,0)*135% - 18%);box-shadow:0 40px 120px #000a}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dirt{-webkit-mask-image:linear-gradient(100deg,transparent calc(var(--e) - 4%),#000 calc(var(--e) + 6%));mask-image:linear-gradient(100deg,transparent calc(var(--e) - 4%),#000 calc(var(--e) + 6%))}
+.foam{-webkit-mask-image:linear-gradient(100deg,transparent calc(var(--e) - 16%),#000 calc(var(--e) - 7%),#000 calc(var(--e) + 1%),transparent calc(var(--e) + 7%));mask-image:linear-gradient(100deg,transparent calc(var(--e) - 16%),#000 calc(var(--e) - 7%),#000 calc(var(--e) + 1%),transparent calc(var(--e) + 7%))}
+.gloss{position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 40%,#ffffff2e 48%,transparent 56%);transform:translateX(calc((var(--g,0) * 160%) - 80%));pointer-events:none;mix-blend-mode:screen}
+.meter{position:absolute;left:16px;right:16px;bottom:16px;display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.18em;background:#0f1012b3;backdrop-filter:blur(8px);padding:10px 14px;border-radius:999px}
+.meter b{flex:1;height:3px;background:var(--line);border-radius:3px;position:relative;overflow:hidden}
+.meter b::after{content:"";position:absolute;inset:0;width:calc(var(--p,0)*100%);background:var(--cta)}
+
+/* BLOQUES */
+section{padding:clamp(70px,10vw,130px) clamp(18px,4vw,64px)}
+.kicker{font-size:13px;letter-spacing:.26em;color:var(--mut);margin-bottom:18px}
+h2.big{font-size:clamp(38px,5.4vw,78px);max-width:16ch}
+.brands{border-block:1px solid var(--line);padding:26px 0;overflow:hidden;white-space:nowrap}
+.brands div{display:inline-flex;gap:56px;animation:roll 26s linear infinite;font-stretch:125%;font-weight:800;font-size:clamp(22px,3vw,34px);color:#3a3d42}
+.brands div span.cert{color:var(--txt);font-stretch:100%;font-weight:500;font-size:16px;letter-spacing:.06em;align-self:center}
+@keyframes roll{to{transform:translateX(-50%)}}
+
+.svc{margin-top:48px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1.1fr 1.4fr auto;gap:24px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line);cursor:pointer;transition:background .2s,padding .2s}
+.row:hover{background:var(--bg2);padding-inline:18px}
+.row h3{font-stretch:125%;font-weight:750;font-size:clamp(20px,2.2vw,28px);text-transform:uppercase;line-height:1}
+.row h3 small{display:block;font-stretch:100%;font-weight:500;font-size:13px;letter-spacing:.16em;color:var(--cta);margin-top:8px;text-transform:uppercase}
+.row p{color:var(--mut)}
+.row .go{font-size:14px;color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:9px 16px;white-space:nowrap}
+
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+.gal figure{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:9/15;background:var(--bg2)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 16px;background:linear-gradient(transparent,#000c);font-size:14px}
+.gal figcaption b{display:block;font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:15px}
+
+/* RESERVA */
+.book{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:start}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,34px)}
+.panel h4{font-size:12px;letter-spacing:.22em;color:var(--mut);font-weight:600;margin:22px 0 12px}
+.panel h4:first-child{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--txt);font:inherit;font-size:14px;padding:10px 14px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--txt);color:var(--bg);border-color:var(--txt)}
+.panel input{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--txt);font:inherit;font-size:15px;padding:13px 14px;border-radius:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sum{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.sum strong{color:var(--txt);font-weight:600}
+.panel .btn{width:100%;justify-content:center;margin-top:16px;font-size:16px;padding:16px}
+.note{font-size:13px;color:var(--mut);margin-top:10px;text-align:center}
+.side p{color:var(--mut);max-width:40ch;margin-top:18px}
+.facts{margin-top:34px;display:grid;gap:18px}
+.facts div{display:flex;gap:14px;align-items:baseline;border-top:1px solid var(--line);padding-top:16px}
+.facts dt{font-size:12px;letter-spacing:.2em;color:var(--mut);width:110px;flex:none}
+.facts dd a{border-bottom:1px solid var(--line)}
+.stars{color:var(--cta);letter-spacing:.1em}
+
+footer{padding:40px clamp(18px,4vw,64px);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--mut);font-size:13px}
+.fab{position:fixed;right:16px;bottom:16px;z-index:60;display:none;box-shadow:0 10px 30px #0008}
+
+@media (max-width:860px){
+  .wash{height:260vh}
+  .stage{grid-template-columns:1fr;padding:0;align-items:end}
+  .shot{position:absolute;inset:0;height:100%;width:100%;aspect-ratio:auto;border-radius:0}
+  .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(#0f101200 35%,#0f1012f0 82%)}
+  .meter{top:76px;bottom:auto}
+  .copy{z-index:2;min-height:46vh}
+  .step{justify-content:flex-end;inset:0 20px 30px}
+  .step h1,.step h2{font-size:clamp(40px,12vw,64px)}
+  .row{grid-template-columns:1fr;gap:10px}
+  .row .go{justify-self:start}
+  .gal{grid-template-columns:repeat(2,1fr)}
+  .book{grid-template-columns:1fr}
+  .nav .btn{display:none}
+  .fab{display:inline-flex}
+}
+@media (prefers-reduced-motion:reduce){
+  .wash{height:auto}.stage{position:relative}.dirt,.foam{display:none}.brands div{animation:none}
+  .step{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="El Garage Detailing, inicio"><div class="badge">EL<br>GARAGE</div><span>DETAILING · FUNES</span></a>
+  <a class="btn" href="#reservar">Reservar turno</a>
+</header>
+
+<main id="top">
+<div class="wash" id="wash">
+  <div class="stage">
+    <div class="copy">
+      <div class="step on" data-s="0">
+        <h1 class="wide">Traelo<br><em>sucio.</em></h1>
+        <p>Detailing de verdad en Funes. Preparación integral, cerámico y PPF, con las mejores marcas del mundo.</p>
+        <div class="hint"><i></i>BAJÁ PARA LAVARLO</div>
+      </div>
+      <div class="step" data-s="1">
+        <h2 class="wide">A mano.<br><em>Detalle</em><br>por detalle.</h2>
+        <p>Interior, motor y carrocería. Cada trabajo es personalizado según lo que necesita tu auto.</p>
+      </div>
+      <div class="step" data-s="2">
+        <h2 class="wide">Llaves en mano.<br><em>Boca abierta.</em></h2>
+        <p>Así te lo devolvemos. Reservá tu turno en 30 segundos.</p>
+        <div><a class="btn" href="#reservar">Reservar turno</a></div>
+      </div>
+    </div>
+    <div class="shot" id="shot" role="img" aria-label="BMW M340i en el taller de El Garage, antes y después del lavado">
+      <img src="img/m340.jpg" alt="" fetchpriority="high">
+      <img class="dirt" src="img/dirt.webp" alt="">
+      <img class="foam" src="img/foam.webp" alt="">
+      <div class="gloss"></div>
+      <div class="meter"><span id="pct">SUCIO</span><b></b><span>M340i</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="brands" aria-label="Marcas con las que trabajamos">
+  <div><span>SONAX</span><span>MENZERNA</span><span>VONIXX</span><span>RUPES</span><span>GTECHNIQ</span><span class="cert">Certificados en el sistema de pulido BigFoot de Rupes</span><span>SONAX</span><span>MENZERNA</span><span>VONIXX</span><span>RUPES</span><span>GTECHNIQ</span><span class="cert">Certificados en el sistema de pulido BigFoot de Rupes</span></div>
+</div>
+
+<section id="servicios">
+  <div class="kicker">SERVICIOS</div>
+  <h2 class="wide big">No es un lavadero. Es un taller de detalle.</h2>
+  <div class="svc">
+    <div class="row" data-svc="Preparación integral"><h3>Preparación integral<small>La base de todo</small></h3><p>Limpieza de interior, limpieza de motor y abrillantado de carrocería. Sobre esta base armamos cualquier tratamiento.</p><a class="go" href="#reservar">Reservar</a></div>
+    <div class="row" data-svc="Tratamiento cerámico"><h3>Tratamiento cerámico<small>Brillo que dura</small></h3><p>Protección de pintura con brillo profundo y repelencia al agua. El auto se ensucia menos y se lava más fácil.</p><a class="go" href="#reservar">Reservar</a></div>
+    <div class="row" data-svc="PPF (film de protección)"><h3>PPF · film de protección<small>Autos y motos</small></h3><p>Film invisible contra piedras, rayones y el desgaste de todos los días. Full o en zonas puntuales.</p><a class="go" href="#reservar">Reservar</a></div>
+    <div class="row" data-svc="Corrección de pintura"><h3>Corrección de pintura<small>Sistema Rupes BigFoot</small></h3><p>Pulido en etapas para sacar marcas, swirls y rayas finas, y devolverle a la pintura su profundidad.</p><a class="go" href="#reservar">Reservar</a></div>
+    <div class="row" data-svc="Lavado, abrillantado y encerado"><h3>Lavado, abrillantado y encerado<small>Mantenimiento</small></h3><p>Lavado a mano con productos de detailing para mantenerlo impecable entre tratamientos.</p><a class="go" href="#reservar">Reservar</a></div>
+    <div class="row" data-svc="Restauración de ópticas"><h3>Restauración de ópticas<small>Faros como nuevos</small></h3><p>Sacamos lo amarillento y opaco de los faros, y los protegemos para que no vuelva.</p><a class="go" href="#reservar">Reservar</a></div>
+  </div>
+</section>
+
+<section id="trabajos" style="padding-top:0">
+  <div class="kicker">TRABAJOS RECIENTES</div>
+  <h2 class="wide big">Lo que sale del garage.</h2>
+  <div class="gal">
+    <figure><img src="img/ducati.jpg" alt="Ducati Panigale V4 roja en el taller" loading="lazy"><figcaption><b>Panigale V4</b>Full PPF precortado</figcaption></figure>
+    <figure><img src="img/jeep.jpg" alt="Jeep Rubicon con espuma durante el lavado" loading="lazy"><figcaption><b>Jeep Rubicon</b>Lavado, abrillantado y encerado</figcaption></figure>
+    <figure><img src="img/ppf.jpg" alt="Aplicación de film PPF sobre capó blanco" loading="lazy"><figcaption><b>PPF</b>+ tratamiento integral</figcaption></figure>
+    <figure><img src="img/vento.jpg" alt="Volkswagen Vento GLI gris con brillo" loading="lazy"><figcaption><b>Vento GLI</b>Abrillantado y encerado</figcaption></figure>
+  </div>
+</section>
+
+<section id="reservar">
+  <div class="book">
+    <div class="side">
+      <div class="kicker">RESERVÁ</div>
+      <h2 class="wide big">Tu turno en 30 segundos.</h2>
+      <p>Elegí qué querés hacerle, contanos el vehículo y el día. Te llega el mensaje armado por WhatsApp y te confirmamos el turno y el presupuesto.</p>
+      <dl class="facts">
+        <div><dt>DÓNDE</dt><dd><a href="https://maps.google.com/?q=El+Garage+Detailing+San+Mart%C3%ADn+716+Funes" target="_blank" rel="noopener">San Martín 716, Funes</a></dd></div>
+        <div><dt>HORARIOS</dt><dd>Lunes a viernes de 9 a 18 · Sábados de 9 a 13</dd></div>
+        <div><dt>GOOGLE</dt><dd><span class="stars">★★★★★</span> 5,0 · reseñas de clientes</dd></div>
+        <div><dt>INSTAGRAM</dt><dd><a href="https://instagram.com/el.garage.funes" target="_blank" rel="noopener">@el.garage.funes</a></dd></div>
+      </dl>
+    </div>
+    <form class="panel" id="form" onsubmit="return false">
+      <h4>1 · ¿QUÉ LE HACEMOS?</h4>
+      <div class="chips" id="cSvc"></div>
+      <h4>2 · VEHÍCULO</h4>
+      <div class="chips" id="cVeh"></div>
+      <div style="margin-top:10px"><input id="modelo" placeholder="Marca y modelo (ej. BMW M340i)" aria-label="Marca y modelo"></div>
+      <h4>3 · ¿CUÁNDO?</h4>
+      <div class="two"><input id="dia" type="date" aria-label="Día"><div class="chips" id="cHora"></div></div>
+      <h4>4 · TU NOMBRE</h4>
+      <input id="nombre" placeholder="Nombre" aria-label="Nombre">
+      <div class="sum" id="sum">Elegí un servicio para empezar.</div>
+      <a class="btn" id="send" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      <div class="note">Te respondemos para confirmar el turno y el presupuesto.</div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><span>El Garage Detailing · San Martín 716, Funes, Santa Fe</span><span>Sonax · Menzerna · Vonixx · Rupes · Gtechniq</span></footer>
+<a class="btn fab" href="#reservar">Reservar turno</a>
+
+<script>
+const PHONE='5493415890164';
+// --- lavado con el scroll ---
+const wash=document.getElementById('wash'),shot=document.getElementById('shot'),pct=document.getElementById('pct');
+const steps=[...document.querySelectorAll('.step')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function onScroll(){
+  if(reduce){shot.style.setProperty('--p',1);return}
+  const r=wash.getBoundingClientRect(),total=wash.offsetHeight-innerHeight;
+  const p=Math.min(1,Math.max(0,-r.top/total*1.08));
+  shot.style.setProperty('--p',p.toFixed(4));
+  shot.style.setProperty('--g',Math.min(1,Math.max(0,(p-.82)/.18)).toFixed(3));
+  const s=p<.28?0:p<.8?1:2;
+  steps.forEach((el,i)=>el.classList.toggle('on',i===s));
+  pct.textContent=p<.02?'SUCIO':p>.98?'IMPECABLE':Math.round(p*100)+'%';
+}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+// --- reserva ---
+const S={svc:null,veh:'Auto',hora:'Mañana'};
+const SVC=['Preparación integral','Tratamiento cerámico','PPF (film de protección)','Corrección de pintura','Lavado, abrillantado y encerado','Restauración de ópticas','No sé, quiero que me asesoren'];
+function chips(id,list,key){
+  const box=document.getElementById(id);
+  box.innerHTML=list.map(v=>`<button type="button" class="chip" aria-pressed="${S[key]===v}">${v}</button>`).join('');
+  box.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;S[key]=b.textContent;chips(id,list,key);upd()};
+}
+chips('cSvc',SVC,'svc');chips('cVeh',['Auto','SUV o pickup','Moto'],'veh');chips('cHora',['Mañana','Tarde'],'hora');
+const dia=document.getElementById('dia');
+const t=new Date();dia.min=t.toISOString().slice(0,10);
+['modelo','dia','nombre'].forEach(id=>document.getElementById(id).addEventListener('input',upd));
+function fecha(v){if(!v)return'';const d=new Date(v+'T12:00');return d.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'})}
+function upd(){
+  const m=document.getElementById('modelo').value.trim(),n=document.getElementById('nombre').value.trim(),f=fecha(dia.value);
+  let warn='';
+  if(dia.value){const wd=new Date(dia.value+'T12:00').getDay();if(wd===0)warn=' (los domingos está cerrado)';if(wd===6&&S.hora==='Tarde')warn=' (los sábados abre solo a la mañana)';}
+  const sum=document.getElementById('sum');
+  if(!S.svc){sum.textContent='Elegí un servicio para empezar.';}
+  else sum.innerHTML=`<strong>${S.svc}</strong> · ${S.veh}${m?' '+m:''}<br>${f?f+' · ':''}${S.hora.toLowerCase()}${warn}`;
+  const msg=`Hola El Garage! 👋 Quiero reservar un turno.
+🧽 Servicio: ${S.svc||'a definir'}
+🚗 Vehículo: ${S.veh}${m?' · '+m:''}
+📅 Día: ${f||'a coordinar'} (${S.hora.toLowerCase()})
+🙋 Nombre: ${n||''}`;
+  document.getElementById('send').href='https://api.whatsapp.com/send?phone='+PHONE+'&text='+encodeURIComponent(msg);
+}
+document.querySelectorAll('.row').forEach(r=>r.addEventListener('click',()=>{S.svc=r.dataset.svc;chips('cSvc',SVC,'svc');upd()}));
+upd();
+</script>
+</body>
+</html>
