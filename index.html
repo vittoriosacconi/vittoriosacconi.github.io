@@ -34,7 +34,7 @@
 @font-face{font-family:Inst;src:url(assets/InstrumentSans-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:Inst;src:url(assets/InstrumentSans-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
 @font-face{font-family:Mono;src:url(assets/DMMono-Regular.ttf) format("truetype");font-display:swap}
-:root{--bg:#060706;--card:#101210;--card2:#161916;--txt:#F3F4EF;--mut:#8C918A;--line:#ffffff17;--lime:#C8F031;--limeInk:#141A02}
+:root{--bg:#060706;--card:#101210;--card2:#161916;--txt:#F3F4EF;--mut:#8C918A;--line:#ffffff17;--lime:#8DB4FF;--limeInk:#0A1830}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;background:var(--bg)}
 body{background:var(--bg);color:var(--txt);font:400 17px/1.6 Inst,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -45,8 +45,8 @@ img{display:block;max-width:100%;height:auto}
 .ser{font-family:Ser,serif;font-weight:400;letter-spacing:-.01em;line-height:1}
 .ser em{font-style:italic;color:var(--lime)}
 .mono{font-family:Mono,monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
-.btn{display:inline-flex;align-items:center;gap:9px;background:var(--lime);color:var(--limeInk);text-decoration:none;font-weight:700;font-size:15.5px;padding:13px 22px;border-radius:999px;transition:transform .15s,box-shadow .2s;box-shadow:0 0 0 0 #c8f03100}
-.btn:hover{transform:translateY(-1px);box-shadow:0 0 34px #c8f03155}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--lime);color:var(--limeInk);text-decoration:none;font-weight:700;font-size:15.5px;padding:13px 22px;border-radius:999px;transition:transform .15s,box-shadow .2s;box-shadow:0 0 0 0 #8db4ff00}
+.btn:hover{transform:translateY(-1px);box-shadow:0 0 34px #8db4ff55}
 .btn svg{width:18px;height:18px;flex:none}
 .ghost{display:inline-flex;align-items:center;padding:13px 22px;border-radius:999px;border:1px solid #ffffff2e;text-decoration:none;font-weight:700;font-size:15.5px;transition:border-color .2s,background .2s}
 .ghost:hover{border-color:#ffffff66;background:#ffffff08}
@@ -72,16 +72,16 @@ nav.s{background:#060706cc;backdrop-filter:blur(12px);border-color:var(--line)}
 .hero{position:relative;padding:150px 0 0;overflow:hidden;isolation:isolate}
 .beam{position:absolute;left:50%;top:-10%;width:min(1100px,140vw);height:115%;transform:translateX(-50%);z-index:0;pointer-events:none;
   background:
-   radial-gradient(38% 42% at 50% 62%,#c8f03140,transparent 70%),
-   radial-gradient(18% 30% at 50% 70%,#e4ff7a33,transparent 70%);}
+   radial-gradient(38% 42% at 50% 62%,#8db4ff2e,transparent 70%),
+   radial-gradient(18% 30% at 50% 70%,#c4d8ff22,transparent 70%);}
 .beam::before{content:"";position:absolute;inset:0;
-  background:repeating-linear-gradient(90deg,#c8f03100 0 3px,#c8f0311c 3px 4px,#c8f03100 4px 9px);
+  background:repeating-linear-gradient(90deg,#8db4ff00 0 3px,#8db4ff14 3px 4px,#8db4ff00 4px 9px);
   -webkit-mask:radial-gradient(34% 58% at 50% 62%,#000 20%,transparent 75%);mask:radial-gradient(34% 58% at 50% 62%,#000 20%,transparent 75%);
   animation:shimmer 7s ease-in-out infinite}
 @keyframes shimmer{0%,100%{opacity:.75}50%{opacity:1}}
 .hero .wrap{text-align:center}
 .hero h1{font-size:clamp(50px,7.6vw,106px)}
-.hero h1 em{text-shadow:0 0 40px #c8f03155}
+.hero h1 em{text-shadow:0 0 34px #8db4ff33}
 .hero .lead{color:#c3c7bf;max-width:46ch;margin:26px auto 0;font-size:clamp(16.5px,1.5vw,19px)}
 .hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
 .stats{position:absolute;top:44px;display:grid;gap:30px;z-index:2}
@@ -97,7 +97,7 @@ nav.s{background:#060706cc;backdrop-filter:blur(12px);border-color:var(--line)}
 .c1{transform:rotateY(14deg) rotateZ(-2deg) translateY(18px)}
 .c3{transform:rotateY(-14deg) rotateZ(2deg) translateY(18px)}
 .c2 .pic img{object-position:left top}
-.c2{height:380px;border-color:#c8f03140;box-shadow:0 30px 90px #000d,0 0 60px #c8f0311a}
+.c2{height:380px;border-color:#8db4ff40;box-shadow:0 30px 90px #000d,0 0 60px #8db4ff1a}
 .fade{position:relative;height:120px;margin-top:-120px;background:linear-gradient(transparent,var(--bg));z-index:3}
 
 /* secciones */
@@ -141,7 +141,7 @@ section{position:relative}
 /* proceso */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
 .steps div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;transition:border-color .3s}
-.steps div:hover{border-color:#c8f03155}
+.steps div:hover{border-color:#8db4ff55}
 .steps b{font-family:Ser;font-weight:400;font-size:54px;line-height:1;display:block;color:var(--txt)}
 .steps h3{font-size:19px;margin-top:16px}
 .steps p{color:var(--mut);font-size:15px;margin-top:6px}
@@ -223,7 +223,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="smoke" aria-hidden="true" style="background-image:url(assets/humo2.webp);width:1100px;height:730px;right:-420px;top:120px;opacity:.09;animation:drift2 46s ease-in-out infinite"></div>
   <div class="wrap">
     <div class="stats l"><div><b>24 h</b><span class="mono">Te respondo en el día</span></div><div><b>50/50</b><span class="mono">Pagás mitad y mitad</span></div></div>
-    <div class="stats r"><div><b>1–2 sem</b><span class="mono">Para tener tu web</span></div><div><b>100%</b><span class="mono">Hecho a medida</span></div></div>
+    <div class="stats r"><div><b>1–2 sem</b><span class="mono">Para tener tu web</span></div><div><b>Funes</b><span class="mono">Rosario y alrededores</span></div></div>
     <h1 class="ser">Tu negocio, <em>tan bien</em><br>como es.</h1>
     <p class="lead">Soy Vittorio, de Funes. Hago páginas web, cartas para restaurantes y diseño para redes, para que tu negocio se vea igual de bien que lo que hacés.</p>
     <div class="cta">
