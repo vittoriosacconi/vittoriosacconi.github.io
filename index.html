@@ -29,26 +29,21 @@
 }
 </script>
 <style>
-@font-face{font-family:Ser;src:url(assets/InstrumentSerif-Regular.ttf) format("truetype");font-display:swap}
-@font-face{font-family:Ser;src:url(assets/InstrumentSerif-Italic.ttf) format("truetype");font-style:italic;font-display:swap}
-@font-face{font-family:Inst;src:url(assets/InstrumentSans-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
-@font-face{font-family:Inst;src:url(assets/InstrumentSans-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
-@font-face{font-family:Mono;src:url(assets/DMMono-Regular.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Brand;src:url(assets/SchibstedGrotesk.woff2) format("woff2");font-weight:400 800;font-display:swap}
 :root{--bg:#060706;--card:#101210;--card2:#161916;--txt:#F3F4EF;--mut:#8C918A;--line:#ffffff17;--lime:#8DB4FF;--limeInk:#0A1830}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;background:var(--bg)}
-body{background:var(--bg);color:var(--txt);font:400 17px/1.6 Inst,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--bg);color:var(--txt);font:400 17px/1.6 Brand,system-ui,sans-serif;font-kerning:normal;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 img{display:block;max-width:100%;height:auto}
 :focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:6px}
 .wrap{width:min(1160px,100% - 40px);margin-inline:auto;position:relative;z-index:2}
-.ser{font-family:Ser,serif;font-weight:400;letter-spacing:-.01em;line-height:1}
-.ser em{font-style:italic;color:var(--lime)}
-.mono{font-family:Mono,monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
-.btn{display:inline-flex;align-items:center;gap:9px;background:var(--lime);color:var(--limeInk);text-decoration:none;font-weight:700;font-size:15.5px;padding:13px 22px;border-radius:999px;transition:transform .15s,box-shadow .2s;box-shadow:0 0 0 0 #8db4ff00}
+.dis{font-weight:600;letter-spacing:-.042em;line-height:.98;text-wrap:balance}
+.lab{font-size:13.5px;font-weight:500;line-height:1.4;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--lime);color:var(--limeInk);text-decoration:none;font-weight:600;font-size:15.5px;padding:13px 22px;border-radius:999px;transition:transform .15s,box-shadow .2s;box-shadow:0 0 0 0 #8db4ff00}
 .btn:hover{transform:translateY(-1px);box-shadow:0 0 34px #8db4ff55}
 .btn svg{width:18px;height:18px;flex:none}
-.ghost{display:inline-flex;align-items:center;padding:13px 22px;border-radius:999px;border:1px solid #ffffff2e;text-decoration:none;font-weight:700;font-size:15.5px;transition:border-color .2s,background .2s}
+.ghost{display:inline-flex;align-items:center;padding:13px 22px;border-radius:999px;border:1px solid #ffffff2e;text-decoration:none;font-weight:600;font-size:15.5px;transition:border-color .2s,background .2s}
 .ghost:hover{border-color:#ffffff66;background:#ffffff08}
 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--lime);margin-right:8px;vertical-align:1px;box-shadow:0 0 10px var(--lime)}
 
@@ -61,8 +56,8 @@ img{display:block;max-width:100%;height:auto}
 nav{position:fixed;inset:0 0 auto 0;z-index:30;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 nav.s{background:#060706cc;backdrop-filter:blur(12px);border-color:var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-.me{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:16px}
-.me i{width:30px;height:30px;border-radius:9px;background:var(--txt);color:var(--bg);display:grid;place-items:center;font-style:italic;font-family:Ser;font-size:21px}
+.me{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:16px;letter-spacing:-.01em}
+.me i{width:30px;height:30px;border-radius:9px;background:var(--txt);color:var(--bg);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:16px;letter-spacing:-.02em}
 .links{display:flex;gap:26px;align-items:center;font-size:14.5px}
 .links a:not(.btn){text-decoration:none;color:var(--mut);transition:color .2s}
 .links a:not(.btn):hover{color:var(--txt)}
@@ -80,18 +75,17 @@ nav.s{background:#060706cc;backdrop-filter:blur(12px);border-color:var(--line)}
   animation:shimmer 7s ease-in-out infinite}
 @keyframes shimmer{0%,100%{opacity:.75}50%{opacity:1}}
 .hero .wrap{text-align:center}
-.hero h1{font-size:clamp(50px,7.6vw,106px)}
-.hero h1 em{text-shadow:0 0 34px #8db4ff33}
+.hero h1{font-size:clamp(42px,5.6vw,80px)}
 .hero .lead{color:#c3c7bf;max-width:46ch;margin:26px auto 0;font-size:clamp(16.5px,1.5vw,19px)}
 .hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
 .stats{position:absolute;top:44px;display:grid;gap:30px;z-index:2}
 .stats.l{left:0;text-align:left}.stats.r{right:0;text-align:right}
-.stats b{display:block;font-family:Ser;font-weight:400;font-size:44px;line-height:1}
+.stats b{display:block;font-weight:600;font-size:38px;line-height:1;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
 .stats span{display:block;margin-top:6px}
 
 .cards{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:22px;align-items:end;margin-top:70px;perspective:1400px}
 .card{background:linear-gradient(180deg,#1a1d19f2,#0d0f0cf5);border:1px solid #ffffff14;border-radius:20px;padding:16px 16px 0;overflow:hidden;box-shadow:0 30px 80px #000c;height:340px;display:flex;flex-direction:column}
-.card .mono{margin-bottom:12px;color:#d6dad2}
+.card .lab{margin-bottom:12px;color:#d6dad2}
 .card .pic{flex:1;border-radius:12px 12px 0 0;overflow:hidden;background:#000}
 .card .pic img{width:100%;height:100%;object-fit:cover;object-position:top}
 .c1{transform:rotateY(14deg) rotateZ(-2deg) translateY(18px)}
@@ -103,21 +97,21 @@ nav.s{background:#060706cc;backdrop-filter:blur(12px);border-color:var(--line)}
 /* secciones */
 section{position:relative}
 .sec{padding:120px 0}
-.sec h2{font-size:clamp(44px,6vw,76px)}
+.sec h2{font-size:clamp(40px,5.4vw,68px)}
 .sec .intro{color:var(--mut);max-width:44ch;margin-top:14px}
 .head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
 
 /* trabajos */
 .client{display:grid;grid-template-columns:320px 1fr;gap:50px;margin-top:70px;padding-top:50px;border-top:1px solid var(--line)}
-.client h3{font-family:Ser;font-weight:400;font-size:46px;line-height:1}
-.client .mono{margin-top:10px}
+.client h3{font-weight:600;font-size:40px;line-height:1;letter-spacing:-.035em}
+.client .lab{margin-top:10px}
 .client ul{list-style:none;margin-top:22px;display:grid;gap:11px;color:#d9dcd5}
 .client li{padding-left:20px;position:relative}
 .client li::before{content:"";position:absolute;left:0;top:.66em;width:6px;height:6px;border-radius:50%;background:var(--lime)}
 .client .note{margin-top:20px;color:var(--mut);font-size:15.5px}
 .shots{display:grid;gap:14px}
 .shots figure{position:relative;border-radius:16px;overflow:hidden;background:#000;border:1px solid #ffffff12}
-.shots figcaption{position:absolute;left:10px;bottom:10px;background:#060706cc;backdrop-filter:blur(6px);color:#e6e9e2;padding:5px 10px;border-radius:8px;font-family:Mono;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.shots figcaption{position:absolute;left:10px;bottom:10px;background:#060706cc;backdrop-filter:blur(6px);color:#e6e9e2;padding:5px 10px;border-radius:8px;font-size:12.5px;font-weight:500}
 .chivo{grid-template-columns:repeat(3,1fr)}
 .chivo .big{grid-column:1/-1}
 .chivo figure:not(.big){aspect-ratio:3/4}
@@ -128,13 +122,13 @@ section{position:relative}
 .carta{max-width:860px;margin:60px auto 0;background:linear-gradient(180deg,#121411,#0b0c0a);border:1px solid var(--line);border-radius:26px;padding:clamp(26px,5vw,60px);position:relative;overflow:hidden}
 .carta::before{content:"";position:absolute;inset:12px;border:1px solid #ffffff0d;border-radius:18px;pointer-events:none}
 .carta .t{text-align:center}
-.carta .t .ser{font-size:clamp(40px,5vw,56px)}
-.carta .t .mono{margin-top:10px}
+.carta .t .dis{font-size:clamp(34px,4.4vw,46px)}
+.carta .t .lab{margin-top:10px}
 .item{margin-top:32px;position:relative}
 .item .row{display:flex;align-items:baseline;gap:12px}
-.item h3{font-family:Ser;font-weight:400;font-size:clamp(24px,2.8vw,31px);line-height:1.1}
-.item .dots{flex:1;border-bottom:1px dotted #ffffff40;transform:translateY(-6px)}
-.item .p{font-family:Mono;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--lime);white-space:nowrap}
+.item h3{font-weight:600;font-size:clamp(20px,2.3vw,24px);line-height:1.2;letter-spacing:-.02em}
+.item .dots{flex:1;border-bottom:1px dotted #ffffff40;transform:translateY(-5px)}
+.item .p{font-size:14px;font-weight:500;color:var(--lime);white-space:nowrap}
 .item p{color:var(--mut);font-size:15.5px;margin-top:6px;max-width:60ch}
 .carta .foot{text-align:center;margin-top:44px}
 
@@ -142,26 +136,26 @@ section{position:relative}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
 .steps div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;transition:border-color .3s}
 .steps div:hover{border-color:#8db4ff55}
-.steps b{font-family:Ser;font-weight:400;font-size:54px;line-height:1;display:block;color:var(--txt)}
-.steps h3{font-size:19px;margin-top:16px}
+.steps b{font-weight:600;font-size:44px;line-height:1;letter-spacing:-.04em;display:block;color:var(--txt);font-variant-numeric:tabular-nums}
+.steps h3{font-size:19px;font-weight:600;letter-spacing:-.01em;margin-top:16px}
 .steps p{color:var(--mut);font-size:15px;margin-top:6px}
 
 /* preguntas */
 .faq{max-width:860px}
 details{border-top:1px solid var(--line);padding:22px 0}
 details:last-child{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;font-family:Ser;font-size:28px;line-height:1.15}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;font-weight:500;font-size:23px;letter-spacing:-.02em;line-height:1.25}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-family:Inst;color:var(--lime);font-size:24px;transition:transform .2s}
+summary::after{content:"+";font-weight:400;color:var(--lime);font-size:24px;transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
 details p{color:var(--mut);margin-top:10px;max-width:64ch}
 
 /* contacto */
 .contact{padding:150px 0;text-align:center;overflow:hidden;isolation:isolate}
 .contact .beam{top:auto;bottom:-20%;height:120%}
-.contact h2{font-size:clamp(48px,7vw,96px);max-width:14ch;margin-inline:auto}
+.contact h2{font-size:clamp(44px,6.4vw,88px);max-width:14ch;margin-inline:auto}
 .contact p{color:#c3c7bf;margin:20px auto 34px;max-width:44ch}
-.contact .mono{display:block;margin-top:22px}
+.contact .lab{display:block;margin-top:22px}
 footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:14px;position:relative;z-index:2}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .fab{position:fixed;right:16px;bottom:16px;z-index:40;display:none;width:56px;height:56px;padding:0;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
@@ -174,7 +168,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media (max-width:980px){
   .stats{position:static;display:flex;justify-content:center;gap:34px;margin-top:40px;text-align:center!important}
   .stats.r{margin-top:18px}
-  .stats b{font-size:36px}
+  .stats b{font-size:32px}
   .hero .wrap{display:flex;flex-direction:column;align-items:center}
   .hero h1{order:1}.hero .lead{order:2}.hero .cta{order:3}.stats{order:4;width:100%}.cards{order:5;width:100%}
   .stats.l{margin-top:44px}
@@ -198,7 +192,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .item .p{display:none}
   .c1,.c3{height:240px}
   .stats{gap:22px}
-  summary{font-size:23px}
+  summary{font-size:19px}
 }
 @media (prefers-reduced-motion:reduce){.smoke,.beam::before{animation:none!important}.rv{opacity:1;transform:none;transition:none}}
 </style>
@@ -207,7 +201,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.2z"/></symbol></svg>
 
 <nav id="nav"><div class="wrap nav">
-  <a class="me" href="#top"><i>v</i>Vittorio Sacconi</a>
+  <a class="me" href="#top"><i>V</i>Vittorio Sacconi</a>
   <div class="links">
     <a href="#trabajos">Trabajos</a>
     <a href="#servicios">Servicios</a>
@@ -222,18 +216,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="smoke" aria-hidden="true" style="background-image:url(assets/humo1.webp);width:1300px;height:650px;left:-380px;top:260px;opacity:.11;animation:drift 38s ease-in-out infinite"></div>
   <div class="smoke" aria-hidden="true" style="background-image:url(assets/humo2.webp);width:1100px;height:730px;right:-420px;top:120px;opacity:.09;animation:drift2 46s ease-in-out infinite"></div>
   <div class="wrap">
-    <div class="stats l"><div><b>24 h</b><span class="mono">Te respondo en el día</span></div><div><b>50/50</b><span class="mono">Pagás mitad y mitad</span></div></div>
-    <div class="stats r"><div><b>1–2 sem</b><span class="mono">Para tener tu web</span></div><div><b>Funes</b><span class="mono">Rosario y alrededores</span></div></div>
-    <h1 class="ser">Tu negocio, <em>tan bien</em><br>como es.</h1>
+    <div class="stats l"><div><b>24 h</b><span class="lab">Te respondo en el día</span></div><div><b>50/50</b><span class="lab">Pagás mitad y mitad</span></div></div>
+    <div class="stats r"><div><b>1–2 sem</b><span class="lab">Para tener tu web</span></div><div><b>Funes</b><span class="lab">Rosario y alrededores</span></div></div>
+    <h1 class="dis">Tu negocio, tan bien<br>como es.</h1>
     <p class="lead">Soy Vittorio, de Funes. Hago páginas web, cartas para restaurantes y diseño para redes, para que tu negocio se vea igual de bien que lo que hacés.</p>
     <div class="cta">
       <a class="btn wa" href="#contacto"><svg><use href="#wa"/></svg>Escribime por WhatsApp</a>
       <a class="ghost" href="#trabajos">Ver trabajos</a>
     </div>
     <div class="cards">
-      <div class="card c1"><div class="mono"><span class="dot"></span>Carta para celular</div><div class="pic"><img src="assets/chivo-celular.jpg" alt="Carta de Chivo para el celular" width="560" height="1570"></div></div>
-      <div class="card c2"><div class="mono"><span class="dot"></span>Página web</div><div class="pic"><img src="assets/estilo-funes.jpg" alt="Página web de Estilo Funes" width="1400" height="875"></div></div>
-      <div class="card c3"><div class="mono"><span class="dot"></span>Placa para Instagram</div><div class="pic"><img src="assets/chivo-placa.jpg" alt="Placa de Instagram para Chivo" width="620" height="1102"></div></div>
+      <div class="card c1"><div class="lab"><span class="dot"></span>Carta para celular</div><div class="pic"><img src="assets/chivo-celular.jpg" alt="Carta de Chivo para el celular" width="560" height="1570"></div></div>
+      <div class="card c2"><div class="lab"><span class="dot"></span>Página web</div><div class="pic"><img src="assets/estilo-funes.jpg" alt="Página web de Estilo Funes" width="1400" height="875"></div></div>
+      <div class="card c3"><div class="lab"><span class="dot"></span>Placa para Instagram</div><div class="pic"><img src="assets/chivo-placa.jpg" alt="Placa de Instagram para Chivo" width="620" height="1102"></div></div>
     </div>
   </div>
   <div class="fade"></div>
@@ -243,14 +237,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="smoke" aria-hidden="true" style="background-image:url(assets/humo2.webp);width:1000px;height:660px;left:-460px;top:30%;opacity:.06;animation:drift 52s ease-in-out infinite"></div>
   <div class="wrap">
   <div class="head rv">
-    <h2 class="ser">Trabajos</h2>
+    <h2 class="dis">Trabajos</h2>
     <p class="intro">Negocios de la zona con los que ya trabajé. Cada trabajo está hecho a medida, con la estética de cada lugar.</p>
   </div>
 
   <article class="client rv">
     <div>
       <h3>Chivo</h3>
-      <div class="mono">Restaurante · Funes</div>
+      <div class="lab">Restaurante · Funes</div>
       <ul>
         <li>Carta del local en A3, lista para imprimir</li>
         <li>Carta para celular, para mandar por WhatsApp</li>
@@ -270,7 +264,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <article class="client rv">
     <div>
       <h3>Estilo Funes</h3>
-      <div class="mono">Sillones y muebles · Funes</div>
+      <div class="lab">Sillones y muebles · Funes</div>
       <ul>
         <li>Página web a medida, pensada para el celular</li>
         <li>“Armá tu sillón”: el cliente elige modelo, tela y color, y la consulta llega armada por WhatsApp</li>
@@ -289,23 +283,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section class="sec" id="servicios">
   <div class="smoke" aria-hidden="true" style="background-image:url(assets/humo1.webp);width:1300px;height:650px;right:-520px;top:18%;opacity:.07;animation:drift2 48s ease-in-out infinite"></div>
   <div class="wrap">
-  <div class="head rv" style="justify-content:center;text-align:center"><div><h2 class="ser">Lo que <em>hago</em></h2><p class="intro" style="margin-inline:auto">Como hago cartas, te dejo mis servicios en una.</p></div></div>
+  <div class="head rv" style="justify-content:center;text-align:center"><div><h2 class="dis">Lo que hago</h2><p class="intro" style="margin-inline:auto">Como hago cartas, te dejo mis servicios en una.</p></div></div>
   <div class="carta rv">
-    <div class="t"><div class="ser">Servicios</div><div class="mono">Funes · Rosario · alrededores</div></div>
+    <div class="t"><div class="dis">Servicios</div><div class="lab">Funes · Rosario · alrededores</div></div>
     <div class="item"><div class="row"><h3>Página web</h3><span class="dots"></span><span class="p">a medida</span></div><p>Tu página con dominio propio, conectada a tu Instagram y WhatsApp, con tu perfil de Google actualizado.</p></div>
     <div class="item"><div class="row"><h3>Carta impresa</h3><span class="dots"></span><span class="p">a medida</span></div><p>Diseño de la carta de tu restaurante o bar, lista para mandar a imprimir. Con tu estética y todo bien legible.</p></div>
     <div class="item"><div class="row"><h3>Carta digital con QR</h3><span class="dots"></span><span class="p">a medida</span></div><p>Tu carta para ver en el celular, con un QR para las mesas que no cambia nunca aunque cambien los precios.</p></div>
     <div class="item"><div class="row"><h3>Placas para Instagram y WhatsApp</h3><span class="dots"></span><span class="p">por semana</span></div><p>Placas para historias y estados con tus fotos y tu estilo: promos, eventos, feriados y lo que quieras comunicar.</p></div>
     <div class="item"><div class="row"><h3>Logo</h3><span class="dots"></span><span class="p">a medida</span></div><p>Logo con sus versiones (ícono, con nombre, con frase), listo para usar en redes, cartelería y papelería.</p></div>
     <div class="item"><div class="row"><h3>Mantenimiento</h3><span class="dots"></span><span class="p">por mes</span></div><p>Cambios de precios, platos o fotos cuando los necesites, para que tu carta o tu página estén siempre al día.</p></div>
-    <p class="foot mono">Te paso el presupuesto cerrado antes de arrancar</p>
+    <p class="foot lab">Te paso el presupuesto cerrado antes de arrancar</p>
   </div>
   </div>
 </section>
 
 <section class="sec" style="padding-top:20px">
   <div class="wrap">
-  <h2 class="ser rv">Cómo trabajamos</h2>
+  <h2 class="dis rv">Cómo trabajamos</h2>
   <div class="steps">
     <div class="rv"><b>1</b><h3>Charlamos</h3><p>Me contás qué necesitás, por WhatsApp, videollamada o en persona.</p></div>
     <div class="rv"><b>2</b><h3>Te muestro una propuesta</h3><p>Te armo una muestra con tu estilo para que veas cómo quedaría.</p></div>
@@ -317,7 +311,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section class="sec" id="preguntas" style="padding-top:20px">
   <div class="wrap faq">
-  <h2 class="ser rv" style="margin-bottom:34px">Preguntas</h2>
+  <h2 class="dis rv" style="margin-bottom:34px">Preguntas</h2>
   <details><summary>¿Cuánto sale?</summary><p>Depende de lo que necesites. Te paso un presupuesto cerrado antes de arrancar, así sabés desde el principio cuánto vas a pagar. Se paga la mitad al empezar y la otra mitad al entregar.</p></details>
   <details><summary>¿Cuánto tarda?</summary><p>Una carta o unas placas, pocos días. Una página web, entre una y dos semanas desde que tengo las fotos y los datos.</p></details>
   <details><summary>¿Necesito tener fotos?</summary><p>Si tenés, mejor. Si no, usamos las de tu Instagram y, si hace falta, vemos juntos qué fotos sacar.</p></details>
@@ -330,10 +324,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="beam" aria-hidden="true"></div>
   <div class="smoke" aria-hidden="true" style="background-image:url(assets/humo1.webp);width:1400px;height:700px;left:50%;margin-left:-700px;bottom:-200px;opacity:.1;animation:drift 40s ease-in-out infinite"></div>
   <div class="wrap">
-    <h2 class="ser rv">¿Querés que tu negocio <em>se vea así?</em></h2>
+    <h2 class="dis rv">¿Querés que tu negocio se vea así?</h2>
     <p class="rv">Escribime y contame qué tenés en mente. Te respondo en el día.</p>
     <a class="btn wa rv" href="#"><svg><use href="#wa"/></svg>Escribime por WhatsApp</a>
-    <span class="mono">+54 9 341 609-7096 · Funes, Santa Fe</span>
+    <span class="lab">+54 9 341 609-7096 · Funes, Santa Fe</span>
   </div>
 </section>
 </main>
