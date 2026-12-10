@@ -189,6 +189,21 @@ img{display:block;max-width:100%}
 .cmp .lb.l{left:16px}.cmp .lb.r{right:16px;background:var(--t);color:#fff}
 .cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 @media(max-width:900px){.ba{grid-template-columns:1fr}.ba .cmp{order:-1}}
+.bam{margin-top:clamp(56px,8vw,100px)}
+.bam-hd{display:flex;justify-content:space-between;align-items:end;gap:24px;padding-top:26px;border-top:1px solid var(--rule);margin-bottom:26px}
+.bam-hd h3{font-size:clamp(28px,3vw,40px)}
+.bam-hd p{max-width:360px;font-size:14.5px}
+.bal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:34px}
+.bai .pr{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.bai figure{position:relative;aspect-ratio:4/5;overflow:hidden;background:#fff}
+.bai img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.bai:hover img{transform:scale(1.03)}
+.bai figcaption{position:absolute;left:12px;bottom:12px;font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:7px 11px;background:var(--paper);color:var(--ink)}
+.bai figcaption.r{background:var(--t);color:#fff}
+.bai .cap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:14px}
+.bai .cap b{font-family:var(--serif);font-weight:400;font-size:22px;color:var(--ink)}
+.bai .cap span{font-size:14px;text-align:right}
+@media(max-width:700px){.bam-hd{flex-direction:column;align-items:start;gap:8px}.bai .cap{flex-direction:column;gap:2px}.bai .cap span{text-align:left}}
 
 /* process */
 .proc{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
@@ -362,6 +377,10 @@ footer .bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;b
     <span class="lb l">Antes</span><span class="lb r">Después</span>
     <input type="range" min="0" max="100" value="50" id="cmpR" aria-label="Deslizá para comparar antes y después">
   </div>
+</div>
+<div class="wrap bam">
+  <div class="bam-hd rv"><h3>Más trabajos <em>del taller</em></h3><p>Piezas de clientes: cómo llegaron y cómo se fueron.</p></div>
+  <div class="bal" id="bal"></div>
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -423,7 +442,6 @@ const P=[
  {id:'bergere',c:'butacas',n:'Bergère clásica',d:'Madera lustrada y tapizado en azul, con terminación de tachas.',ims:['bergere-living','bergere-azul'],f:['Madera lustrada','Tela y color a elección','También retapizamos la tuya']},
  {id:'bverde',c:'butacas',n:'Butaca baja',d:'Respaldo curvo y patas de madera. Ideal para dormitorio o living.',ims:['butaca-verde','butaca-gris'],tg:'Nueva',f:['Tela lisa o texturada','Patas de madera maciza','Colores a elección']},
  {id:'luispar',c:'butacas',n:'Par Luis XV estampado',d:'Pareja de sillones de estilo con tapizado estampado.',ims:['luis-xv-par'],f:['Madera tallada y lustrada','Estampados del muestrario','Se venden en par']},
- {id:'medallon',c:'sillas',n:'Silla medallón',d:'Respaldo oval, marco laqueado en blanco y tapizado gris.',ims:['silla-medallon'],f:['Laqueado blanco o lustre','Tela a elección','Ideal para comedor o tocador']},
  {id:'stapizada',c:'sillas',n:'Silla tapizada',d:'Asiento y respaldo tapizados, en madera natural.',ims:['silla-tapizada'],f:['Madera maciza','Asiento y respaldo tapizados','Juegos para comedor']},
  {id:'scomedor',c:'sillas',n:'Silla de comedor',d:'Respaldo de varillas y asiento tapizado.',ims:['silla-comedor'],f:['Madera natural','Asiento tapizado','Juegos completos']},
  {id:'cabecera',c:'sillas',n:'Sillón de cabecera',d:'Sillón de madera con apoyabrazos y asiento tapizado.',ims:['sillon-cabecera'],f:['Madera lustrada','Asiento tapizado','Para la cabecera de la mesa']},
@@ -466,6 +484,10 @@ const SV=[
  {t:'Retiro y entrega',p:'Pasamos a buscar tu mueble y te lo devolvemos listo. No tenés que cargar nada.',ic:'<svg class="ico" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>',m:'Hola! Quiero que pasen a buscar un mueble. Estoy en:'},
  {t:'Asesoramiento y telas',p:'Te ayudamos a elegir modelo, medidas, tela y color. Vení a ver el muestrario al local.',ic:'<svg class="ico" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg>',m:'Hola! Quiero asesoramiento para elegir tela y modelo.'}
 ];
+/* más antes y después: para sumar un trabajo, agregá una línea con las dos fotos */
+const BA=[
+];
+if(!BA.length)$('.bam').remove();else $('#bal').innerHTML=BA.map(x=>`<article class="bai rv"><div class="pr"><figure><img loading="lazy" src="${I(x.a)}" alt="${x.t}, antes"><figcaption>Antes</figcaption></figure><figure><img loading="lazy" src="${I(x.b)}" alt="${x.t}, después"><figcaption class="r">Después</figcaption></figure></div><div class="cap"><b>${x.t}</b><span>${x.d}</span></div></article>`).join('');
 $('#svl').innerHTML=SV.map((s,i)=>`<div class="sv"><span class="no">${String(i+1).padStart(2,'0')}</span><h3>${s.t}</h3><p>${s.p}</p><div class="th">${s.im?`<img loading="lazy" src="${I(s.im)}" alt="">`:s.ic}</div><a class="go" href="${wa(s.m)}" target="_blank" rel="noopener" aria-label="Consultar por ${s.t}"></a></div>`).join('');
 
 /* clicks */
