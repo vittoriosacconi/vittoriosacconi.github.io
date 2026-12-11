@@ -320,8 +320,8 @@ function sync(){
  swap($('#sImg'),SM[s.m][1]);$('#sLbl').textContent=SM[s.m][2]+' · foto de referencia';$('#vSC').textContent=COL[s.c][0];
  $('#sSpec').innerHTML='<small>Tu sillón</small>'+spec([['Modelo',SM[s.m][0]],[orej?'Cantidad':'Tamaño',(orej?STO:ST)[s.t][0]],['Tela',SF[s.f]],['Color',COL[s.c][0],COL[s.c][1]]]);
  const promo=s.m===0&&s.t===2&&s.f===0;
- $('#sPrice').className='price'+(promo?' hot':'');
- $('#sPrice').innerHTML=promo?'<b>$499.000</b>Promo: sillón 3 cuerpos en pana antimancha. Consultá vigencia.':'<b>A consultar</b>Te pasamos el precio según modelo, tamaño y tela. El capitoné de 3 cuerpos en pana antimancha está en promo.';
+ $('#sPrice').className='price';
+ $('#sPrice').innerHTML='<b>Precio por WhatsApp</b>Te pasamos el precio y la demora según modelo, tamaño y tela.';
  const b=st.butaca;on('bq',b.q);on('bm',b.m);on('bc',b.c);
  swap($('#bImg'),BM[b.m][1]);$('#bLbl').textContent=b.q?'Así puede quedar la tuya':BM[b.m][0];$('#vBC').textContent=COL[b.c][0];
  $('#bNote').textContent=b.q?'Mandanos una foto de tu butaca y te pasamos el presupuesto del retapizado.':'Elegí el modelo y el color de tela; la hacemos en el taller.';

@@ -307,7 +307,7 @@ footer .bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;b
     <h1>Sillones y muebles <em>hechos a mano.</em></h1>
     <p class="lead">Fabricamos sillones a medida, tapizamos y restauramos muebles de estilo en nuestro taller sobre la Ruta 9. Vos elegís el modelo, la tela y el color.</p>
     <div class="cta"><a class="btn" href="#catalogo">Ver el catálogo</a><a class="btn o" href="experiencia.html">Armá el tuyo</a></div>
-    <a class="promo" id="promo" target="_blank" rel="noopener"><img src="img/sofa-capitone.jpg" alt="Sofá capitoné"><div><small>Promo del mes</small><b>Sofá capitoné 3 cuerpos en pana antimancha</b><span><strong>$499.000</strong> · consultá vigencia</span></div></a>
+    <a class="promo" id="promo" target="_blank" rel="noopener"><img src="img/sofa-capitone.jpg" alt="Sofá capitoné"><div><small>Precios</small><b>Consultá precios y demoras por WhatsApp</b><span>Te respondemos según modelo, medida y tela.</span></div></a>
   </div>
   <div class="collage rv">
     <figure class="a"><img src="img/luis-xv.jpg" alt="Sillón Luis XV tapizado en tono arena"></figure>
@@ -413,7 +413,7 @@ footer .bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;b
     <div><h5>Contacto</h5><ul><li>Ruta 9 1280, Funes</li><li><a data-wa="Hola! Quiero hacer una consulta:">WhatsApp 341 515-7002</a></li><li><a href="https://www.instagram.com/estilo_funes/" target="_blank" rel="noopener">Instagram @estilo_funes</a></li></ul></div>
   </div>
   <div class="big">Estilo Funes</div>
-  <div class="bot"><span>© Estilo Funes · Precios sujetos a cambios, consultá vigencia.</span><span>Vista previa · versión 2</span></div>
+  <div class="bot"><span>© Estilo Funes · Consultá precios por WhatsApp.</span><span>Vista previa · versión 2</span></div>
 </div></footer>
 
 <a class="wa" data-wa="Hola! Quiero hacer una consulta:" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg></a>
@@ -436,7 +436,7 @@ const AR='<svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/>
 const CATS=[{id:'sillones',n:'Sillones'},{id:'butacas',n:'Butacas'},{id:'sillas',n:'Sillas y banquetas'},{id:'muebles',n:'Muebles'},{id:'puffs',n:'Puffs'}];
 const P=[
  {id:'luisxv',c:'sillones',n:'Sillón Luis XV',d:'Estructura tallada en madera maciza, tapizado en tono arena y almohadón de asiento.',ims:['luis-xv','luis-xv-antes'],tg:'Hecho en el taller',f:['Madera maciza tallada','Lustre natural o el que elijas','Tapizado con tela a elección']},
- {id:'capitone',c:'sillones',n:'Sofá capitoné',d:'Líneas rectas con respaldo y asiento capitoné. En 2 o 3 cuerpos, o a medida.',ims:['sofa-capitone'],tg:'Promo',hot:1,pr:'$499.000',prn:'3 cuerpos en pana antimancha',f:['2, 3 cuerpos o a medida','Pana antimancha y otras telas','Fabricación propia']},
+ {id:'capitone',c:'sillones',n:'Sofá capitoné',d:'Líneas rectas con respaldo y asiento capitoné. En 2 o 3 cuerpos, o a medida.',ims:['sofa-capitone'],hot:1,f:['2, 3 cuerpos o a medida','Pana antimancha y otras telas','Fabricación propia']},
  {id:'sofapuff',c:'sillones',n:'Sofá con puff',d:'Brazos rectos, tres almohadones de respaldo y puff a juego.',ims:['sofa-puff'],tg:'Nuevo',f:['2, 3 cuerpos o a medida','Puff a juego','Tela y color a elección']},
  {id:'nordico',c:'sillones',n:'Sofá nórdico',d:'Brazos curvos, patas de madera y almohadones incluidos.',ims:['sofa-nordico'],f:['2, 3 cuerpos o a medida','Patas de madera natural','Almohadones incluidos']},
  {id:'orejeros',c:'sillones',n:'Sillón orejero',d:'Clásico orejero en terciopelo, con terminación de tachas. Por unidad o en par.',ims:['orejeros-2','orejeros'],f:['Terciopelo y otras telas','Terminación con tachas','Por unidad o en par']},
@@ -460,7 +460,7 @@ const catN=Object.fromEntries(CATS.map(c=>[c.id,c.n]));
 /* marquee */
 const MQ=['Sillones a medida','Tapicería','Restauración','Muebles de estilo','Alquiler para eventos','Retiro y entrega','Hecho a mano en Funes'];
 $('#mq').innerHTML=[...MQ,...MQ].map(t=>`<span>${t}</span>`).join('');
-$('#promo').href=wa('Hola! Quiero consultar por la promo del sofá capitoné 3 cuerpos en pana antimancha de $499.000.');
+$('#promo').href=wa('Hola! Quiero consultar precios de sus sillones.');
 
 /* featured list */
 $('#flist').innerHTML=['luisxv','mesitas','bverde'].map(id=>{const p=byId[id];return `<div class="fi" data-open="${id}"><img loading="lazy" src="${I(p.ims[0])}"${F(p.ims[0])} alt="${p.n}"><div><small>${catN[p.c]}</small><b>${p.n}</b><span>${p.d}</span></div><span class="ar">${AR}</span></div>`}).join('');
@@ -473,7 +473,7 @@ $('#fcats').innerHTML=CATS.map(c=>`<li><a href="#catalogo" data-f="${c.id}">${c.
 function renderGrid(){$('#grid').innerHTML=P.filter(p=>flt==='todos'||p.c===flt).map(p=>`<article class="pc">
  <div class="im" data-open="${p.id}"><img loading="lazy" src="${I(p.ims[0])}"${F(p.ims[0])} alt="${p.n}">${p.ims[1]?`<img class="b${WIDE.has(p.ims[1])?' ct':''}" loading="lazy" src="${I(p.ims[1])}" alt="">`:''}${p.tg?`<span class="tg${p.hot?' hot':''}">${p.tg}</span>`:''}
  <div class="qa"><a href="${wa('Hola! Vi en la página el producto "'+p.n+'" y quiero consultar precio y demora.')}" target="_blank" rel="noopener">Consultar</a><button data-add="${p.id}" class="${inCart(p.id)?'on':''}">${inCart(p.id)?'En tu consulta ✓':'+ Sumar'}</button></div></div>
- <div class="meta"><h3>${p.n}</h3><small>${catN[p.c]}</small></div><p>${p.d}</p><div class="pr">${p.pr?`<b>${p.pr}</b>${p.prn}`:'Precio a consultar'}</div></article>`).join('')}
+ <div class="meta"><h3>${p.n}</h3><small>${catN[p.c]}</small></div><p>${p.d}</p><div class="pr">Precio por WhatsApp</div></article>`).join('')}
 function setF(f){flt=f;$$('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===f));renderGrid()}
 
 /* services */
@@ -530,7 +530,7 @@ function openP(id){const p=byId[id];if(!p)return;
  $('#pmb').innerHTML=`<button class="ib x" data-pclose aria-label="Cerrar"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
  <div><div class="main" id="pmMain"><img id="pmImg" src="${I(p.ims[0])}"${F(p.ims[0])} alt="${p.n}"></div>${p.ims.length>1?`<div class="th">${p.ims.map((m,i)=>`<button data-gi="${i}"${i?'':' class="on"'}><img src="${I(m)}" alt=""></button>`).join('')}</div>`:''}</div>
  <div class="info"><span class="eb">${catN[p.c]}</span><h3>${p.n}</h3><p>${p.d}</p><ul>${p.f.map(f=>`<li>${CK}${f}</li>`).join('')}</ul>
- <div class="pr">${p.pr?`<b>${p.pr}</b>${p.prn} · consultá vigencia`:'Precio y demora a consultar'}</div>
+ <div class="pr">Consultá precio y demora por WhatsApp</div>
  <div class="ac"><a class="btn t" href="${wa('Hola! Vi en la página el producto "'+p.n+'" y quiero consultar precio y demora.')}" target="_blank" rel="noopener">Consultar por WhatsApp</a><button class="btn o" data-add="${p.id}">${inCart(p.id)?'Quitar de mi consulta':'Sumar a mi consulta'}</button><a class="lnk" href="experiencia.html" style="justify-self:start;margin-top:6px">Armar uno a medida ${AR}</a></div></div>`;
  $('#pm').classList.add('open');document.body.style.overflow='hidden';
  $$('[data-gi]').forEach(b=>b.onclick=()=>{const k=p.ims[+b.dataset.gi];$('#pmImg').src=I(k);$('#pmImg').className=WIDE.has(k)?'ct':'';$$('[data-gi]').forEach(x=>x.classList.toggle('on',x===b))});
