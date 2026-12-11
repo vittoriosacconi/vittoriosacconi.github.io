@@ -92,6 +92,8 @@ img{display:block;max-width:100%}
 .feat .big .ph{aspect-ratio:1;overflow:hidden;background:#cfcfcf;cursor:zoom-in}
 .feat .big img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .feat .big:hover img{transform:scale(1.03)}
+.collage .b img[src$="sofa-puff.jpg"],.feat .big img[src$="sofa-puff.jpg"]{object-fit:contain;background:#fff}
+.feat .big .ph:has(img[src$="sofa-puff.jpg"]){background:#fff}
 .feat .big .cap{display:flex;justify-content:space-between;gap:20px;margin-top:14px;font-size:13.5px;border-top:1px solid var(--rule);padding-top:12px}
 .feat .big .cap b{color:var(--ink);font-weight:600}
 .feat h2{font-size:clamp(38px,4.4vw,62px);margin:18px 0 18px}
@@ -311,7 +313,7 @@ footer .bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;b
   </div>
   <div class="collage rv">
     <figure class="a"><img src="img/luis-xv.jpg" alt="Sillón Luis XV tapizado en tono arena"></figure>
-    <figure class="b"><img src="img/orejeros-2.jpg" alt="Par de orejeros en terciopelo rojo"><figcaption>Orejeros en terciopelo con tachas</figcaption></figure>
+    <figure class="b"><img src="img/sofa-puff.jpg" alt="Sillón cama turquesa con puff"><figcaption>Sillón cama con puff</figcaption></figure>
     <div class="seal"><svg viewBox="0 0 124 124"><defs><path id="c" d="M62,62 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text font-size="10.5" font-weight="700" letter-spacing="4.6" fill="#fbeee6" font-family="Work Sans"><textPath href="#c" textLength="286">HECHO A MANO · EN FUNES · DESDE EL TALLER ·</textPath></text></svg><b>EF</b></div>
   </div>
 </div></section>
@@ -319,9 +321,9 @@ footer .bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;b
 <div class="mq" aria-hidden="true"><div id="mq"></div></div>
 
 <section class="sec"><div class="wrap feat">
-  <figure class="big rv" data-open="orejeros">
-    <div class="ph"><img src="img/orejeros-2.jpg" alt="Par de sillones orejeros en terciopelo rojo con tachas"></div>
-    <figcaption class="cap"><span><b>Sillón orejero</b> · terciopelo rojo con tachas</span><span>Ver detalles →</span></figcaption>
+  <figure class="big rv" data-open="sofapuff">
+    <div class="ph"><img src="img/sofa-puff.jpg" alt="Sillón cama turquesa con puff"></div>
+    <figcaption class="cap"><span><b>Sillón cama</b> · con puff a juego</span><span>Ver detalles →</span></figcaption>
   </figure>
   <div class="rv">
     <span class="eb">Del taller</span>
@@ -437,7 +439,8 @@ const CATS=[{id:'sillones',n:'Sillones'},{id:'butacas',n:'Butacas'},{id:'sillas'
 const P=[
  {id:'luisxv',c:'sillones',n:'Sillón Luis XV',d:'Estructura tallada en madera maciza, tapizado en tono arena y almohadón de asiento.',ims:['luis-xv','luis-xv-antes'],tg:'Hecho en el taller',f:['Madera maciza tallada','Lustre natural o el que elijas','Tapizado con tela a elección']},
  {id:'capitone',c:'sillones',n:'Sofá capitoné',d:'Líneas rectas con respaldo y asiento capitoné. En 2 o 3 cuerpos, o a medida.',ims:['sofa-capitone'],hot:1,f:['2, 3 cuerpos o a medida','Pana antimancha y otras telas','Fabricación propia']},
- {id:'sofapuff',c:'sillones',n:'Sofá con puff',d:'Brazos rectos, tres almohadones de respaldo y puff a juego.',ims:['sofa-puff'],tg:'Nuevo',f:['2, 3 cuerpos o a medida','Puff a juego','Tela y color a elección']},
+ {id:'sofapuff',c:'sillones',n:'Sillón cama con puff',d:'Brazos rectos, tres almohadones de respaldo y puff a juego. En la tela y el color que elijas.',ims:['sofa-puff'],tg:'Nuevo',f:['2, 3 cuerpos o a medida','Puff a juego','Tela y color a elección']},
+ {id:'patchwork',c:'sillones',n:'Sillones patchwork',d:'Cada uno es único: los armamos combinando retazos de distintas telas. A medida y en distintos modelos.',ims:['patchwork-tonos-frios','patchwork-giratorio'],tg:'Nuevo',f:['A medida','Distintas telas','Distintos modelos']},
  {id:'nordico',c:'sillones',n:'Sofá nórdico',d:'Brazos curvos, patas de madera y almohadones incluidos.',ims:['sofa-nordico'],f:['2, 3 cuerpos o a medida','Patas de madera natural','Almohadones incluidos']},
  {id:'orejeros',c:'sillones',n:'Sillón orejero',d:'Clásico orejero en terciopelo, con terminación de tachas. Por unidad o en par.',ims:['orejeros-2','orejeros'],f:['Terciopelo y otras telas','Terminación con tachas','Por unidad o en par']},
  {id:'bergere',c:'butacas',n:'Bergère clásica',d:'Madera lustrada y tapizado en azul, con terminación de tachas.',ims:['bergere-living','bergere-azul'],f:['Madera lustrada','Tela y color a elección','También retapizamos la tuya']},
@@ -481,7 +484,7 @@ const SV=[
  {t:'Tapicería y retapizado',p:'Sillones, butacas, sillas y respaldos. Elegís la tela en nuestro muestrario y lo dejamos como nuevo.',im:'butaca-gris',m:'Hola! Quiero retapizar un mueble. Les mando fotos:'},
  {t:'Restauración y lustre',p:'Recuperamos muebles de estilo y piezas de familia: estructura, tallas, lustre y laqueado.',im:'luis-xv-antes',m:'Hola! Quiero restaurar un mueble. Les mando fotos:'},
  {t:'Muebles a medida',p:'Sillones, banquetas, mesas y muebles hechos con las medidas de tu espacio.',im:'banquetas-crudo',m:'Hola! Quiero hacer un mueble a medida. Las medidas son:'},
- {t:'Alquiler para eventos',p:'Livings y sillones para casamientos, cumpleaños, eventos de empresa y producciones de fotos.',im:'orejeros-2',m:'Hola! Quiero consultar por el alquiler de living para un evento. La fecha es:'},
+ {t:'Alquiler para eventos',p:'Livings y sillones para casamientos, cumpleaños, eventos de empresa y producciones de fotos.',im:'luis-xv-par',m:'Hola! Quiero consultar por el alquiler de living para un evento. La fecha es:'},
  {t:'Retiro y entrega',p:'Pasamos a buscar tu mueble y te lo devolvemos listo. No tenés que cargar nada.',ic:'<svg class="ico" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>',m:'Hola! Quiero que pasen a buscar un mueble. Estoy en:'},
  {t:'Asesoramiento y telas',p:'Te ayudamos a elegir modelo, medidas, tela y color. Vení a ver el muestrario al local.',ic:'<svg class="ico" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg>',m:'Hola! Quiero asesoramiento para elegir tela y modelo.'}
 ];
