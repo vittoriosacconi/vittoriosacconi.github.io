@@ -486,6 +486,7 @@ const SV=[
 ];
 /* más antes y después: para sumar un trabajo, agregá una línea con las dos fotos */
 const BA=[
+ {t:'Sillas de comedor',d:'Retapizadas en bordó con terminación de tachas.',a:'sillas-antes',b:'sillas-despues'}
 ];
 if(!BA.length)$('.bam').remove();else $('#bal').innerHTML=BA.map(x=>`<article class="bai rv"><div class="pr"><figure><img loading="lazy" src="${I(x.a)}" alt="${x.t}, antes"><figcaption>Antes</figcaption></figure><figure><img loading="lazy" src="${I(x.b)}" alt="${x.t}, después"><figcaption class="r">Después</figcaption></figure></div><div class="cap"><b>${x.t}</b><span>${x.d}</span></div></article>`).join('');
 $('#svl').innerHTML=SV.map((s,i)=>`<div class="sv"><span class="no">${String(i+1).padStart(2,'0')}</span><h3>${s.t}</h3><p>${s.p}</p><div class="th">${s.im?`<img loading="lazy" src="${I(s.im)}" alt="">`:s.ic}</div><a class="go" href="${wa(s.m)}" target="_blank" rel="noopener" aria-label="Consultar por ${s.t}"></a></div>`).join('');
