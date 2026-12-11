@@ -121,6 +121,12 @@ img{display:block;max-width:100%}
 .pc .im img{width:100%;height:100%;object-fit:contain;background:#fff;transition:opacity .6s,transform 1.1s var(--ease)}
 .pc .im img.ct{object-fit:contain;background:#fff;padding:8%}
 .pc .im img.b{position:absolute;inset:0;opacity:0}
+.pc .im .nm{position:absolute;right:10px;bottom:10px;background:var(--ink);color:#fff;font-size:12px;font-weight:600;padding:6px 10px;pointer-events:none}
+#pm .todas{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;background:var(--paper2)}
+#pm .todas.tres{grid-template-columns:1fr 1fr}#pm .todas.tres img:first-child{grid-column:1/-1}
+#pm .todas img{width:100%;aspect-ratio:4/5;object-fit:contain;background:#fff}
+#pm .todas.tres img:first-child{aspect-ratio:4/3}
+@media(max-width:760px){#pm .todas{grid-template-columns:1fr}#pm .todas img{aspect-ratio:auto;max-height:60svh}}
 .pc .im.duo{aspect-ratio:4/3.4;display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--paper)}
 .pc .im.duo.filas{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
 .pc .im.duo img{min-height:0;object-fit:contain;background:#fff}
@@ -474,7 +480,7 @@ const cnt=c=>P.filter(p=>p.c===c).length;
 $('#tabs').innerHTML=[{id:'todos',n:'Todo'},...CATS].map(c=>`<button class="tab${c.id==='todos'?' on':''}" data-tab="${c.id}">${c.n}<sup>${c.id==='todos'?P.length:cnt(c.id)}</sup></button>`).join('');
 $('#fcats').innerHTML=CATS.map(c=>`<li><a href="#catalogo" data-f="${c.id}">${c.n}</a></li>`).join('');
 function renderGrid(){$('#grid').innerHTML=P.filter(p=>flt==='todos'||p.c===flt).map(p=>`<article class="pc">
- <div class="im${p.ims[1]?' duo':''}${p.filas?' filas':''}" data-open="${p.id}">${p.ims[1]?`<img loading="lazy" src="${I(p.ims[0])}" alt="${p.n}"><img loading="lazy" src="${I(p.ims[1])}" alt="">`:`<img loading="lazy" src="${I(p.ims[0])}"${F(p.ims[0])} alt="${p.n}">`}${p.tg?`<span class="tg${p.hot?' hot':''}">${p.tg}</span>`:''}
+ <div class="im" data-open="${p.id}"><img loading="lazy" src="${I(p.ims[0])}"${F(p.ims[0])} alt="${p.n}">${p.ims.length>1?`<span class="nm">Ver las ${p.ims.length} fotos</span>`:''}${p.tg?`<span class="tg${p.hot?' hot':''}">${p.tg}</span>`:''}
  <div class="qa"><a href="${wa('Hola! Vi en la página el producto "'+p.n+'" y quiero consultar precio y demora.')}" target="_blank" rel="noopener">Consultar</a><button data-add="${p.id}" class="${inCart(p.id)?'on':''}">${inCart(p.id)?'En tu consulta ✓':'+ Sumar'}</button></div></div>
  <div class="meta"><h3>${p.n}</h3><small>${catN[p.c]}</small></div><p>${p.d}</p><div class="pr">Precio por WhatsApp</div></article>`).join('')}
 function setF(f){flt=f;$$('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===f));renderGrid()}
@@ -531,13 +537,13 @@ $$('#mlinks a').forEach(a=>a.addEventListener('click',closeAll));
 /* product modal */
 function openP(id){const p=byId[id];if(!p)return;
  $('#pmb').innerHTML=`<button class="ib x" data-pclose aria-label="Cerrar"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
- <div><div class="main" id="pmMain"><img id="pmImg" src="${I(p.ims[0])}"${F(p.ims[0])} alt="${p.n}"></div>${p.ims.length>1?`<div class="th">${p.ims.map((m,i)=>`<button data-gi="${i}"${i?'':' class="on"'}><img src="${I(m)}" alt=""></button>`).join('')}</div>`:''}</div>
+ <div>${p.ims.length>1?`<div class="todas${p.ims.length===3?' tres':''}">${p.ims.map((m,n)=>`<img src="${I(m)}" alt="${p.n}, foto ${n+1}">`).join('')}</div>`:`<div class="main" id="pmMain"><img id="pmImg" src="${I(p.ims[0])}"${F(p.ims[0])} alt="${p.n}"></div>`}</div>
  <div class="info"><span class="eb">${catN[p.c]}</span><h3>${p.n}</h3><p>${p.d}</p><ul>${p.f.map(f=>`<li>${CK}${f}</li>`).join('')}</ul>
  <div class="pr">Consultá precio y demora por WhatsApp</div>
  <div class="ac"><a class="btn t" href="${wa('Hola! Vi en la página el producto "'+p.n+'" y quiero consultar precio y demora.')}" target="_blank" rel="noopener">Consultar por WhatsApp</a><button class="btn o" data-add="${p.id}">${inCart(p.id)?'Quitar de mi consulta':'Sumar a mi consulta'}</button><a class="lnk" href="experiencia.html" style="justify-self:start;margin-top:6px">Armar uno a medida ${AR}</a></div></div>`;
  $('#pm').classList.add('open');document.body.style.overflow='hidden';
  $$('[data-gi]').forEach(b=>b.onclick=()=>{const k=p.ims[+b.dataset.gi];$('#pmImg').src=I(k);$('#pmImg').className=WIDE.has(k)?'ct':'';$$('[data-gi]').forEach(x=>x.classList.toggle('on',x===b))});
- const m=$('#pmMain'),im=$('#pmImg');m.onmousemove=e=>{const r=m.getBoundingClientRect();im.style.transformOrigin=`${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`;im.style.transform='scale(2)'};m.onmouseleave=()=>im.style.transform='';
+ const m=$('#pmMain'),im=$('#pmImg');if(m)m.onmousemove=e=>{const r=m.getBoundingClientRect();im.style.transformOrigin=`${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`;im.style.transform='scale(2)'};if(m)m.onmouseleave=()=>im.style.transform='';
  $$('[data-pclose]').forEach(b=>b.onclick=closeP)}
 function closeP(){$('#pm').classList.remove('open');document.body.style.overflow=''}
 addEventListener('keydown',e=>{if(e.key==='Escape'){closeP();closeAll()}});
