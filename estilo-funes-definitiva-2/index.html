@@ -117,12 +117,12 @@ img{display:block;max-width:100%}
 .tab.on{color:var(--ink);font-weight:600}
 .tab.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--t)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:46px 26px}
-.pc .im{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--paper2);cursor:zoom-in}
-.pc .im img{width:100%;height:100%;object-fit:cover;transition:opacity .6s,transform 1.1s var(--ease)}
+.pc .im{position:relative;aspect-ratio:4/3.4;overflow:hidden;background:var(--paper2);cursor:zoom-in}
+.pc .im img{width:100%;height:100%;object-fit:contain;background:#fff;transition:opacity .6s,transform 1.1s var(--ease)}
 .pc .im img.ct{object-fit:contain;background:#fff;padding:8%}
 .pc .im img.b{position:absolute;inset:0;opacity:0}
 .pc .im.duo{aspect-ratio:4/3.4;display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--paper)}
-.pc .im.duo.filas{aspect-ratio:4/5;grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+.pc .im.duo.filas{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
 .pc .im.duo img{min-height:0;object-fit:contain;background:#fff}
 .pc .im.duo.filas img{object-fit:contain;padding:4% 6%}
 .pc:hover .im img.b{opacity:1}
@@ -317,7 +317,7 @@ footer .bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;b
   </div>
   <div class="collage rv">
     <figure class="a"><img src="img/luis-xv.jpg" alt="Sillón Luis XV tapizado en tono arena"></figure>
-    <figure class="b"><img src="img/sofa-puff.jpg" alt="Sillón cama turquesa con puff"><figcaption>Sillón cama con puff</figcaption></figure>
+    <figure class="b"><img src="img/sofa-puff.jpg" alt="Sofá cama turquesa con puff"><figcaption>Sofá cama con puff</figcaption></figure>
     <div class="seal"><svg viewBox="0 0 124 124"><defs><path id="c" d="M62,62 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text font-size="10.5" font-weight="700" letter-spacing="4.6" fill="#fbeee6" font-family="Work Sans"><textPath href="#c" textLength="286">HECHO A MANO · EN FUNES · DESDE EL TALLER ·</textPath></text></svg><b>EF</b></div>
   </div>
 </div></section>
@@ -326,8 +326,8 @@ footer .bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;b
 
 <section class="sec"><div class="wrap feat">
   <figure class="big rv" data-open="sofapuff">
-    <div class="ph"><img src="img/sofa-puff.jpg" alt="Sillón cama turquesa con puff"></div>
-    <figcaption class="cap"><span><b>Sillón cama</b> · con puff a juego</span><span>Ver detalles →</span></figcaption>
+    <div class="ph"><img src="img/sofa-puff.jpg" alt="Sofá cama turquesa con puff"></div>
+    <figcaption class="cap"><span><b>Sofá cama</b> · con puff a juego</span><span>Ver detalles →</span></figcaption>
   </figure>
   <div class="rv">
     <span class="eb">Del taller</span>
@@ -442,12 +442,13 @@ const AR='<svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/>
 const CATS=[{id:'sillones',n:'Sillones y sofás'},{id:'butacas',n:'Butacas'},{id:'sillas',n:'Sillas y banquetas'},{id:'muebles',n:'Muebles'}];
 const P=[
  {id:'luisxv',c:'sillones',n:'Sillón Luis XV',d:'Terminado y en esqueleto: la estructura tallada en madera maciza y el sillón ya tapizado en tono arena.',ims:['luis-xv','luis-xv-antes'],tg:'Hecho en el taller',f:['Madera maciza tallada','Lustre natural o el que elijas','Tapizado con tela a elección']},
- {id:'sofapuff',c:'sillones',n:'Sillón cama con puff',d:'Brazos rectos, tres almohadones de respaldo y puff a juego. En la tela y el color que elijas.',ims:['sofa-puff'],tg:'Nuevo',f:['2, 3 cuerpos o a medida','Puff a juego','Tela y color a elección']},
+ {id:'sofapuff',c:'sillones',n:'Sofá cama con puff',d:'Brazos rectos, tres almohadones de respaldo y puff a juego. En la tela y el color que elijas.',ims:['sofa-puff'],tg:'Nuevo',f:['2, 3 cuerpos o a medida','Puff a juego','Tela y color a elección']},
  {id:'patchwork',c:'sillones',n:'Sillones patchwork',d:'Cada uno es único: los armamos combinando retazos de distintas telas. A medida y en distintos modelos.',ims:['patchwork-tonos-frios','patchwork-giratorio'],tg:'Nuevo',f:['A medida','Distintas telas','Distintos modelos']},
  {id:'sofas',c:'sillones',n:'Sofás capitoné y nórdico',d:'Dos modelos de sofá: capitoné de líneas rectas y nórdico de brazos curvos con patas de madera. En 2, 3 cuerpos o a medida.',ims:['sofa-capitone','sofa-nordico'],filas:1,f:['2, 3 cuerpos o a medida','Pana antimancha y otras telas','Fabricación propia']},
  {id:'orejeros',c:'sillones',n:'Sillón orejero',d:'Clásico orejero en terciopelo, con terminación de tachas. Por unidad o en par.',ims:['orejeros-2','orejeros'],f:['Terciopelo y otras telas','Terminación con tachas','Por unidad o en par']},
- {id:'apoyabrazos',c:'butacas',n:'Sillones de madera con apoyabrazos',d:'Estructura de madera lustrada con apoyabrazos. Mismo modelo en distintas telas: rojo a rayas o azul.',ims:['sillon-cabecera','bergere-azul'],f:['Madera lustrada','Distintas telas y colores','También retapizamos el tuyo']},
- {id:'bergere',c:'butacas',n:'Bergère clásica',d:'Madera lustrada y tapizado en azul, con terminación de tachas.',ims:['bergere-living','luis-xv-par'],f:['Madera lustrada','Tela y color a elección','También retapizamos la tuya']},
+ {id:'apoyabrazos',c:'butacas',n:'Sillones de madera con apoyabrazos',d:'Dos modelos en madera lustrada con apoyabrazos: respaldo cruzado con asiento a rayas rojas, o respaldo tallado con asiento lila.',ims:['sillon-cabecera','sillon-apoyabrazos-lila'],f:['Madera lustrada','Distintas telas y colores','También retapizamos el tuyo']},
+ {id:'bergere',c:'butacas',n:'Sillones góndola en azul',d:'Respaldo curvo en madera y tapizado azul con terminación de tachas. Mismo modelo en distintas maderas y lustres.',ims:['sillon-gondola-azul','bergere-azul','bergere-living'],f:['Madera lustrada','Tela y color a elección','También retapizamos la tuya']},
+ {id:'luispar',c:'butacas',n:'Par Luis XV estampado',d:'Pareja de sillones de estilo con tapizado estampado.',ims:['luis-xv-par'],f:['Madera tallada y lustrada','Estampados del muestrario','Se venden en par']},
  {id:'bverde',c:'butacas',n:'Butaca baja',d:'Respaldo curvo y patas de madera. Ideal para dormitorio o living.',ims:['butaca-verde','butaca-gris'],tg:'Nueva',f:['Tela lisa o texturada','Patas de madera maciza','Colores a elección']},
  {id:'sillas',c:'sillas',n:'Sillas de comedor',d:'Dos modelos en madera natural: tapizada en asiento y respaldo, o con respaldo de varillas.',ims:['silla-tapizada','silla-comedor'],f:['Madera maciza','Asiento tapizado','Juegos completos']},
  {id:'banquetas',c:'sillas',n:'Banquetas altas',d:'Madera maciza, en crudo o con la terminación que elijas.',ims:['banquetas','banquetas-crudo'],f:['Madera maciza','En crudo, lustradas o laqueadas','Altura a medida']},
