@@ -121,6 +121,10 @@ img{display:block;max-width:100%}
 .pc .im img{width:100%;height:100%;object-fit:cover;transition:opacity .6s,transform 1.1s var(--ease)}
 .pc .im img.ct{object-fit:contain;background:#fff;padding:8%}
 .pc .im img.b{position:absolute;inset:0;opacity:0}
+.pc .im.duo{aspect-ratio:4/3.4;display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--paper)}
+.pc .im.duo.filas{aspect-ratio:4/5;grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+.pc .im.duo img{min-height:0;object-fit:contain;background:#fff}
+.pc .im.duo.filas img{object-fit:contain;padding:4% 6%}
 .pc:hover .im img.b{opacity:1}
 .pc:hover .im img{transform:scale(1.035)}
 .pc .tg{position:absolute;left:0;top:16px;background:var(--paper);color:var(--ink);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px}
@@ -435,27 +439,22 @@ const WIDE=new Set(['sofa-puff','sofa-capitone','sofa-nordico','luis-xv-par']);c
 const CK='<svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const AR='<svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
-const CATS=[{id:'sillones',n:'Sillones'},{id:'butacas',n:'Butacas'},{id:'sillas',n:'Sillas y banquetas'},{id:'muebles',n:'Muebles'},{id:'puffs',n:'Puffs'}];
+const CATS=[{id:'sillones',n:'Sillones y sofás'},{id:'butacas',n:'Butacas'},{id:'sillas',n:'Sillas y banquetas'},{id:'muebles',n:'Muebles'}];
 const P=[
- {id:'luisxv',c:'sillones',n:'Sillón Luis XV',d:'Estructura tallada en madera maciza, tapizado en tono arena y almohadón de asiento.',ims:['luis-xv','luis-xv-antes'],tg:'Hecho en el taller',f:['Madera maciza tallada','Lustre natural o el que elijas','Tapizado con tela a elección']},
- {id:'capitone',c:'sillones',n:'Sofá capitoné',d:'Líneas rectas con respaldo y asiento capitoné. En 2 o 3 cuerpos, o a medida.',ims:['sofa-capitone'],hot:1,f:['2, 3 cuerpos o a medida','Pana antimancha y otras telas','Fabricación propia']},
+ {id:'luisxv',c:'sillones',n:'Sillón Luis XV',d:'Terminado y en esqueleto: la estructura tallada en madera maciza y el sillón ya tapizado en tono arena.',ims:['luis-xv','luis-xv-antes'],tg:'Hecho en el taller',f:['Madera maciza tallada','Lustre natural o el que elijas','Tapizado con tela a elección']},
  {id:'sofapuff',c:'sillones',n:'Sillón cama con puff',d:'Brazos rectos, tres almohadones de respaldo y puff a juego. En la tela y el color que elijas.',ims:['sofa-puff'],tg:'Nuevo',f:['2, 3 cuerpos o a medida','Puff a juego','Tela y color a elección']},
  {id:'patchwork',c:'sillones',n:'Sillones patchwork',d:'Cada uno es único: los armamos combinando retazos de distintas telas. A medida y en distintos modelos.',ims:['patchwork-tonos-frios','patchwork-giratorio'],tg:'Nuevo',f:['A medida','Distintas telas','Distintos modelos']},
- {id:'nordico',c:'sillones',n:'Sofá nórdico',d:'Brazos curvos, patas de madera y almohadones incluidos.',ims:['sofa-nordico'],f:['2, 3 cuerpos o a medida','Patas de madera natural','Almohadones incluidos']},
+ {id:'sofas',c:'sillones',n:'Sofás capitoné y nórdico',d:'Dos modelos de sofá: capitoné de líneas rectas y nórdico de brazos curvos con patas de madera. En 2, 3 cuerpos o a medida.',ims:['sofa-capitone','sofa-nordico'],filas:1,f:['2, 3 cuerpos o a medida','Pana antimancha y otras telas','Fabricación propia']},
  {id:'orejeros',c:'sillones',n:'Sillón orejero',d:'Clásico orejero en terciopelo, con terminación de tachas. Por unidad o en par.',ims:['orejeros-2','orejeros'],f:['Terciopelo y otras telas','Terminación con tachas','Por unidad o en par']},
- {id:'bergere',c:'butacas',n:'Bergère clásica',d:'Madera lustrada y tapizado en azul, con terminación de tachas.',ims:['bergere-living','bergere-azul'],f:['Madera lustrada','Tela y color a elección','También retapizamos la tuya']},
+ {id:'apoyabrazos',c:'butacas',n:'Sillones de madera con apoyabrazos',d:'Estructura de madera lustrada con apoyabrazos. Mismo modelo en distintas telas: rojo a rayas o azul.',ims:['sillon-cabecera','bergere-azul'],f:['Madera lustrada','Distintas telas y colores','También retapizamos el tuyo']},
+ {id:'bergere',c:'butacas',n:'Bergère clásica',d:'Madera lustrada y tapizado en azul, con terminación de tachas.',ims:['bergere-living','luis-xv-par'],f:['Madera lustrada','Tela y color a elección','También retapizamos la tuya']},
  {id:'bverde',c:'butacas',n:'Butaca baja',d:'Respaldo curvo y patas de madera. Ideal para dormitorio o living.',ims:['butaca-verde','butaca-gris'],tg:'Nueva',f:['Tela lisa o texturada','Patas de madera maciza','Colores a elección']},
- {id:'luispar',c:'butacas',n:'Par Luis XV estampado',d:'Pareja de sillones de estilo con tapizado estampado.',ims:['luis-xv-par'],f:['Madera tallada y lustrada','Estampados del muestrario','Se venden en par']},
- {id:'stapizada',c:'sillas',n:'Silla tapizada',d:'Asiento y respaldo tapizados, en madera natural.',ims:['silla-tapizada'],f:['Madera maciza','Asiento y respaldo tapizados','Juegos para comedor']},
- {id:'scomedor',c:'sillas',n:'Silla de comedor',d:'Respaldo de varillas y asiento tapizado.',ims:['silla-comedor'],f:['Madera natural','Asiento tapizado','Juegos completos']},
- {id:'cabecera',c:'sillas',n:'Sillón de cabecera',d:'Sillón de madera con apoyabrazos y asiento tapizado.',ims:['sillon-cabecera'],f:['Madera lustrada','Asiento tapizado','Para la cabecera de la mesa']},
+ {id:'sillas',c:'sillas',n:'Sillas de comedor',d:'Dos modelos en madera natural: tapizada en asiento y respaldo, o con respaldo de varillas.',ims:['silla-tapizada','silla-comedor'],f:['Madera maciza','Asiento tapizado','Juegos completos']},
  {id:'banquetas',c:'sillas',n:'Banquetas altas',d:'Madera maciza, en crudo o con la terminación que elijas.',ims:['banquetas','banquetas-crudo'],f:['Madera maciza','En crudo, lustradas o laqueadas','Altura a medida']},
- {id:'mesitas',c:'muebles',n:'Mesitas de luz de estilo',d:'Dos cajones y patas torneadas. En blanco, gris o madera natural.',ims:['mesitas-blanco','mesitas-gris','mesitas-natural'],tg:'3 terminaciones',f:['Blanco, gris o natural','Dos cajones','Por unidad o en par']},
- {id:'consola',c:'muebles',n:'Consola de estilo',d:'Consola laqueada en blanco, con detalles tallados.',ims:['consola'],f:['Laqueado blanco u otro color','Detalles tallados','Medidas a consultar']},
- {id:'ratonavidrio',c:'muebles',n:'Mesa ratona con vidrio',d:'Madera maciza con tapa de vidrio.',ims:['mesa-ratona-vidrio'],f:['Madera maciza','Tapa de vidrio','Medida a elección']},
- {id:'ratonapino',c:'muebles',n:'Mesa ratona de pino',d:'Pino macizo con patas robustas.',ims:['mesa-pino'],f:['Pino macizo','Lustre natural','Medida a elección']},
- {id:'puffr',c:'puffs',n:'Puff redondo',d:'Puff tapizado en tela estampada.',ims:['puff-redondo'],f:['Tela a elección','Varios tamaños','Ideal para living o dormitorio']},
- {id:'puffc',c:'puffs',n:'Puff cubo',d:'Puff cuadrado en tela texturada.',ims:['puff-cubo'],f:['Tela a elección','Varios colores','Tamaño a medida']}
+ {id:'bsimples',c:'sillas',n:'Banquetas simples',d:'Tapizadas, redondas o cuadradas, en la tela y el color que elijas.',ims:['puff-cubo','puff-redondo'],f:['Redondas o cuadradas','Tela a elección','Tamaño a medida']},
+ {id:'mesitas',c:'muebles',n:'Mesitas de luz de estilo',d:'Dos cajones y patas torneadas. En blanco, gris o madera natural.',ims:['mesitas-blanco','mesitas-natural','mesitas-gris'],tg:'3 terminaciones',f:['Blanco, gris o natural','Dos cajones','Por unidad o en par']},
+ {id:'ratonas',c:'muebles',n:'Mesas ratonas',d:'Varios modelos en madera maciza: con tapa de vidrio o en pino macizo con patas robustas.',ims:['mesa-ratona-vidrio','mesa-pino'],f:['Madera maciza','Con o sin vidrio','Medida a elección']},
+ {id:'consola',c:'muebles',n:'Consola de estilo',d:'Consola laqueada en blanco, con detalles tallados.',ims:['consola'],f:['Laqueado blanco u otro color','Detalles tallados','Medidas a consultar']}
 ];
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const catN=Object.fromEntries(CATS.map(c=>[c.id,c.n]));
@@ -474,7 +473,7 @@ const cnt=c=>P.filter(p=>p.c===c).length;
 $('#tabs').innerHTML=[{id:'todos',n:'Todo'},...CATS].map(c=>`<button class="tab${c.id==='todos'?' on':''}" data-tab="${c.id}">${c.n}<sup>${c.id==='todos'?P.length:cnt(c.id)}</sup></button>`).join('');
 $('#fcats').innerHTML=CATS.map(c=>`<li><a href="#catalogo" data-f="${c.id}">${c.n}</a></li>`).join('');
 function renderGrid(){$('#grid').innerHTML=P.filter(p=>flt==='todos'||p.c===flt).map(p=>`<article class="pc">
- <div class="im" data-open="${p.id}"><img loading="lazy" src="${I(p.ims[0])}"${F(p.ims[0])} alt="${p.n}">${p.ims[1]?`<img class="b${WIDE.has(p.ims[1])?' ct':''}" loading="lazy" src="${I(p.ims[1])}" alt="">`:''}${p.tg?`<span class="tg${p.hot?' hot':''}">${p.tg}</span>`:''}
+ <div class="im${p.ims[1]?' duo':''}${p.filas?' filas':''}" data-open="${p.id}">${p.ims[1]?`<img loading="lazy" src="${I(p.ims[0])}" alt="${p.n}"><img loading="lazy" src="${I(p.ims[1])}" alt="">`:`<img loading="lazy" src="${I(p.ims[0])}"${F(p.ims[0])} alt="${p.n}">`}${p.tg?`<span class="tg${p.hot?' hot':''}">${p.tg}</span>`:''}
  <div class="qa"><a href="${wa('Hola! Vi en la página el producto "'+p.n+'" y quiero consultar precio y demora.')}" target="_blank" rel="noopener">Consultar</a><button data-add="${p.id}" class="${inCart(p.id)?'on':''}">${inCart(p.id)?'En tu consulta ✓':'+ Sumar'}</button></div></div>
  <div class="meta"><h3>${p.n}</h3><small>${catN[p.c]}</small></div><p>${p.d}</p><div class="pr">Precio por WhatsApp</div></article>`).join('')}
 function setF(f){flt=f;$$('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===f));renderGrid()}
