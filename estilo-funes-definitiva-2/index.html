@@ -64,7 +64,7 @@ img{display:block;max-width:100%}
 .hero p.lead{font-size:17.5px;max-width:470px}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
 .promo{margin-top:40px;display:flex;align-items:center;gap:18px;padding:16px 18px;border:1px solid var(--rule);max-width:470px;background:rgba(255,255,255,.4)}
-.promo img{width:92px;height:64px;object-fit:contain;background:#fff}
+.promo img{width:112px;height:80px;object-fit:cover;flex:none}
 .promo small{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--t)}
 .promo b{display:block;font-family:var(--serif);font-weight:400;font-size:19px;color:var(--ink);line-height:1.2}
 .promo span{font-size:13px}.promo strong{color:var(--ink)}
@@ -321,7 +321,7 @@ footer .bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;b
     <h1>Sillones y muebles <em>a medida.</em></h1>
     <ul class="lead hl"><li>Fabricamos sillones a medida</li><li>Restauraciones</li><li>Tapicería</li><li>Lustres y lacas</li><li>Alquiler de livings</li></ul>
     <div class="cta"><a class="btn" href="#catalogo">Ver el catálogo</a><a class="btn o" href="experiencia.html">Armá el tuyo</a></div>
-    <a class="promo" id="promo" target="_blank" rel="noopener"><div><b>Consultá tu presupuesto y el tiempo de entrega por WhatsApp</b></div></a>
+    <a class="promo" id="promo" target="_blank" rel="noopener"><img src="img/living-blanco.jpg" alt="Living con sillón blanco"><div><b>Consultá tu presupuesto y el tiempo de entrega por WhatsApp</b></div></a>
   </div>
   <div class="collage rv">
     <figure class="a"><img src="img/luis-xv.jpg" alt="Sillón colonial inglés tapizado en tono arena"><figcaption>Sillón colonial inglés</figcaption></figure>
@@ -374,7 +374,7 @@ footer .bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;b
   <div class="rv">
     <span class="eb">Restauración</span>
     <h2>De la estructura <em>al living.</em></h2>
-    <p>Deslizá sobre la foto: es el mismo sillón Luis XV en el taller y terminado. Así trabajamos cada pieza, nueva o de la familia.</p>
+    <p>Deslizá sobre la foto: es el mismo sillón colonial inglés en el taller y terminado. Así trabajamos cada pieza, nueva o de la familia.</p>
     <ol>
       <li><i>I</i><div><b>Estructura y madera</b>Reparamos, encolamos y tallamos lo que haga falta.</div></li>
       <li><i>II</i><div><b>Lustre o laqueado</b>Natural, nogal, blanco o el color que elijas.</div></li>
@@ -384,7 +384,7 @@ footer .bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;b
   </div>
   <div class="cmp rv" id="cmp">
     <img src="img/luis-xv-antes.jpg" alt="Estructura del sillón antes del tapizado">
-    <img class="af" id="cmpA" src="img/luis-xv.jpg" alt="Sillón Luis XV terminado">
+    <img class="af" id="cmpA" src="img/luis-xv.jpg" alt="Sillón colonial inglés terminado">
     <div class="ln" id="cmpL"><i>⇆</i></div>
     <span class="lb l">Antes</span><span class="lb r">Después</span>
     <input type="range" min="0" max="100" value="50" id="cmpR" aria-label="Deslizá para comparar antes y después">
@@ -447,7 +447,7 @@ const AR='<svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/>
 
 const CATS=[{id:'sillones',n:'Sillones y sofás'},{id:'butacas',n:'Butacas'},{id:'sillas',n:'Sillas y banquetas'},{id:'muebles',n:'Muebles'}];
 const P=[
- {id:'luisxv',c:'sillones',n:'Sillón Luis XV',d:'Terminado y en esqueleto: la estructura tallada en madera maciza y el sillón ya tapizado en tono arena.',ims:['luis-xv','luis-xv-antes'],tg:'Hecho en el taller',f:['Madera maciza tallada','Lustre natural o el que elijas','Tapizado con tela a elección']},
+ {id:'luisxv',c:'sillones',n:'Sillón colonial inglés',d:'Terminado y en esqueleto: la estructura tallada en madera maciza y el sillón ya tapizado en tono arena.',ims:['luis-xv','luis-xv-antes'],tg:'Hecho en el taller',f:['Madera maciza tallada','Lustre natural o el que elijas','Tapizado con tela a elección']},
  {id:'sofacama',c:'sillones',n:'Sofá cama',d:'Sofá de líneas rectas que se abre y se convierte en cama. En la tela y el color que elijas.',ims:['sofa-cama'],tg:'Nuevo',f:['Se abre en cama','Tela y color a elección','A medida']},
  {id:'patchwork',c:'sillones',n:'Sillones patchwork',d:'Cada uno es único: los armamos combinando retazos de distintas telas. A medida y en distintos modelos.',ims:['patchwork-tonos-frios','patchwork-giratorio'],tg:'Nuevo',f:['A medida','Distintas telas','Distintos modelos']},
  {id:'sofas',c:'sillones',n:'Sofás capitoné y nórdico',d:'Dos modelos de sofá: capitoné de líneas rectas y nórdico de brazos curvos con patas de madera. En 2, 3 cuerpos o a medida.',ims:['sofa-capitone','sofa-nordico'],filas:1,f:['2, 3 cuerpos o a medida','Pana antimancha y otras telas','Fabricación propia']},
