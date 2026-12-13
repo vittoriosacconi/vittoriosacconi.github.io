@@ -31,15 +31,15 @@ header{background:var(--navy);color:#fff;padding:44px 22px 26px;position:relativ
 .donde b{color:#fff;font-weight:600}
 
 /* el selector de medida: lo que distingue la carta */
-.medida{position:sticky;top:0;z-index:40;background:var(--paper);padding:14px 22px 12px;border-bottom:1px solid #d3d9e1}
+.medida{background:var(--paper);padding:18px 22px 6px}
 .medida p{font-size:13px;color:var(--mute);margin-bottom:8px}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);background:#dde2e9;border-radius:12px;padding:4px;gap:4px}
-.seg button{font:inherit;border:0;background:transparent;border-radius:9px;padding:8px 4px 7px;color:var(--navy);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px}
-.seg button .ancho{font-size:14px}
-.seg button[aria-pressed="true"]{background:var(--white);box-shadow:0 1px 3px rgba(29,52,97,.18)}
-.pila{display:flex;flex-direction:column;gap:2px;align-items:center}
-.pila i{display:block;width:26px;height:4px;border-radius:2px;background:#6d4a30}
-.pila i.q{background:var(--cheddar);height:3px;width:28px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.seg button{font:inherit;border:2px solid transparent;background:var(--white);border-radius:14px;padding:0 0 10px;color:var(--navy);cursor:pointer;overflow:hidden;text-align:center}
+.seg button img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 72%;background:#111}
+.seg button .ancho{display:block;font-size:15px;margin-top:8px}
+.seg button .pr{display:block;font-size:14px;color:var(--mute)}
+.seg button[aria-pressed="true"]{border-color:var(--navy)}
+.seg button[aria-pressed="true"] .pr{color:var(--navy);font-weight:600}
 
 section{padding:26px 22px 6px}
 h2{font-size:26px;line-height:1}
@@ -83,7 +83,7 @@ footer a{color:var(--navy)}
 </header>
 
 <div class="medida">
-  <p>Todas vienen con papas fritas. Elegí cuántos medallones:</p>
+  <p>Todas vienen con papas fritas. Elegí cuántas carnes:</p>
   <div class="seg" role="group" aria-label="Cantidad de medallones" id="seg"></div>
 </div>
 
@@ -134,9 +134,9 @@ const B=[
 ];
 let n=2;
 const plata=x=>'$'+x.toLocaleString('es-AR');
-const pila=k=>'<span class="pila" aria-hidden="true">'+Array.from({length:k},()=>'<i class="q"></i><i></i>').join('')+'</span>';
+const FOTO={1:'simple',2:'doble',3:'triple'};
 const seg=document.getElementById('seg');
-seg.innerHTML=[1,2,3].map(k=>`<button type="button" data-n="${k}" aria-pressed="${k===n}">${pila(k)}<span class="ancho">${NOM[k]}</span><span>${plata(PRECIO[k])}</span></button>`).join('');
+seg.innerHTML=[1,2,3].map(k=>`<button type="button" data-n="${k}" aria-pressed="${k===n}"><img src="img/medida-${FOTO[k]}.jpg" alt="Hamburguesa ${NOM[k].toLowerCase()}"><span class="ancho">${NOM[k]}</span><span class="pr">${plata(PRECIO[k])}</span></button>`).join('');
 function pintar(){
  document.getElementById('burgers').innerHTML=B.map(([t,d,i])=>`<article class="burger"><div class="ft"><img src="img/${i}.jpg" alt="Hamburguesa ${t}"></div><div><div class="cab"><h3 class="ancho">${t}</h3><span class="precio">${plata(PRECIO[n])}</span></div><p class="ing">${d}</p></div></article>`).join('');
  seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n==n));
