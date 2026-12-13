@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Destino Burger · Carta</title>
+<meta name="description" content="La carta de Destino Burger: hamburguesas con papas, simples, dobles o triples. Complejo Gorostiaga, Funes.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d3461">
+<meta property="og:title" content="Destino Burger · Carta">
+<meta property="og:description" content="Hamburguesas con papas. Hipólito Yrigoyen y Leloir, Funes.">
+<meta property="og:image" content="https://vittoriosacconi.github.io/destino-burger/img/taca.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1d3461;--navy2:#2b4a80;--paper:#e9ecf0;--white:#fff;--mute:#5b6678;--cheddar:#f3b63a;--f:"Archivo",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#cfd5dd;color:var(--navy);font-family:var(--f);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.wrap{max-width:560px;margin:0 auto;background:var(--paper);min-height:100vh}
+.muestra{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:60;background:var(--cheddar);color:var(--navy);font-size:10px;font-weight:600;padding:4px 10px;border-radius:0 0 6px 6px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--cheddar);outline-offset:2px}
+.ancho{font-stretch:125%;font-weight:900;letter-spacing:-.01em}
+
+header{background:var(--navy);color:#fff;padding:44px 22px 26px;position:relative;overflow:hidden}
+.saludo{color:#b9c7de;font-size:15px}
+.logo{display:flex;align-items:flex-end;gap:2px;font-size:58px;line-height:.82;margin-top:8px}
+.logo svg{width:44px;height:58px;flex:none;margin-bottom:-6px}
+.donde{margin-top:16px;color:#b9c7de;font-size:14px}
+.donde b{color:#fff;font-weight:600}
+
+/* el selector de medida: lo que distingue la carta */
+.medida{position:sticky;top:0;z-index:40;background:var(--paper);padding:14px 22px 12px;border-bottom:1px solid #d3d9e1}
+.medida p{font-size:13px;color:var(--mute);margin-bottom:8px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:#dde2e9;border-radius:12px;padding:4px;gap:4px}
+.seg button{font:inherit;border:0;background:transparent;border-radius:9px;padding:8px 4px 7px;color:var(--navy);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px}
+.seg button .ancho{font-size:14px}
+.seg button[aria-pressed="true"]{background:var(--white);box-shadow:0 1px 3px rgba(29,52,97,.18)}
+.pila{display:flex;flex-direction:column;gap:2px;align-items:center}
+.pila i{display:block;width:26px;height:4px;border-radius:2px;background:#6d4a30}
+.pila i.q{background:var(--cheddar);height:3px;width:28px}
+
+section{padding:26px 22px 6px}
+h2{font-size:26px;line-height:1}
+.bajada{color:var(--mute);margin-top:6px;font-size:14px}
+
+.burger{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid #d3d9e1}
+.burger:last-child{border-bottom:0}
+.ft{width:96px;height:96px;border-radius:50%;overflow:hidden;background:#e4e7eb}
+.ft img{width:100%;height:100%;object-fit:cover;transform:scale(1.18)}
+.cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.cab h3{font-size:21px;line-height:1}
+.precio{font-weight:700;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ing{color:var(--mute);font-size:14px;margin-top:6px}
+
+.notco{margin:16px 0 4px;background:var(--white);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--mute)}
+.notco b{color:var(--navy)}
+
+.extras{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.ex{background:var(--white);border-radius:12px;padding:10px 10px 12px;text-align:center}
+.ex img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 30%;border-radius:8px;background:#e4e7eb}
+.ex h3{font-size:14px;margin-top:8px;line-height:1.15}
+.ex span{display:block;font-size:12.5px;color:var(--mute)}
+.ex .precio{font-size:15px;margin-top:4px}
+
+.pedir{margin:28px 22px 0;background:var(--navy);color:#fff;border-radius:16px;padding:20px}
+.pedir p{color:#b9c7de;font-size:14px;margin-top:4px}
+.pedir a{display:inline-block;margin-top:14px;background:var(--cheddar);color:var(--navy);text-decoration:none;font-weight:700;padding:12px 18px;border-radius:999px}
+footer{padding:28px 22px 44px;color:var(--mute);font-size:13px}
+footer a{color:var(--navy)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="muestra">Muestra de carta digital</div>
+
+<header>
+  <p class="saludo" id="saludo">Bienvenidos.</p>
+  <h1 class="logo ancho" aria-label="Destino"><span aria-hidden="true">DESTIN</span><svg viewBox="0 0 44 58" aria-hidden="true"><path d="M22 2C11 2 3 10.5 3 21.5 3 35 22 56 22 56s19-21 19-34.5C41 10.5 33 2 22 2Zm0 28a9 9 0 1 1 0-18 9 9 0 0 1 0 18Z" fill="#fff"/></svg></h1>
+  <p class="donde"><b>Complejo Gorostiaga</b>, Hipólito Yrigoyen y Leloir, Funes.<br>De miércoles a domingo, de 20 a 23:30.</p>
+</header>
+
+<div class="medida">
+  <p>Todas vienen con papas fritas. Elegí cuántos medallones:</p>
+  <div class="seg" role="group" aria-label="Cantidad de medallones" id="seg"></div>
+</div>
+
+<section>
+  <h2 class="ancho">Hamburguesas</h2>
+  <p class="bajada">Medallones de 110 g, con cheddar.</p>
+  <div id="burgers"></div>
+  <p class="notco">Cualquiera la podés pedir con medallón <b>NotCo</b>, sin carne.</p>
+</section>
+
+<section>
+  <h2 class="ancho">Para sumar</h2>
+  <p class="bajada">Personalizá tu combo.</p>
+  <div class="extras">
+    <div class="ex"><img src="img/papas.jpg" alt="Porción de papas fritas"><h3>Porción de papas</h3><p class="precio">$3.500</p></div>
+    <div class="ex"><img src="img/aros.jpg" alt="Aros de cebolla"><h3>Aros de cebolla</h3><span>7 unidades</span><p class="precio">$5.000</p></div>
+    <div class="ex"><img src="img/nuggets.jpg" alt="Nuggets de pollo"><h3>Nuggets de pollo</h3><span>7 unidades</span><p class="precio">$5.000</p></div>
+  </div>
+</section>
+
+<div class="pedir">
+  <h2 class="ancho" style="font-size:22px">¿Para llevar?</h2>
+  <p>Delivery y take away. Mandanos tu pedido por WhatsApp.</p>
+  <a id="wa" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+</div>
+
+<footer>
+  <p><a href="https://www.instagram.com/destino.burger/" target="_blank" rel="noopener">@destino.burger</a></p>
+</footer>
+</div>
+
+<script>
+const h=new Date().getHours();
+document.getElementById('saludo').textContent=
+ h>=6&&h<13?'Buen día. A la noche prendemos la plancha.':
+ h>=13&&h<20?'Buenas tardes. Abrimos a las 20.':
+ 'Buenas noches. ¿Cuál va hoy?';
+
+const PRECIO={1:14000,2:17000,3:20000};
+const NOM={1:'Simple',2:'Doble',3:'Triple'};
+const B=[
+ ['Losti','Cheddar. Pan, carne, queso y a otra cosa.','losti'],
+ ['Crizar','Cheddar, panceta ahumada y salsa mil islas.','crizar'],
+ ['Taca','Cheddar, tomate, lechuga, panceta ahumada, cebolla y salsa mil islas.','taca'],
+ ['Destino','Cheddar, tomate, lechuga, cebolla y salsa Destino (símil tasty).','destino'],
+ ['Denka','Cheddar, barbacoa, cebolla caramelizada y panceta ahumada.','denka'],
+ ['Tina','Cheddar, cebolla crispy y mayonesa de ajo.','tina']
+];
+let n=2;
+const plata=x=>'$'+x.toLocaleString('es-AR');
+const pila=k=>'<span class="pila" aria-hidden="true">'+Array.from({length:k},()=>'<i class="q"></i><i></i>').join('')+'</span>';
+const seg=document.getElementById('seg');
+seg.innerHTML=[1,2,3].map(k=>`<button type="button" data-n="${k}" aria-pressed="${k===n}">${pila(k)}<span class="ancho">${NOM[k]}</span><span>${plata(PRECIO[k])}</span></button>`).join('');
+function pintar(){
+ document.getElementById('burgers').innerHTML=B.map(([t,d,i])=>`<article class="burger"><div class="ft"><img src="img/${i}.jpg" alt="Hamburguesa ${t}"></div><div><div class="cab"><h3 class="ancho">${t}</h3><span class="precio">${plata(PRECIO[n])}</span></div><p class="ing">${d}</p></div></article>`).join('');
+ seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n==n));
+ document.getElementById('wa').href='https://api.whatsapp.com/send?phone=5493416532937&text='+encodeURIComponent('Hola Destino! Quiero hacer un pedido:\n');
+}
+seg.addEventListener('click',e=>{const b=e.target.closest('button');if(b){n=+b.dataset.n;pintar()}});
+pintar();
+</script>
+</body>
+</html>
