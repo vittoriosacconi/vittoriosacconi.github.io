@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La Tapicería de Funes · Sillones, respaldos y fundas a medida</title>
+<meta name="description" content="Sillones, respaldos, fundas y almohadones a medida. Showroom en Barrio Calmo, Funes. Envíos a todo el país.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e8e2d8">
+<meta property="og:title" content="La Tapicería de Funes">
+<meta property="og:description" content="Sillones, respaldos, fundas y almohadones a medida. Showroom en Barrio Calmo, Funes.">
+<meta property="og:image" content="https://vittoriosacconi.github.io/la-tapiceria-funes/img/living.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--stone:#e8e2d8;--paper:#f6f3ee;--ink:#2f2c28;--mute:#6d675e;--line:#d3cbbe;--olive:#56634a;--h:"Marcellus",Georgia,serif;--b:"Jost",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--b);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
+.muestra{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:80;background:var(--ink);color:#fff;font-size:11px;padding:4px 12px;border-radius:0 0 8px 8px}
+.in{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--h);font-weight:400;letter-spacing:.005em}
+.btn{display:inline-block;background:var(--olive);color:#fff;text-decoration:none;padding:15px 26px;border-radius:2px;font-weight:500;font-size:16px}
+.txt{text-decoration:underline;text-underline-offset:5px}
+
+/* portada: el nombre bordado sobre la foto */
+.hero{position:relative;min-height:min(92vh,860px);display:grid;grid-template-columns:1.05fr 1fr}
+.hero .a{display:flex;flex-direction:column;justify-content:space-between;padding:34px 48px 54px 24px;padding-left:max(24px,calc((100vw - 1160px)/2 + 24px))}
+.marca{font-family:var(--h);font-size:20px}
+.hero h1{font-size:clamp(46px,6.2vw,92px);line-height:1.02;max-width:9.5em}
+.hero p{color:var(--mute);font-size:19px;max-width:30ch;margin:22px 0 30px}
+.hero .b{position:relative;overflow:hidden}
+.hero .b img{width:100%;height:100%;object-fit:cover}
+.etiqueta{position:absolute;left:24px;bottom:24px;background:var(--paper);padding:12px 16px;font-size:14px;max-width:250px;line-height:1.35}
+.etiqueta b{display:block;font-family:var(--h);font-weight:400;font-size:17px}
+.costura{position:absolute;inset:14px;border:1.5px dashed rgba(255,255,255,.85);pointer-events:none}
+
+/* telas: muestrario */
+.telas{background:var(--stone);padding:64px 0}
+.telas .in{display:grid;grid-template-columns:1fr 1.5fr;gap:48px;align-items:center}
+.telas h2{font-size:clamp(30px,3.4vw,44px);line-height:1.1}
+.telas p{color:var(--mute);margin-top:12px;max-width:36ch}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sw{aspect-ratio:3/4;border-radius:2px;position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.sw:after{content:"";position:absolute;inset:6px;border:1px dashed rgba(255,255,255,.6)}
+.sw span{position:absolute;left:0;right:0;bottom:-26px;font-size:13px;color:var(--mute);text-align:center}
+.lino{background:#e9e1d3 repeating-linear-gradient(90deg,rgba(0,0,0,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(0deg,rgba(0,0,0,.03) 0 1px,transparent 1px 3px)}
+.boucle{background:#f1ede6 radial-gradient(circle at 30% 30%,rgba(0,0,0,.06) 1.5px,transparent 2px) 0 0/6px 6px}
+.tusor{background:#d9cfbf repeating-linear-gradient(45deg,rgba(255,255,255,.12) 0 2px,transparent 2px 5px)}
+.pana{background:linear-gradient(180deg,#a9a59c,#8f8b82)}
+.nautica{background:#c8c2b6 repeating-linear-gradient(0deg,rgba(255,255,255,.18) 0 2px,transparent 2px 4px)}
+
+/* trabajos */
+section{padding:96px 0 0}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-bottom:96px}
+.fila.inv .foto{order:2}
+.fila .foto img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.fila .dos{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;align-items:end}
+.fila .dos img:last-child{aspect-ratio:3/4}
+.fila h2{font-size:clamp(32px,3.6vw,50px);line-height:1.08}
+.fila p{color:var(--mute);margin:16px 0 18px;max-width:40ch}
+.fila ul{list-style:none;margin-bottom:26px}
+.fila li{padding:9px 0;border-top:1px solid var(--line);font-size:16px}
+.fila li:last-child{border-bottom:1px solid var(--line)}
+
+/* sofa curvo */
+.curvo{background:var(--ink);color:#efe9df}
+.curvo .in{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center;padding-top:80px;padding-bottom:80px}
+.curvo img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.curvo h2{font-size:clamp(34px,4vw,56px);line-height:1.05}
+.curvo p{color:#bdb5a8;margin:16px 0 26px;max-width:38ch}
+.curvo .btn{background:#efe9df;color:var(--ink)}
+
+/* showroom */
+.show{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:96px 24px 0}
+.show h2{font-size:clamp(32px,3.6vw,50px);line-height:1.08}
+.show dl{margin-top:24px}
+.show dt{font-size:14px;color:var(--mute);margin-top:18px}
+.show dd{font-size:19px}
+.mapa{min-height:380px;background:var(--stone)}
+.mapa iframe{width:100%;height:100%;min-height:380px;border:0;filter:grayscale(.6)}
+
+footer{margin-top:96px;border-top:1px solid var(--line);padding:36px 0 60px;color:var(--mute);font-size:15px}
+footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.flot{position:fixed;right:16px;bottom:16px;z-index:70;display:none;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+
+@media (max-width:880px){
+ .hero{grid-template-columns:1fr;min-height:0}
+ .hero .a{padding:26px 24px 40px}
+ .hero .b{order:-1;height:72vh}
+ .hero .a .marca{display:none}
+ .telas .in,.fila,.curvo .in,.show{grid-template-columns:1fr;gap:30px}
+ .fila.inv .foto{order:0}
+ .swatches{gap:8px}
+ .fila{margin-bottom:72px}
+ section{padding-top:72px}
+ .flot{display:inline-block}
+}
+</style>
+</head>
+<body>
+<div class="muestra">Página de muestra</div>
+
+<header class="hero">
+  <div class="a">
+    <p class="marca">La Tapicería de Funes</p>
+    <div>
+      <h1>Sillones que se adaptan a vos, y no vos al sillón.</h1>
+      <p>Sillones, respaldos, fundas y almohadones hechos a medida, con la tela que elijas. Showroom en Barrio Calmo, Funes.</p>
+      <a class="btn" data-wa="Hola! Vi la página y quería consultar por un trabajo a medida." href="#">Consultar por WhatsApp</a>
+    </div>
+    <p style="font-size:14px;color:var(--mute)">Envíos a todo el país</p>
+  </div>
+  <div class="b">
+    <img src="img/living.jpg" alt="Living con sillones tapizados en tonos claros, hechos por La Tapicería de Funes">
+    <div class="costura" aria-hidden="true"></div>
+    <p class="etiqueta"><b>Hecho a medida</b>Cada sillón sale con las medidas de tu living.</p>
+  </div>
+</header>
+
+<div class="telas">
+  <div class="in">
+    <div>
+      <h2>Elegís la tela, nosotros el resto.</h2>
+      <p>Bouclé, tusor, telas Easy Clean que se limpian fácil y telas náuticas para exterior. Vení al showroom a tocarlas o pedinos muestras por WhatsApp.</p>
+    </div>
+    <div class="swatches" aria-label="Algunas de las telas">
+      <div class="sw boucle"><span>Bouclé</span></div>
+      <div class="sw tusor"><span>Tusor</span></div>
+      <div class="sw lino"><span>Easy Clean</span></div>
+      <div class="sw nautica"><span>Náutica</span></div>
+    </div>
+  </div>
+</div>
+
+<main class="in">
+<section id="trabajos">
+  <div class="fila">
+    <div class="foto"><img loading="lazy" src="img/sofa-blanco.jpg" alt="Sillón de tres cuerpos con funda blanca a medida"></div>
+    <div>
+      <h2>Fundas a medida para el sillón que ya tenés</h2>
+      <p>Renová tu sillón sin cambiarlo. Mandanos una foto y te pasamos el presupuesto.</p>
+      <ul><li>Se lavan en el lavarropas</li><li>Pensadas para casas con mascotas</li><li>Confeccionadas a la medida de tu sillón</li></ul>
+      <a class="txt" data-wa="Hola! Quiero presupuesto de una funda. Les mando foto del sillón:" href="#">Mandar foto del sillón</a>
+    </div>
+  </div>
+
+  <div class="fila inv">
+    <div class="foto dos"><img loading="lazy" src="img/dormitorio.jpg" alt="Respaldo tapizado en beige con paneles verticales"><img loading="lazy" src="img/respaldo-gris.jpg" alt="Respaldo y base tapizados en gris claro"></div>
+    <div>
+      <h2>Respaldos y bases para el dormitorio</h2>
+      <p>Líneas curvas o rectas, paneles verticales y la tela que combine con tu cuarto. También tapizamos la base de la cama.</p>
+      <ul><li>Respaldo de la medida de tu cama</li><li>Base tapizada</li><li>Almohadones confeccionados</li></ul>
+      <a class="txt" data-wa="Hola! Quiero consultar por un respaldo a medida. La cama es de:" href="#">Consultar por un respaldo</a>
+    </div>
+  </div>
+
+  <div class="fila">
+    <div class="foto"><img loading="lazy" src="img/exterior.jpg" alt="Living exterior con almohadones y respaldos a medida junto a la pileta"></div>
+    <div>
+      <h2>Almohadones para la galería y la pileta</h2>
+      <p>Para afuera usamos telas náuticas como Ágora de Sauleda, que aguantan el sol y la humedad.</p>
+      <ul><li>Almohadones y respaldos a medida</li><li>Telas especiales para exterior</li></ul>
+      <a class="txt" data-wa="Hola! Quiero consultar por almohadones para exterior." href="#">Consultar para exterior</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="curvo">
+  <div class="in">
+    <img loading="lazy" src="img/sofa-curvo.jpg" alt="Sofá curvo de dos metros con almohadones">
+    <div>
+      <h2>Sofá curvo, dos metros de largo</h2>
+      <p>Líneas redondeadas para el centro del living. Lo podés ver en el showroom y elegir la tela y el color.</p>
+      <a class="btn" data-wa="Hola! Quiero consultar por el sofá curvo." href="#">Consultar precio</a>
+    </div>
+  </div>
+</div>
+
+<div class="in" style="padding:0">
+<section class="show" id="showroom">
+  <div>
+    <h2>Vení a tocar las telas</h2>
+    <dl>
+      <dt>Showroom</dt><dd>Av. Médicos de Funes 1685, Barrio Calmo, Funes</dd>
+      <dt>Teléfono y WhatsApp</dt><dd><a data-wa="Hola! Quería hacer una consulta." href="#">341 369-3013</a></dd>
+      <dt>Envíos</dt><dd>A todo el país</dd>
+    </dl>
+    <p style="margin-top:26px"><a class="txt" href="https://www.google.com/maps/search/?api=1&query=La+Tapicer%C3%ADa+de+Funes+M%C3%A9dicos+de+Funes+1685" target="_blank" rel="noopener">Cómo llegar</a></p>
+  </div>
+  <div class="mapa"><iframe title="Mapa del showroom en Barrio Calmo" loading="lazy" src="https://www.google.com/maps?q=Av.+M%C3%A9dicos+de+Funes+1685,+Funes,+Santa+Fe&z=15&output=embed"></iframe></div>
+</section>
+</div>
+
+<footer><div class="in"><p>La Tapicería de Funes. Diseño y confección a medida.</p><p><a href="https://www.instagram.com/latapiceriadefunes/" target="_blank" rel="noopener">Instagram</a></p></div></footer>
+<a class="btn flot" data-wa="Hola! Vi la página y quería hacer una consulta." href="#">WhatsApp</a>
+<script>
+const wa=m=>'https://api.whatsapp.com/send?phone=5493413693013&text='+encodeURIComponent(m);
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa(a.dataset.wa);a.target='_blank';a.rel='noopener'});
+</script>
+</body>
+</html>

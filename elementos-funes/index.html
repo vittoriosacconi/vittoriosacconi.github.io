@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Elementos Funes · Muebles en Funes</title>
+<meta name="description" content="Sillones, camas box, roperos y vestidores a medida. Flete y armado sin cargo. Córdoba 1244, Funes.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f2e3d">
+<meta property="og:title" content="Elementos Funes · Muebles en Funes">
+<meta property="og:description" content="Sillones, camas box, roperos y vestidores a medida. Flete y armado sin cargo.">
+<meta property="og:image" content="https://vittoriosacconi.github.io/elementos-funes/img/sillon-cronos.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1f2e3d;--navy2:#2b3d4f;--paper:#f4f2ed;--card:#fffdf9;--line:#dcd7cc;--mute:#5f6873;--wood:#c8792f;--f:"Bricolage Grotesque",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--f);color:var(--navy);background:var(--paper);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--wood);outline-offset:3px}
+.muestra{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:80;background:var(--navy);color:#fff;font-size:11px;padding:4px 12px;border-radius:0 0 8px 8px}
+.in{max-width:1120px;margin:0 auto;padding:0 22px}
+
+header.bar{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.01em;line-height:1}
+.logo small{display:block;font-weight:500;font-size:12px;letter-spacing:.32em;margin-top:3px;color:var(--mute)}
+.bar nav{display:flex;gap:26px;font-size:15px}
+.bar nav a{text-decoration:none}
+.bar nav a:hover{text-decoration:underline}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--wood);color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:999px;font-size:16px}
+.cta svg{width:20px;height:20px}
+.link{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+
+/* portada */
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center;padding:24px 0 64px}
+h1{font-size:clamp(44px,6.4vw,84px);font-weight:800;line-height:.95;letter-spacing:-.035em}
+.hero p{font-size:19px;color:var(--mute);margin:20px 0 30px;max-width:30ch}
+.acciones{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.foto{position:relative;border-radius:6px;overflow:hidden;background:#e7e3da}
+.foto img{width:100%;aspect-ratio:1/1;object-fit:cover}
+/* cinta de medir: el detalle de la portada */
+.cota{position:absolute;left:5%;right:5%;bottom:22%;height:0;border-top:2px solid #fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45));transform-origin:left;animation:mide 1.1s cubic-bezier(.6,0,.2,1) .5s both}
+.cota:before,.cota:after{content:"";position:absolute;top:-9px;width:2px;height:16px;background:#fff}
+.cota:before{left:0}.cota:after{right:0}
+.cota span{position:absolute;left:50%;top:-38px;transform:translateX(-50%);background:#fff;color:var(--navy);font-weight:700;font-size:15px;padding:5px 11px;border-radius:999px;white-space:nowrap;animation:aparece .3s 1.5s both}
+@keyframes mide{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes aparece{from{opacity:0}to{opacity:1}}
+.pie{font-size:14px;color:var(--mute);margin-top:10px}
+
+/* franja de ventajas */
+.ventajas{background:var(--navy);color:#fff}
+.ventajas ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr)}
+.ventajas li{padding:26px 22px;border-left:1px solid var(--navy2);font-size:15px;color:#c8d1da}
+.ventajas li:first-child{border-left:0;padding-left:0}
+.ventajas b{display:block;font-size:19px;color:#fff;margin-bottom:2px}
+
+section{padding:84px 0 0}
+h2{font-size:clamp(32px,4vw,50px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.sub{color:var(--mute);margin-top:10px;max-width:52ch}
+
+/* productos */
+.prods{display:grid;grid-template-columns:repeat(12,1fr);gap:22px;margin-top:34px}
+.prod{grid-column:span 4;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.prod.ancho{grid-column:span 8}
+.prod .im{background:#ece8df;overflow:hidden}
+.prod img{width:100%;height:300px;object-fit:cover}
+.prod.contain img{object-fit:contain;background:#fff}
+.prod .tx{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.prod h3{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.prod p{font-size:15px;color:var(--mute);margin:6px 0 14px}
+.medidas{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.medidas span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--navy)}
+.prod .link{margin-top:auto;font-size:15px}
+
+/* a medida */
+.medida{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.medida img{border-radius:6px;width:100%;max-width:420px;justify-self:end}
+.pasos{list-style:none;margin-top:26px;counter-reset:p}
+.pasos li{counter-increment:p;display:grid;grid-template-columns:44px 1fr;gap:6px 14px;padding:16px 0;border-top:1px solid var(--line)}
+.pasos li:before{content:counter(p);grid-row:span 2;width:34px;height:34px;border-radius:50%;border:2px solid var(--navy);display:grid;place-items:center;font-weight:700;font-size:15px}
+.pasos b{font-size:18px}
+.pasos span{font-size:15px;color:var(--mute)}
+
+/* visita */
+.visita{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;margin-top:34px;align-items:stretch}
+.datos{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:28px}
+.datos h3{font-size:15px;font-weight:700;color:var(--mute);margin:22px 0 6px}
+.datos h3:first-child{margin-top:0}
+.datos p{font-size:18px}
+.mapa{border-radius:6px;overflow:hidden;min-height:340px;background:#e4e0d6}
+.mapa iframe{width:100%;height:100%;min-height:340px;border:0}
+
+footer{margin-top:90px;background:var(--navy);color:#c8d1da;padding:48px 0 60px;font-size:15px}
+footer .in{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:end}
+footer .logo{color:#fff}
+footer .logo small{color:#97a6b4}
+footer a{color:#fff}
+
+.flot{position:fixed;right:18px;bottom:18px;z-index:70;display:none;box-shadow:0 6px 20px rgba(31,46,61,.3)}
+
+@media (max-width:860px){
+ .bar nav{display:none}
+ .hero{grid-template-columns:1fr;gap:28px;padding-top:6px}
+ .hero .foto{order:-1}
+ .ventajas ul{grid-template-columns:1fr 1fr}
+ .ventajas li{padding:18px 14px;border-left:0;border-top:1px solid var(--navy2)}
+ .ventajas li:nth-child(-n+2){border-top:0}
+ .ventajas li:nth-child(odd){padding-left:0}
+ .prod,.prod.ancho{grid-column:span 12}
+ .prod img{height:280px}
+ .medida,.visita{grid-template-columns:1fr;gap:28px}
+ section{padding-top:64px}
+ .flot{display:inline-flex}
+ .bar .cta{display:none}
+}
+@media (prefers-reduced-motion:reduce){.cota,.cota span{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="muestra">Página de muestra</div>
+
+<div class="in">
+<header class="bar">
+  <a class="logo" href="#" style="text-decoration:none">Elementos<small>FUNES</small></a>
+  <nav aria-label="Secciones"><a href="#muebles">Muebles</a><a href="#a-medida">A medida</a><a href="#visita">Cómo llegar</a></nav>
+  <a class="cta" data-wa="Hola! Vi la página y quería hacer una consulta." href="#">Escribinos</a>
+</header>
+
+<div class="hero">
+  <div>
+    <h1>Muebles que entran justo en tu casa.</h1>
+    <p>Sillones, camas box, roperos y vestidores a medida. Te lo llevamos y te lo armamos sin cargo, en Funes y todo el Gran Rosario.</p>
+    <div class="acciones">
+      <a class="cta" data-wa="Hola! Vi la página y quería hacer una consulta." href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Escribinos por WhatsApp</a>
+      <a class="link" href="#muebles">Ver los muebles</a>
+    </div>
+  </div>
+  <div>
+    <div class="foto">
+      <img src="img/sillon-cronos.jpg" alt="Sillón Cronos gris con butacón, en el local de Elementos">
+      <div class="cota" aria-hidden="true"><span>2,20 m</span></div>
+    </div>
+    <p class="pie">Sillón Cronos: 2,20 × 0,85 m, con butacón de 80 × 80 cm.</p>
+  </div>
+</div>
+</div>
+
+<div class="ventajas">
+  <div class="in"><ul>
+    <li><b>Flete sin cargo</b>A Funes y el Gran Rosario</li>
+    <li><b>Armado sin cargo</b>Lo dejamos listo para usar</li>
+    <li><b>Cuotas fijas</b>Sin interés, con promos bancarias</li>
+    <li><b>A medida</b>Roperos y vestidores para tu espacio</li>
+  </ul></div>
+</div>
+
+<div class="in">
+<section id="muebles">
+  <h2>Lo que tenemos en el local</h2>
+  <p class="sub">Una parte de lo que hay en Córdoba 1244. Si buscás algo que no está acá, preguntanos: entra mercadería todas las semanas.</p>
+  <div class="prods" id="prods"></div>
+</section>
+
+<section id="a-medida">
+  <div class="medida">
+    <div>
+      <h2>Tu ropero, hecho para tu pared.</h2>
+      <p class="sub">Diseñamos y fabricamos roperos y vestidores de melamina de 18 mm a la medida del espacio que tengas, en el color y la terminación que elijas.</p>
+      <ol class="pasos">
+        <li><b>Nos mandás las medidas</b><span>Por WhatsApp, con una foto del lugar si podés.</span></li>
+        <li><b>Te pasamos el diseño y la cotización</b><span>Placares, cajones, barrales y estantes donde los necesitás.</span></li>
+        <li><b>Lo fabricamos</b><span>Melamina de 18 mm, con muchos colores y acabados.</span></li>
+        <li><b>Lo instalamos</b><span>Instalación profesional, sin cargo en el Gran Rosario.</span></li>
+      </ol>
+      <p style="margin-top:24px"><a class="cta" data-wa="Hola! Quiero cotizar un ropero / vestidor a medida. Las medidas del espacio son:" href="#">Pedir cotización</a></p>
+    </div>
+    <img src="img/vestidor.jpg" alt="Vestidor de melamina a medida con estantes, cajones y barrales">
+  </div>
+</section>
+
+<section id="visita">
+  <h2>Vení a ver los muebles</h2>
+  <div class="visita">
+    <div class="datos">
+      <h3>Dirección</h3>
+      <p>Córdoba 1244 (ex Ruta 9), entre Cochet y Tucumán, Funes.</p>
+      <h3>Horarios</h3>
+      <p>Lunes a viernes de 9 a 12:30 y de 16:30 a 19:30.<br>Sábados de 10 a 13.</p>
+      <h3>WhatsApp</h3>
+      <p><a data-wa="Hola! Quería hacer una consulta." href="#">341 360-1530</a></p>
+      <p style="margin-top:22px"><a class="link" href="https://www.google.com/maps/search/?api=1&query=Elementos+Funes+C%C3%B3rdoba+1244+Funes" target="_blank" rel="noopener">Abrir en Google Maps</a></p>
+    </div>
+    <div class="mapa"><iframe title="Mapa: Elementos Funes, Córdoba 1244" loading="lazy" src="https://www.google.com/maps?q=C%C3%B3rdoba+1244,+Funes,+Santa+Fe&z=16&output=embed"></iframe></div>
+  </div>
+</section>
+</div>
+
+<footer>
+  <div class="in">
+    <div><p class="logo">Elementos<small>FUNES</small></p><p style="margin-top:14px">Muebles y tendencias, desde Funes a todo Rosario.</p></div>
+    <p><a href="https://www.instagram.com/elementosfunes/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/share/1AGQCSCDQB/" target="_blank" rel="noopener">Facebook</a></p>
+  </div>
+</footer>
+
+<a class="cta flot" data-wa="Hola! Vi la página y quería hacer una consulta." href="#" aria-label="Escribinos por WhatsApp">WhatsApp</a>
+
+<script>
+const WA='5493413601530';
+const wa=m=>'https://api.whatsapp.com/send?phone='+WA+'&text='+encodeURIComponent(m);
+const P=[
+ {n:'Sillón Cronos',d:'Patas de madera o cromadas. Telas antimanchas y antidesgarros.',m:['2,20 × 0,85 m','Butacón 80 × 80 cm'],i:'sillon-cronos.jpg',w:1},
+ {n:'Camas box',d:'Más espacio de guardado. Varias medidas y tonos.',m:['Varias medidas'],i:'cama-box.jpg'},
+ {n:'Base Box Saver',d:'Base de cama con espacios de guardado, en colores que se usan.',m:['4 medidas'],i:'base-box.jpg'},
+ {n:'Placard ropero Demócrata',d:'Puertas de MDF laminado y cajones con perfil de aluminio. Dos tonos.',m:['2,52 × 2,37 m','61 cm de fondo'],i:'placard.jpg',c:1},
+ {n:'Panel Madrid',d:'Panel para TV de hasta 75". Off white con cedro ripado.',m:['1,80 × 2,10 m','32,5 cm de fondo'],i:'panel.jpg',c:1},
+ {n:'Rack Dorado',d:'Rack para TV de hasta 60 pulgadas.',m:['1,81 × 2,00 m','38 cm de fondo'],i:'rack.jpg',c:1,w:1},
+ {n:'Escritorio plegable',d:'Extensible, con cajón y estante. Ahorra espacio sin perder lugar de trabajo.',m:['Plegable'],i:'escritorio.jpg'}
+];
+document.getElementById('prods').innerHTML=P.map(p=>`<article class="prod${p.w?' ancho':''}${p.c?' contain':''}"><div class="im"><img loading="lazy" src="img/${p.i}" alt="${p.n}"></div><div class="tx"><h3>${p.n}</h3><p>${p.d}</p><div class="medidas">${p.m.map(x=>`<span>${x}</span>`).join('')}</div><a class="link" target="_blank" rel="noopener" href="${wa('Hola! Vi en la página el '+p.n+' y quería consultar precio y disponibilidad.')}">Consultar precio</a></div></article>`).join('');
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa(a.dataset.wa);a.target='_blank';a.rel='noopener'});
+</script>
+</body>
+</html>
