@@ -23,20 +23,14 @@ body{background:#060505;color:var(--txt);font-family:var(--body);font-size:15px;
 
 /* portada */
 .tapa{position:relative;height:min(118vw,640px);overflow:hidden}
-.tapa img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;filter:saturate(1.05) brightness(.8)}
+.tapa img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:saturate(1.05) brightness(.9)}
 .tapa:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,13,12,0) 35%,rgba(15,13,12,.75) 70%,var(--bg) 100%)}
 .tapa-tx{position:absolute;left:22px;right:22px;bottom:18px;z-index:2}
 .saludo{font-size:15px;color:#f3d9c7;margin-bottom:6px}
-h1{font-family:var(--head);font-weight:900;font-size:62px;line-height:.86;letter-spacing:.005em;text-transform:uppercase;color:#fff3ea}
-h1 span{display:block;color:var(--neon);text-shadow:0 0 6px var(--glow),0 0 22px var(--glow);animation:prende 1.6s steps(1) .4s both}
-@keyframes prende{0%{opacity:.15;text-shadow:none}12%{opacity:1}18%{opacity:.2}26%{opacity:1}31%{opacity:.35}38%,100%{opacity:1}}
+h1{font-family:var(--head);font-weight:800;font-size:58px;line-height:.9;letter-spacing:.01em;text-transform:uppercase;color:#fff3ea}
 .donde{margin-top:10px;font-size:14px;color:var(--mute)}
 .donde a{color:var(--txt)}
 
-/* rueda */
-.rueda{position:absolute;right:16px;top:30px;width:96px;height:96px;z-index:2;opacity:.95}
-.rueda svg{width:100%;height:100%;filter:drop-shadow(0 0 5px var(--glow)) drop-shadow(0 0 14px var(--glow));animation:gira 30s linear infinite}
-@keyframes gira{to{transform:rotate(360deg)}}
 
 /* indice */
 nav{position:sticky;top:0;z-index:40;background:rgba(15,13,12,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -72,7 +66,7 @@ footer{padding:34px 22px 48px;color:var(--mute);font-size:13px}
 footer a{color:var(--txt)}
 footer .marca{font:900 26px/1 var(--head);text-transform:uppercase;color:#fff3ea;margin-bottom:8px}
 
-@media (prefers-reduced-motion:reduce){h1 span,.rueda svg{animation:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -81,16 +75,10 @@ footer .marca{font:900 26px/1 var(--head);text-transform:uppercase;color:#fff3ea
 
 <header class="tapa">
   <img src="img/patio.jpg" alt="El patio de La Bicicletería en Funes al atardecer, con el cartel encendido">
-  <div class="rueda" aria-hidden="true">
-    <svg viewBox="0 0 100 100" fill="none" stroke="#ff8a4a" stroke-width="2.2">
-      <circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="38" stroke-width="1.2"/><circle cx="50" cy="50" r="5"/>
-      <g stroke-width="1"><line x1="50" y1="12" x2="50" y2="88"/><line x1="12" y1="50" x2="88" y2="50"/><line x1="23" y1="23" x2="77" y2="77"/><line x1="77" y1="23" x2="23" y2="77"/><line x1="35.5" y1="14.9" x2="64.5" y2="85.1"/><line x1="64.5" y1="14.9" x2="35.5" y2="85.1"/><line x1="14.9" y1="35.5" x2="85.1" y2="64.5"/><line x1="85.1" y1="35.5" x2="14.9" y2="64.5"/></g>
-    </svg>
-  </div>
   <div class="tapa-tx">
     <p class="saludo" id="saludo">Bienvenidos.</p>
-    <h1>La Bicicletería <span>Funes</span></h1>
-    <p class="donde">Hipólito Yrigoyen y Leloir, Funes</p>
+    <h1>La Bicicletería</h1>
+    <p class="donde">Sede Funes, Hipólito Yrigoyen y Leloir</p>
   </div>
 </header>
 
