@@ -1,0 +1,9 @@
+/* La apertura: marca y línea de descarga (el estilo de la primera pintura está inline en el index.html). Al salir, la marca
+   cae y desaparece, y el hombre entra cayendo desde arriba (main.js). */
+.abertura { transition: opacity 0.45s 0.2s; }
+.abertura__marca { transition: transform 0.55s cubic-bezier(0.5, 0, 0.75, 0), opacity 0.35s 0.15s; }
+.abertura__linha { transition: opacity 0.25s; }
+.abertura__linha i { transition: transform 0.35s var(--ease-sai); }
+.abertura.saindo { opacity: 0; pointer-events: none; }
+.abertura.saindo .abertura__marca { transform: translateY(64px) scaleY(0.82); opacity: 0; }
+.abertura.saindo .abertura__linha { opacity: 0; }

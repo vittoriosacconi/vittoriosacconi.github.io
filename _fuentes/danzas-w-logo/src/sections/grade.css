@@ -1,0 +1,229 @@
+/* La hoja: el horario y los planes son una hoja oscura opaca que sube por encima del hombre (borde recto, sobre el escenario WebGL).
+   Scroll común, escala de sitio. */
+.folha { position: relative; z-index: 4; background: var(--papel); }
+/* la hoja sube por encima del rojo con las esquinas de arriba redondas */
+.folha.grade { border-radius: 32px 32px 0 0; }
+.folha__miolo { width: min(1200px, calc(100% - 2 * var(--margem))); margin: 0 auto; }
+
+.grade { padding: calc(132 * var(--su)) 0 calc(96 * var(--su)); }
+.grade__topo {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px;
+}
+.grade__titulos { display: flex; flex-direction: column; gap: 16px; }
+.grade__topo .apoio { max-width: 40ch; }
+
+/* los días: seis palabras gigantes de margen a margen; la elegida en tinta, las otras apagadas */
+.grade__dias {
+  display: flex;
+  font-size: 120px; /* el JS ajusta al ancho (src/ui/grade.js) */
+  justify-content: space-between;
+  margin-top: calc(56 * var(--su));
+}
+.dia {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  font-size: 1em;
+  font-weight: 830;
+  font-stretch: 75%;
+  line-height: 0.78;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: rgba(242, 242, 238, 0.14);
+  padding-top: 0.06em;
+  transition: color 0.3s var(--ease-sai), transform 0.15s;
+}
+.dia__nome { display: block; }
+/* cuántas clases: en la esquina de arriba, en rojo */
+.dia__n {
+  margin-left: 4px;
+  font-size: 13px;
+  font-stretch: var(--larga);
+  font-weight: 640;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: var(--texto-2);
+  transition: color 0.3s;
+}
+.dia[aria-selected='true'] { color: var(--tinta); }
+.dia[aria-selected='true'] .dia__n { color: var(--vermelho); }
+.dia:disabled { color: rgba(242, 242, 238, 0.05); cursor: default; }
+@media (hover: hover) and (pointer: fine) {
+  .dia:not(:disabled):not([aria-selected='true']):hover { color: rgba(242, 242, 238, 0.38); }
+}
+.dia:not(:disabled):active { transform: scale(0.97); }
+.dia:focus-visible { outline-offset: 6px; }
+
+.grade__barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: calc(36 * var(--su));
+  padding-bottom: 14px;
+  border-bottom: 1.5px solid var(--tinta);
+}
+.grade__qual {
+  font-size: 14px;
+  font-stretch: var(--larga);
+  font-weight: 640;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* el selector de estilo (src/ui/escolha.js): píldora de contorno con la flechita */
+/* la lista nativa solo aparece sin JS (con JS queda oculta debajo del botón): 16 px, sin el zoom del iPhone */
+.grade__mod { font-size: 16px; }
+.escolha-caixa { position: relative; display: inline-flex; }
+.escolha {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 42px;
+  padding: 0 16px 0 18px;
+  font-size: 12px;
+  font-stretch: var(--larga);
+  font-weight: 640;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--tinta);
+  border: 1.5px solid var(--tinta);
+  border-radius: 999px;
+  overflow: hidden;
+  transition: background-color 0.2s, color 0.2s, transform 0.15s;
+}
+.escolha__txt { display: inline-block; }
+.escolha__seta { width: 12px; height: 8px; fill: none; stroke: currentColor; stroke-width: 1.7; transition: transform 0.3s var(--ease-sai); }
+.escolha-caixa.is-aberta .escolha { background: var(--tinta); color: var(--papel); }
+.escolha-caixa.is-aberta .escolha__seta { transform: rotate(180deg); }
+@media (hover: hover) and (pointer: fine) {
+  .escolha:hover { background: var(--tinta); color: var(--papel); }
+}
+.escolha:active { transform: scale(0.97); }
+
+.escolha__lista {
+  position: absolute;
+  z-index: 40;
+  /* cerrada antes de la primera apertura, queda arriba de la página (al pie del <body> estiraba la página debajo del pie) */
+  top: 0;
+  left: 0;
+  min-width: 240px;
+  max-height: min(440px, 60vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  background: var(--papel);
+  border: 1.5px solid var(--tinta);
+  border-radius: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px) scale(0.98);
+  transition: opacity 0.18s, transform 0.22s var(--ease-sai), visibility 0s 0.22s;
+}
+.escolha__lista.is-acima { transform: translateY(6px) scale(0.98); }
+.escolha__lista.is-aberta { opacity: 1; visibility: visible; transform: none; transition: opacity 0.18s, transform 0.22s var(--ease-sai), visibility 0s; }
+.escolha__op {
+  padding: 10px 12px;
+  font-size: 13px;
+  font-stretch: var(--larga);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border-radius: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+.escolha__op.is-ativa { background: rgba(242, 242, 238, 0.08); }
+.escolha__op[aria-selected='true'] { background: var(--vermelho); color: var(--branco); }
+
+/* las clases del día: líneas de borde a borde; la línea bajo el cursor se vuelve bloque rojo y muestra "Clase gratis" */
+.grade__lista { min-height: calc(7 * (88 * var(--su))); }
+.aula {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: calc(168 * var(--su)) minmax(0, 1fr) minmax(0, 0.55fr) calc(130 * var(--su)) calc(150 * var(--su));
+  align-items: center;
+  gap: 16px;
+  padding: calc(18 * var(--su)) 12px;
+  border-bottom: 1px solid var(--linha);
+  transition: color 0.25s, transform 0.15s;
+}
+.aula::before {
+  content: '';
+  position: absolute;
+  inset: 2px -8px 1px;
+  z-index: -1;
+  border-radius: 16px;
+  background: var(--vermelho);
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  transition: transform 0.35s var(--ease-sai);
+}
+.aula__hora, .aula__mod {
+  font-size: calc(54 * var(--su));
+  font-weight: 830;
+  font-stretch: 75%;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+.aula__hora { letter-spacing: 0; }
+.aula__mod { letter-spacing: -0.005em; overflow-wrap: anywhere; }
+.aula__turma, .aula__onde { font-size: 14px; line-height: 1.3; color: var(--texto-2); transition: color 0.25s; }
+.aula__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  font-size: 12px;
+  font-stretch: var(--larga);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: opacity 0.25s, transform 0.35s var(--ease-sai);
+}
+.aula__cta .seta { width: 14px; height: 14px; }
+.aula:focus-visible { outline-offset: -2px; }
+.aula:focus-visible, .aula:active { color: var(--branco); }
+.aula:focus-visible::before, .aula:active::before { transform: none; }
+.aula:focus-visible :is(.aula__turma, .aula__onde), .aula:active :is(.aula__turma, .aula__onde) { color: rgba(255, 255, 255, 0.82); }
+.aula:focus-visible .aula__cta { opacity: 1; transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .aula:hover { color: var(--branco); }
+  .aula:hover::before { transform: none; }
+  .aula:hover :is(.aula__turma, .aula__onde) { color: rgba(255, 255, 255, 0.82); }
+  .aula:hover .aula__cta { opacity: 1; transform: none; }
+}
+.aula:active { transform: scale(0.995); }
+
+@media (max-width: 760px) {
+  .grade { padding: 84px 0 48px; }
+  .grade__topo { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .grade__titulos { gap: 10px; }
+  .grade__dias { margin-top: 36px; }
+  .dia__n { font-size: 11px; }
+  .grade__barra { flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 24px; }
+  .grade__qual { font-size: 13px; }
+  .grade__lista { min-height: 0; }
+  .aula {
+    grid-template-columns: 74px minmax(0, 1fr);
+    grid-template-areas: 'hora mod' 'hora turma' 'hora onde';
+    align-items: start;
+    gap: 2px 12px;
+    padding: 14px 4px;
+  }
+  .aula__hora, .aula__mod { font-size: 27px; }
+  .aula__hora { grid-area: hora; }
+  .aula__mod { grid-area: mod; }
+  .aula__mod { margin-bottom: 4px; }
+  .aula__turma { grid-area: turma; font-size: 13px; }
+  .aula__onde { grid-area: onde; font-size: 13px; }
+  .aula__cta { display: none; }
+}

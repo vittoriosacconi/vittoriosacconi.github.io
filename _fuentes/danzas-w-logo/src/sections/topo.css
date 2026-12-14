@@ -1,0 +1,175 @@
+/* La barra superior: fija y transparente sobre el escenario; blanca cuando pasa por encima de la hoja (horario y planes). Sobre el piso
+   rojo de Modalidades, el rojo de la marca se vuelve tinta. */
+.topo {
+  position: fixed;
+  z-index: 10;
+  top: 0; left: 0; right: 0;
+  height: var(--topo);
+  padding: 0 var(--margem);
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  color: var(--tinta);
+  pointer-events: none;
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+.topo > * { pointer-events: auto; }
+.topo.na-folha { background: var(--papel); box-shadow: 0 1px 0 var(--linha); }
+
+.topo__marca { display: inline-flex; align-items: center; gap: 9px; height: 40px; }
+.marca { width: 34px; height: auto; color: var(--destaque); transition: color 0.3s, transform 0.45s var(--mola); }
+.topo__nome {
+  font-size: 22px;
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  transform: translateY(-1px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .topo__marca:hover .marca { transform: translateY(-3px) scaleY(1.08); }
+}
+
+.topo__proxima { display: flex; flex-direction: column; gap: 2px; font-size: 12px; line-height: 1.25; }
+.topo__proxima .rotulo { gap: 0; }
+.topo__turma { font-weight: 640; font-stretch: var(--larga); letter-spacing: 0.02em; text-transform: uppercase; }
+
+.topo__nav { margin-left: auto; display: flex; gap: 2px; }
+.topo__nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 11px;
+  font-size: 13px;
+  font-stretch: var(--larga);
+  font-weight: 620;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--texto-2);
+  border-radius: 999px;
+  transition: color 0.2s, background-color 0.2s;
+}
+.topo__nav a::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--destaque);
+  transform: scale(0);
+  transition: transform 0.3s var(--ease-sai), background-color 0.3s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .topo__nav a:hover { color: var(--tinta); }
+}
+.topo__nav a:active { background: var(--linha); }
+.topo__nav a[aria-current='true'] { color: var(--tinta); }
+.topo__nav a[aria-current='true']::before { transform: scale(1); }
+
+.topo__cta {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 18px;
+  background: var(--vermelho);
+  color: var(--branco);
+  font-size: 13px;
+  font-stretch: var(--larga);
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex: none;
+  transition: background-color 0.2s, color 0.2s, transform 0.15s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .topo__cta:hover { background: var(--tinta); color: var(--papel); }
+}
+.topo__cta:active { transform: scale(0.96); }
+
+/* piso rojo: la marca, los puntos y el botón cambian el rojo por la tinta */
+html.chao-vermelho { --destaque: var(--tinta); --foco: var(--tinta); --texto-2: rgba(255, 255, 255, 0.78); --linha: rgba(255, 255, 255, 0.3); }
+html.chao-vermelho .topo__cta { background: var(--tinta); color: var(--papel); }
+@media (hover: hover) and (pointer: fine) {
+  html.chao-vermelho .topo__cta:hover { background: var(--papel); color: var(--tinta); }
+}
+
+.topo__menu { display: none; }
+.menu { display: none; }
+
+@media (max-width: 1180px) {
+  .topo__proxima { display: none; }
+  .topo__nav a { padding: 0 8px; }
+}
+@media (max-width: 1020px) {
+  .topo { gap: 0; }
+  .topo__nav { display: none; }
+  .topo__cta { display: none; }
+  .marca { width: 30px; }
+  .topo__nome { font-size: 20px; }
+  .topo__menu {
+    display: inline-flex;
+    align-items: center;
+    margin-left: auto;
+    height: 44px;
+    padding: 0 18px;
+    font-size: 13px;
+    font-stretch: var(--larga);
+    font-weight: 640;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--tinta);
+    border: 1.5px solid var(--linha);
+    border-radius: 999px;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .topo__menu:active { background: var(--linha); }
+  .topo__menu[aria-expanded='true'] { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
+
+  .menu {
+    position: fixed;
+    z-index: 9;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: calc(var(--topo) + 28px) var(--margem) calc(28px + env(safe-area-inset-bottom));
+    background: var(--papel);
+    color: var(--tinta);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .menu.aberto { opacity: 1; }
+  .menu[hidden] { display: none !important; }
+  .menu__nav { display: flex; flex-direction: column; }
+  .menu__nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 0;
+    font-size: 40px;
+    font-weight: 820;
+    font-stretch: 75%;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    transform: translateY(14px);
+    opacity: 0;
+    transition: transform 0.5s var(--ease-sai), opacity 0.4s, color 0.2s;
+  }
+  .menu.aberto .menu__nav a { transform: none; opacity: 1; }
+  .menu.aberto .menu__nav a:nth-child(2) { transition-delay: 0.03s; }
+  .menu.aberto .menu__nav a:nth-child(3) { transition-delay: 0.06s; }
+  .menu.aberto .menu__nav a:nth-child(4) { transition-delay: 0.09s; }
+  .menu.aberto .menu__nav a:nth-child(5) { transition-delay: 0.12s; }
+  .menu.aberto .menu__nav a:nth-child(6) { transition-delay: 0.15s; }
+  .menu__nav a::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--vermelho); transform: scale(0); transition: transform 0.3s var(--ease-sai); }
+  .menu__nav a[aria-current='true']::before { transform: scale(1); }
+  .menu__nav a:active { color: var(--vermelho); }
+  .menu__pe { display: flex; flex-direction: column; gap: 8px; }
+  .menu__pe .rotulo { color: rgba(242, 242, 238, 0.56); }
+  .menu__elo { font-size: 24px; font-weight: 720; font-stretch: 125%; letter-spacing: -0.01em; }
+  /* con el menú abierto, la barra superior queda en el blanco del menú, incluso sobre el piso rojo */
+  .menu-aberto .topo { --destaque: var(--vermelho); --linha: rgba(242, 242, 238, 0.14); background: var(--papel); }
+}

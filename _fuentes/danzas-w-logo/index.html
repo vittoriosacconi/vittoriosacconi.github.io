@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Danzas W · Instituto de danzas en Funes</title>
+  <meta name="description" content="Instituto de danzas de las hermanas Vega en Funes: clásico, español, urbano, folclore y teatro infantil, desde 3 años hasta adultos mayores. Reservá tu lugar por WhatsApp.">
+  <meta name="theme-color" content="#0b0b0d">
+  <link rel="icon" href="marca.svg" type="image/svg+xml">
+  <!-- primera pintura: la apertura ya sobre el fondo oscuro de la página, con la marca y la línea de carga en su lugar. La hoja del
+       sitio viene en <link> (retiene la pintura hasta que llega), nunca por el JS. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js', 'abrindo');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduzido');
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    })();
+  </script>
+  <style>
+    html { background: #0b0b0d; color: #f2f2ee; color-scheme: dark; }
+    html.abrindo { overflow: hidden; }
+    body { margin: 0; }
+    .abertura { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: #0b0b0d; }
+    .abertura__marca { width: 88px; height: auto; color: #f01810; }
+    .abertura__linha { position: absolute; left: 50%; top: calc(50% + 52px); width: 120px; height: 2px; margin-left: -60px; background: rgba(242, 242, 238, 0.1); overflow: hidden; }
+    .abertura__linha i { position: absolute; inset: 0; background: #f01810; transform: scaleX(0); transform-origin: 0 50%; }
+  </style>
+  <link rel="stylesheet" href="/src/styles/site.css">
+</head>
+<body>
+  <!-- @secao abertura -->
+
+  <!-- @secao topo -->
+
+  <canvas class="fundo" aria-hidden="true"></canvas>
+  <canvas class="palco" aria-hidden="true"></canvas>
+
+  <main id="conteudo" tabindex="-1">
+    <!-- @secao turmas -->
+
+    <!-- @secao sobre -->
+
+    <!-- @secao modalidades -->
+
+    <!-- @secao grade -->
+
+    <!-- @secao planos -->
+
+    <!-- @secao matricula -->
+  </main>
+
+  <!-- @secao painel -->
+
+  <div class="pilula" aria-hidden="true"><span class="pilula__texto"></span></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

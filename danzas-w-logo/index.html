@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Danzas W · Instituto de danzas en Funes</title>
+  <meta name="description" content="Instituto de danzas de las hermanas Vega en Funes: clásico, español, urbano, folclore y teatro infantil, desde 3 años hasta adultos mayores. Reservá tu lugar por WhatsApp.">
+  <meta name="theme-color" content="#0b0b0d">
+  <link rel="icon" href="marca.svg" type="image/svg+xml">
+  <!-- primera pintura: la apertura ya sobre el fondo oscuro de la página, con la marca y la línea de carga en su lugar. La hoja del
+       sitio viene en <link> (retiene la pintura hasta que llega), nunca por el JS. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js', 'abrindo');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduzido');
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    })();
+  </script>
+  <style>html{color:#f2f2ee;--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;background:#0b0b0d}html.abrindo{overflow:hidden}body{margin:0}.abertura{z-index:50;background:#0b0b0d;place-items:center;display:grid;position:fixed;inset:0}.abertura__marca{color:#f01810;width:88px;height:auto}.abertura__linha{background:#f2f2ee1a;width:120px;height:2px;margin-left:-60px;position:absolute;top:calc(50% + 52px);left:50%;overflow:hidden}.abertura__linha i{transform-origin:0;background:#f01810;position:absolute;inset:0;transform:scaleX(0)}</style>
+  <script type="module" crossorigin src="./assets/index-s-GUdWo5.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B-YKwlLp.css">
+</head>
+<body>
+  <div class="abertura" aria-hidden="true">
+  <svg class="abertura__marca" viewBox="0 0 64 40"><path d="M5 5l13 30 14-24 14 24 13-30" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="abertura__linha"><i></i></div>
+</div>
+
+
+  <a class="pular" href="#conteudo">Saltar al contenido</a>
+<header class="topo">
+  <a class="topo__marca" href="#turmas" aria-label="Danzas W, inicio">
+    <svg class="marca" viewBox="0 0 64 40" aria-hidden="true"><path d="M5 5l13 30 14-24 14 24 13-30" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="topo__nome" aria-hidden="true">danzas w</span>
+  </a>
+  <p class="topo__proxima"><span class="rotulo">Próxima clase</span><span class="topo__turma" data-proxima></span></p>
+  <nav class="topo__nav" aria-label="Principal">
+    <a href="#turmas">Clases</a>
+    <a href="#sobre">Nosotros</a>
+    <a href="#modalidades">Modalidades</a>
+    <a href="#grade">Horario</a>
+    <a href="#planos">Grupos</a>
+    <a href="#matricula">Inscripción</a>
+  </nav>
+  <a class="topo__cta" href="https://api.whatsapp.com/send?phone=5493416530378&amp;text=%C2%A1Hola!%20Quiero%20reservar%20un%20lugar%20en%20Danzas%20W." target="_blank" rel="noopener">Reservar</a>
+  <button class="topo__menu" type="button" aria-expanded="false" aria-controls="menu"><span class="topo__menu-texto">Menú</span></button>
+</header>
+<div class="menu" id="menu" hidden>
+  <nav class="menu__nav" aria-label="Menú">
+    <a href="#turmas">Clases</a>
+    <a href="#sobre">Nosotros</a>
+    <a href="#modalidades">Modalidades</a>
+    <a href="#grade">Horario</a>
+    <a href="#planos">Grupos</a>
+    <a href="#matricula">Inscripción</a>
+  </nav>
+  <div class="menu__pe">
+    <p class="rotulo">Reservas por WhatsApp</p>
+    <a class="menu__elo" href="https://api.whatsapp.com/send?phone=5493416530378&amp;text=%C2%A1Hola!%20Quiero%20reservar%20un%20lugar%20en%20Danzas%20W." target="_blank" rel="noopener">341 653-0378</a>
+  </div>
+</div>
+
+
+  <canvas class="fundo" aria-hidden="true"></canvas>
+  <canvas class="palco" aria-hidden="true"></canvas>
+
+  <main id="conteudo" tabindex="-1">
+    <section class="turmas" id="turmas" aria-labelledby="t-turmas" data-cena>
+  <div class="turmas__quadro quadro">
+    <div class="festivais" data-entra>
+      <p class="rotulo"><span class="ponto" aria-hidden="true"></span>Ya bailamos en</p>
+      <ul class="festivais__lista"></ul>
+    </div>
+    <div class="filtros" data-entra data-vao-cel="baixo">
+      <p class="rotulo"><span class="ponto" aria-hidden="true"></span>Clases y eventos</p>
+      <ul class="filtros__lista"></ul>
+    </div>
+    <div class="turmas__chamada" data-vao-pe="baixo">
+      <h1 id="t-turmas" class="turmas__titulo" data-entra>Bailá con las hermanas Vega.</h1>
+      <p class="turmas__apoio" data-entra>Instituto de danzas en Funes: clásico, español, urbano, folclore y teatro infantil, desde los 3 años hasta adultos mayores.</p>
+    </div>
+    <ul class="so-leitor cartoes-lista" aria-label="Clases y eventos"></ul>
+  </div>
+</section>
+
+
+    <section class="sobre" id="sobre" aria-labelledby="t-sobre" data-cena>
+  <div class="sobre__quadro quadro" aria-hidden="true"></div>
+  <div class="sobre__corpo">
+    <h2 id="t-sobre" class="sobre__rotulo rotulo"><span class="ponto"></span>Danzas W · Hnas. Vega</h2>
+    <p class="sobre__manifesto">Somos las hermanas Vega. En el instituto de Gustavo Cochet 162A bailan chicos desde los 3 años y adultos que nunca habían bailado: clásico, español, urbano, folclore y teatro infantil. Cada año termina igual, <em>arriba de un escenario de verdad,</em> con todos los grupos y el teatro lleno.</p>
+  </div>
+</section>
+
+
+    <section class="modalidades" id="modalidades" aria-labelledby="t-mod" data-cena>
+  <div class="modalidades__atras quadro">
+    <div class="onda" role="list" aria-label="Modalidades: elige una para ver los horarios"></div>
+  </div>
+  <div class="modalidades__frente quadro">
+    <div class="modalidades__chamada" data-entra data-vao-pe="baixo">
+      <h2 id="t-mod" class="rotulo"><span class="ponto" aria-hidden="true"></span>Modalidades</h2>
+      <p class="modalidades__texto">Del baby de 3 años al grupo de adultos. Elegí un estilo para ver sus horarios.</p>
+    </div>
+    <a class="botao botao--tinta modalidades__ver" href="#grade" data-entra data-vao-pe="baixo">Ver el horario completo<svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8.5 8 13.5l5-5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></a>
+  </div>
+</section>
+
+
+    <section class="grade folha" id="grade" aria-labelledby="t-grade">
+  <div class="folha__miolo">
+    <div class="grade__topo">
+      <div class="grade__titulos">
+        <p class="rotulo"><span class="ponto" aria-hidden="true"></span>Horarios</p>
+        <h2 id="t-grade" class="titulo">Horario de la semana</h2>
+      </div>
+      <p class="apoio">Tocá una clase y te abre WhatsApp con el mensaje listo para reservar tu lugar. Los cupos son limitados.</p>
+    </div>
+    <div class="grade__dias" role="tablist" aria-label="Día de la semana"></div>
+    <div class="grade__barra">
+      <p class="grade__qual" aria-hidden="true"></p>
+      <select class="grade__mod" aria-label="Estilo"></select>
+    </div>
+    <ol class="grade__lista" role="tabpanel" aria-labelledby="t-grade"></ol>
+    <p class="so-leitor grade__aviso" aria-live="polite"></p>
+  </div>
+</section>
+
+
+    <section class="planos folha" id="planos" aria-labelledby="t-planos">
+  <div class="folha__miolo">
+    <div class="planos__topo">
+      <div class="planos__titulos">
+        <p class="rotulo"><span class="ponto" aria-hidden="true"></span>Grupos</p>
+        <h2 id="t-planos" class="titulo">Un grupo para cada edad.</h2>
+      </div>
+      <p class="apoio">Contanos la edad y el estilo que te interesa, y te pasamos los valores y los lugares libres por WhatsApp.</p>
+    </div>
+    <ul class="planos__lista"></ul>
+    <p class="planos__nota">Cupo limitado en cada grupo.</p>
+  </div>
+</section>
+
+
+    <section class="matricula" id="matricula" aria-labelledby="t-mat" data-cena>
+  <div class="matricula__quadro quadro">
+    <div class="matricula__chamada" data-vao="cima">
+      <p class="rotulo"><span class="ponto" aria-hidden="true"></span>Inscripción</p>
+      <h2 id="t-mat" class="titulo">Reservá tu lugar por WhatsApp.</h2>
+    </div>
+    <div class="contato contato--esq" data-vao-pe="baixo">
+      <p class="rotulo">WhatsApp</p>
+      <a class="contato__elo" href="https://api.whatsapp.com/send?phone=5493416530378&amp;text=%C2%A1Hola!%20Quiero%20reservar%20un%20lugar%20en%20Danzas%20W." target="_blank" rel="noopener">341 653-0378</a>
+      <p class="contato__nota">Contanos la edad y el estilo</p>
+    </div>
+    <div class="contato contato--dir">
+      <p class="rotulo">Instagram</p>
+      <a class="contato__elo" href="https://www.instagram.com/danzas.w/" target="_blank" rel="noopener">@danzas.w</a>
+      <p class="contato__nota">Gustavo Cochet 162A, Funes</p>
+    </div>
+    <footer class="rodape" data-vao="baixo">
+      <p class="rodape__item">© 2026 Instituto de Danzas W</p>
+      <p class="rodape__item rodape__horario">Lun a vie, desde las 17:00</p>
+      <a class="rodape__item rodape__topo" href="#turmas">Volver arriba</a>
+      <button class="gravidade" type="button" role="switch" aria-checked="false">
+        <span class="gravidade__texto">Gravedad</span>
+        <span class="gravidade__trilho" aria-hidden="true"><span class="gravidade__bola"></span></span>
+      </button>
+    </footer>
+  </div>
+</section>
+
+  </main>
+
+  <dialog class="painel" aria-labelledby="painel-titulo">
+  <div class="painel__caixa">
+    <figure class="painel__foto"><img class="painel__img" alt="" width="1024" height="1536"></figure>
+    <div class="painel__texto">
+      <button class="painel__fechar" type="button" aria-label="Cerrar"><span>Cerrar</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button>
+      <p class="rotulo painel__categoria"><span class="ponto" aria-hidden="true"></span><span class="painel__cat"></span></p>
+      <h2 id="painel-titulo" class="painel__titulo" tabindex="-1" autofocus></h2>
+      <p class="painel__sub"></p>
+      <p class="painel__corpo"></p>
+      <div class="painel__horarios">
+        <p class="rotulo">Horarios</p>
+        <ul class="painel__lista"></ul>
+      </div>
+      <div class="painel__acoes">
+        <a class="botao" href="https://api.whatsapp.com/send?phone=5493416530378" target="_blank" rel="noopener">Reservar por WhatsApp</a>
+        <button class="botao botao--linha painel__grade" type="button">Ver en el horario</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+
+  <div class="pilula" aria-hidden="true"><span class="pilula__texto"></span></div>
+
+</body>
+</html>

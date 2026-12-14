@@ -1,0 +1,165 @@
+/* Clases (el hero): el hombre en el centro y las tarjetas girando a su alrededor en el escenario WebGL (src/gl/orbita.js). Aquí solo las
+   piezas de texto: los festivales a la izquierda, los filtros a la derecha y el llamado abajo. El cuadro queda fijo media pantalla,
+   mientras el scroll gira el anillo, y después sube con la página (el anillo sube junto; el hombre se queda). */
+.quadro { position: sticky; top: 0; height: 100svh; }
+
+.turmas { position: relative; height: 150svh; }
+.turmas__quadro { z-index: 2; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+
+.festivais {
+  position: absolute;
+  left: var(--margem);
+  top: calc(var(--topo) + 56px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 260px;
+}
+.festivais__lista { display: flex; flex-direction: column; gap: 10px; }
+.festivais__lista li { height: 26px; overflow: hidden; }
+.festival {
+  display: inline-block;
+  font-size: 18px;
+  line-height: 26px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: opacity 0.45s, transform 0.55s var(--ease-sai);
+}
+.festival--larga { font-stretch: 125%; font-weight: 720; letter-spacing: -0.01em; }
+.festival--estreita { font-size: 22px; font-stretch: 75%; font-weight: 860; letter-spacing: 0.01em; }
+.festival--caixa {
+  font-size: 13px;
+  line-height: 22px;
+  margin-top: 2px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-stretch: 110%;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  border: 1.5px solid currentColor;
+}
+.festival.sai { opacity: 0; transform: translateY(-110%); }
+.festival.entra { opacity: 0; transform: translateY(110%); transition: none; }
+
+.filtros {
+  position: absolute;
+  right: var(--margem);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+.filtros .rotulo { flex-direction: row-reverse; }
+.filtros__lista { display: flex; flex-direction: column; align-items: flex-end; }
+.filtro {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 0 0 10px;
+  font-size: 14px;
+  font-stretch: var(--larga);
+  font-weight: 640;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--texto-2);
+  transition: color 0.2s;
+}
+.filtro::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--vermelho);
+  transform: scale(0);
+  transition: transform 0.3s var(--ease-sai);
+}
+.filtro sup { font-size: 10px; font-weight: 560; letter-spacing: 0; vertical-align: 6px; color: var(--texto-2); }
+@media (hover: hover) and (pointer: fine) {
+  .filtro:hover { color: var(--tinta); }
+}
+.filtro:active { color: var(--vermelho); }
+.filtro[aria-pressed='true'] { color: var(--tinta); }
+.filtro[aria-pressed='true']::before { transform: scale(1); }
+
+.turmas__chamada {
+  position: absolute;
+  left: var(--margem);
+  bottom: 44px;
+  width: min(600px, 42vw);
+  pointer-events: none;
+}
+.turmas__titulo {
+  font-size: calc(68 * var(--su));
+  font-weight: 780;
+  font-stretch: 86%;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  pointer-events: auto;
+}
+.turmas__apoio {
+  margin-top: 18px;
+  max-width: 40ch;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--texto-2);
+  pointer-events: auto;
+  transition-delay: 0.08s;
+}
+
+@media (max-width: 960px) {
+  .festivais { display: none; }
+  /* la columna del llamado queda estrecha: el título más pequeño para caber en dos líneas */
+  .turmas__titulo { font-size: calc(52 * var(--su)); }
+}
+/* tableta vertical: el hombre queda arriba del llamado (el espacio en main.js), así que puede ser ancho y el título queda en dos
+   líneas */
+@media (min-width: 761px) and (max-width: 1100px) and (orientation: portrait) {
+  .turmas__chamada { width: min(600px, 62vw); }
+  /* en vertical, la mano del hombre llega a la esquina de arriba: el "Ya bailamos en" sale */
+  .festivais { display: none; }
+}
+
+@media (max-width: 760px) {
+  .turmas { height: 130svh; }
+  .filtros {
+    top: auto;
+    right: 0;
+    left: 0;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    transform: none;
+    align-items: stretch;
+    gap: 0;
+  }
+  .filtros .rotulo { display: none; }
+  .filtros__lista {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    padding: 0 var(--margem);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    touch-action: pan-x;
+  }
+  .filtros__lista::-webkit-scrollbar { display: none; }
+  .filtro {
+    height: 40px;
+    padding: 0 14px;
+    font-size: 12px;
+    white-space: nowrap;
+    border: 1.5px solid var(--linha);
+    border-radius: 999px;
+    background: var(--papel);
+  }
+  .filtro::before { display: none; }
+  .filtro[aria-pressed='true'] { background: var(--tinta); border-color: var(--tinta); color: var(--papel); }
+  .filtro[aria-pressed='true'] sup { color: rgba(11, 11, 13, 0.6); }
+  /* en la fila de chips, el conteo queda en la línea del nombre (un exponente de 10 px es demasiado pequeño para el toque) */
+  .filtro sup { font-size: 12px; vertical-align: 0; margin-left: 2px; }
+  .turmas__chamada { bottom: calc(72px + env(safe-area-inset-bottom)); right: var(--margem); width: auto; }
+  .turmas__titulo { font-size: calc(40 * var(--su)); }
+  .turmas__apoio { margin-top: 10px; font-size: 15px; }
+}
