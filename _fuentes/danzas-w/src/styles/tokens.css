@@ -1,0 +1,45 @@
+/* Colores, letras y medidas. Los colores son roles: el fondo de la página es un canvas fijo a la pantalla (src/fundo.js), que lee
+   --fundo y --fundo-mod para pintar los cambios en bloques de píxel. */
+:root {
+  --papel: #0b0b0d; /* el fondo de la página y de las hojas */
+  --tinta: #f2f2ee; /* el texto */
+  --branco: #ffffff; /* solo el blanco puro sobre el rojo */
+  --vermelho: #f01810;
+  --gelo: #17171a;
+  color-scheme: dark;
+
+  /* roles */
+  --fundo: var(--papel);
+  --fundo-mod: var(--vermelho); /* el piso de Modalidades */
+  --texto: var(--tinta);
+  --texto-2: rgba(242, 242, 238, 0.56);
+  --linha: rgba(242, 242, 238, 0.14);
+  --destaque: var(--vermelho);
+  --foco: var(--vermelho);
+
+  /* Mona Sans (OFL): ancho de 75 a 125, peso de 200 a 900 */
+  --fonte: 'Mona Sans Variable', 'Mona Sans', system-ui, sans-serif;
+  --larga: 118%;
+  --estreita: 75%;
+
+  /* escala de sitio: 1 px de diseño = 1 px a partir de 1280 y solo se encoge por debajo */
+  --su: min(1px, 100vw / 1280);
+  --margem: max(20px, 3vw);
+  --topo: 76px;
+
+  --ease: cubic-bezier(0.72, 0, 0.18, 1);
+  --ease-sai: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --mola: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --su: min(1px, 100vw / 390);
+    --margem: 16px;
+    --topo: 64px;
+  }
+}
+/* tableta vertical: regla propia, si no el desktop se encoge hasta texto de 11 px */
+@media (min-width: 761px) and (max-width: 1100px) and (orientation: portrait) {
+  :root { --su: min(1px, 100vw / 860); }
+}

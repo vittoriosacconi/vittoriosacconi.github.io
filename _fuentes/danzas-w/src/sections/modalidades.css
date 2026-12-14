@@ -1,0 +1,73 @@
+/* Modalidades: el piso se vuelve rojo (cambio en bloques de píxel, src/fundo.js) y los nombres corren en onda detrás del hombre,
+   en dos columnas pegadas a los márgenes (una, en la de la izquierda, en el celular), con la línea del medio encendida en blanco. El hombre gira una vuelta completa mientras la
+   sección está fija. Hacer clic en un nombre lleva al horario filtrado. */
+.modalidades { position: relative; height: 260svh; }
+.modalidades__atras { z-index: 1; overflow: hidden; }
+.modalidades__frente { z-index: 2; margin-top: -100svh; pointer-events: none; }
+.modalidades__frente > * { pointer-events: auto; }
+
+.onda {
+  position: absolute;
+  inset: 0;
+  /* los nombres se desvanecen debajo de la barra superior y desaparecen antes del llamado y del botón, abajo */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 13%, #000 66%, transparent 80%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 13%, #000 66%, transparent 80%);
+}
+.onda__item {
+  position: absolute;
+  top: 0;
+  height: var(--onda-linha, calc(56 * var(--su)));
+  display: flex;
+  align-items: center;
+  will-change: transform;
+}
+.onda__item--esq,
+.onda__item--meio { left: var(--margem); }
+.onda__item--dir { right: var(--margem); }
+.onda__nome {
+  font-size: calc(40 * var(--su));
+  font-stretch: 125%;
+  font-weight: 760;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--tinta);
+  transition: color 0.25s;
+}
+.onda__item.acesa .onda__nome { color: var(--papel); }
+@media (hover: hover) and (pointer: fine) {
+  .onda__nome:hover { color: var(--papel); }
+}
+.onda__nome:focus-visible { outline-color: var(--papel); outline-offset: 6px; }
+
+.modalidades__chamada {
+  position: absolute;
+  left: var(--margem);
+  bottom: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 300px;
+}
+.modalidades__chamada .rotulo { color: var(--tinta); }
+.modalidades__texto { font-size: 16px; line-height: 1.45; color: rgba(255, 255, 255, 0.85); }
+.modalidades__ver { position: absolute; right: var(--margem); bottom: 48px; }
+.modalidades__ver .seta { transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .modalidades__ver:hover { background: var(--papel); border-color: var(--papel); color: var(--tinta); }
+  .modalidades__ver:hover .seta { transform: translateY(3px); }
+}
+
+@media (max-width: 760px) {
+  .modalidades { height: 240svh; }
+  .onda__item { --onda-linha: 50px; }
+  .onda {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 11%, #000 60%, transparent 74%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 11%, #000 60%, transparent 74%);
+  }
+  .onda__nome { font-size: 30px; }
+  .modalidades__chamada { bottom: calc(84px + env(safe-area-inset-bottom)); right: var(--margem); max-width: none; gap: 6px; }
+  .modalidades__texto { font-size: 15px; }
+  .modalidades__ver { left: var(--margem); right: var(--margem); bottom: calc(20px + env(safe-area-inset-bottom)); }
+}

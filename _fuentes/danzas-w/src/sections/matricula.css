@@ -1,0 +1,170 @@
+/* Inscripción (el final de la página): el hombre vuelve a aparecer cuando sale la hoja de los planes, con el llamado arriba, el
+   WhatsApp y el correo a los dos lados y los anillos de cromo flotando alrededor (src/gl/aneis.js). El pie de página es el piso:
+   con la "Gravedad" encendida, los anillos caen y rebotan sobre él. */
+.matricula { position: relative; height: 100svh; }
+.matricula__quadro { z-index: 2; pointer-events: none; }
+.matricula__quadro > * { pointer-events: auto; }
+
+.matricula__chamada {
+  position: absolute;
+  left: var(--margem);
+  right: var(--margem);
+  top: calc(var(--topo) + 20px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  pointer-events: none;
+}
+.matricula__chamada .titulo { max-width: 15ch; font-size: calc(56 * var(--su)); }
+
+.contato {
+  position: absolute;
+  top: 54%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--texto);
+}
+.contato--esq { left: max(var(--margem), 5vw); align-items: flex-start; }
+.contato--dir { right: max(var(--margem), 5vw); align-items: flex-end; text-align: right; }
+.contato--dir .rotulo { flex-direction: row-reverse; }
+.contato__elo {
+  position: relative;
+  font-size: calc(32 * var(--su));
+  font-weight: 760;
+  font-stretch: 118%;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  padding: 6px 0;
+  transition: color 0.2s;
+}
+.contato__elo::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -2px;
+  height: 2px;
+  background: var(--vermelho);
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition: transform 0.45s var(--ease);
+}
+.contato__elo:focus-visible::after { transform: scaleX(1); transform-origin: 0 50%; }
+@media (hover: hover) and (pointer: fine) {
+  .contato__elo:hover { color: var(--vermelho); }
+  .contato__elo:hover::after { transform: scaleX(1); transform-origin: 0 50%; }
+}
+.contato__elo:active { color: var(--vermelho); }
+.contato__nota { font-size: 13px; color: var(--texto-2); }
+
+/* pie de página: una línea de microtexto al pie de la pantalla (el piso de los anillos) */
+.rodape {
+  position: absolute;
+  left: var(--margem);
+  right: var(--margem);
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 64px;
+  border-top: 1.5px solid var(--tinta);
+  font-size: 12px;
+  font-stretch: var(--larga);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.rodape__item { color: var(--texto-2); white-space: nowrap; }
+.rodape__topo { margin-left: auto; display: inline-flex; align-items: center; min-height: 44px; color: var(--tinta); transition: color 0.2s; }
+@media (hover: hover) and (pointer: fine) {
+  .rodape__topo:hover { color: var(--vermelho); }
+}
+.rodape__topo:active { color: var(--vermelho); }
+
+.gravidade {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 12px;
+  font-stretch: var(--larga);
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.gravidade__trilho {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  border: 1.5px solid var(--tinta);
+  border-radius: 999px;
+  transition: background-color 0.25s, border-color 0.25s;
+}
+.gravidade__bola {
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  background: var(--tinta);
+  transition: transform 0.4s var(--mola), background-color 0.25s;
+}
+.gravidade[aria-checked='true'] .gravidade__trilho { background: var(--vermelho); border-color: var(--vermelho); }
+.gravidade[aria-checked='true'] .gravidade__bola { transform: translateX(16px); background: var(--papel); }
+@media (hover: hover) and (pointer: fine) {
+  .gravidade:hover .gravidade__bola { transform: scale(1.15); }
+  .gravidade[aria-checked='true']:hover .gravidade__bola { transform: translateX(16px) scale(1.15); }
+}
+.gravidade:active .gravidade__trilho { transform: scale(0.94); }
+
+@media (max-width: 1100px) and (min-width: 761px) {
+  .contato__elo { font-size: 22px; }
+}
+
+/* pie de página en dos líneas cuando la línea única no cabe: el copyright con el "volver arriba", el horario con el interruptor */
+@media (max-width: 900px) {
+  .rodape {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: 'copia topo' 'horario chave';
+    gap: 0 12px;
+    height: auto;
+    padding: 2px 0 calc(2px + env(safe-area-inset-bottom));
+  }
+  .rodape__item:first-child { grid-area: copia; }
+  .rodape__horario { grid-area: horario; }
+  .rodape__topo { grid-area: topo; margin-left: 0; }
+  .gravidade { grid-area: chave; justify-self: end; }
+}
+
+/* pantalla vertical (celular y tableta): los contactos se apilan debajo del hombre, centrados */
+@media (max-width: 760px), (max-width: 1100px) and (orientation: portrait) {
+  .contato,
+  .contato--esq,
+  .contato--dir {
+    top: auto;
+    transform: none;
+    left: var(--margem);
+    right: var(--margem);
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+  }
+  .contato--esq { bottom: calc(190px + env(safe-area-inset-bottom)); }
+  .contato--dir { bottom: calc(112px + env(safe-area-inset-bottom)); }
+  .contato--dir .rotulo { flex-direction: row; }
+  .contato__nota { display: none; }
+  .contato__elo { font-size: 30px; }
+}
+
+@media (max-width: 760px) {
+  .matricula__chamada { top: calc(var(--topo) + 12px); gap: 10px; }
+  .matricula__chamada .titulo { font-size: calc(34 * var(--su)); }
+  .contato--esq { bottom: calc(178px + env(safe-area-inset-bottom)); }
+  .contato--dir { bottom: calc(108px + env(safe-area-inset-bottom)); }
+  .contato__elo { font-size: 24px; }
+  /* 12 px en una sola línea: la fuente vuelve al ancho normal */
+  .rodape { font-size: 12px; font-stretch: 100%; }
+}

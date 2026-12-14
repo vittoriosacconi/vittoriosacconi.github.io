@@ -1,0 +1,41 @@
+/* Nosotros: un manifiesto gigante que sube con el scroll común, detrás del hombre (debajo del escenario WebGL). Cuando las líneas
+   pasan por su cuerpo, las letras se abren paso alrededor de la silueta y vuelven a su lugar con resorte
+   (src/ui/sobre.js). El cuadro fijo no muestra nada: solo marca la escena del hombre (main.js). */
+.sobre { position: relative; }
+.sobre__quadro { margin-bottom: -100svh; pointer-events: none; }
+
+.sobre__corpo {
+  position: relative;
+  z-index: 1;
+  overflow-x: clip; /* las letras sopladas fuera de la pantalla no abren scroll de lado */
+  padding: 34svh var(--margem) 36svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(40 * var(--su));
+}
+.sobre__rotulo { color: var(--texto); }
+
+.sobre__manifesto {
+  max-width: 1500px;
+  font-size: calc(92 * var(--su));
+  font-weight: 830;
+  font-stretch: 75%;
+  line-height: 0.96;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--tinta);
+}
+.sobre__manifesto em { font-style: normal; color: var(--vermelho); }
+
+/* las letras (armadas por el JS): ninguna palabra se corta, cada letra se mueve sola */
+.sobre__rotulo .sobre__letras { display: flex; align-items: center; gap: 8px; }
+.sobre .p { display: inline-block; white-space: nowrap; }
+.sobre .l { display: inline-block; }
+
+@media (max-width: 760px) {
+  .sobre__corpo { padding: 30svh var(--margem) 40svh; gap: 24px; }
+  .sobre__manifesto { font-size: 42px; line-height: 0.98; }
+}

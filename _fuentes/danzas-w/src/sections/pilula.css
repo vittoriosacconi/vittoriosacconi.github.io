@@ -1,0 +1,27 @@
+/* La píldora que acompaña al cursor sobre las tarjetas del hero */
+.pilula {
+  position: fixed;
+  z-index: 20;
+  top: 0; left: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.pilula__texto {
+  display: block;
+  padding: 9px 13px 8px;
+  background: var(--tinta);
+  color: var(--papel);
+  font-size: 12px;
+  font-weight: 650;
+  font-stretch: var(--larga);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-radius: 999px;
+  transform: scale(0.6);
+  transform-origin: 0 0;
+  transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+html.chao-vermelho .pilula__texto { background: var(--papel); color: var(--tinta); }
+.pilula.visivel { opacity: 1; }
+.pilula.visivel .pilula__texto { transform: scale(1); }

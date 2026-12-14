@@ -1,0 +1,115 @@
+/* El panel del grupo: se abre al hacer clic en una tarjeta */
+.painel {
+  width: min(1040px, calc(100vw - 56px));
+  max-width: none;
+  height: min(620px, calc(100vh - 160px));
+  height: min(620px, calc(100svh - 160px));
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 28px;
+  background: var(--papel);
+  color: var(--tinta);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(24px) scale(0.98);
+  transition: opacity 0.3s, transform 0.5s var(--ease-sai), overlay 0.3s allow-discrete, display 0.3s allow-discrete;
+}
+.painel[open] { opacity: 1; transform: none; }
+@starting-style { .painel[open] { opacity: 0; transform: translateY(24px) scale(0.98); } }
+.painel::backdrop {
+  background: rgba(11, 11, 13, 0);
+  transition: background-color 0.3s, overlay 0.3s allow-discrete, display 0.3s allow-discrete;
+}
+.painel[open]::backdrop { background: rgba(0, 0, 0, 0.6); }
+@starting-style { .painel[open]::backdrop { background: rgba(11, 11, 13, 0); } }
+
+.painel__caixa { display: grid; grid-template-columns: 44% 1fr; height: 100%; }
+.painel__foto { position: relative; margin: 8px; border-radius: 20px; background: var(--gelo); overflow: hidden; }
+.painel__img { width: 100%; height: 100%; object-fit: cover; }
+
+.painel__texto {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 36px 40px 36px;
+  overflow-y: auto;
+  text-transform: none;
+}
+.painel__categoria { color: rgba(242, 242, 238, 0.55); --destaque: var(--vermelho); }
+.painel__titulo {
+  margin-top: 18px;
+  font-size: 52px;
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 0.92;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+}
+.painel__sub { font-size: 14px; font-weight: 600; font-stretch: var(--larga); letter-spacing: 0.02em; text-transform: uppercase; }
+.painel__corpo { max-width: 46ch; font-size: 16px; line-height: 1.5; color: rgba(242, 242, 238, 0.78); }
+.painel__horarios { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.painel__horarios .rotulo { color: rgba(242, 242, 238, 0.55); }
+.painel__lista { display: flex; flex-direction: column; }
+.painel__lista li {
+  display: grid;
+  grid-template-columns: 116px 1fr auto;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid rgba(242, 242, 238, 0.12);
+  font-size: 13px;
+  font-stretch: var(--larga);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.painel__lista li:last-child { border-bottom: 1px solid rgba(242, 242, 238, 0.12); }
+.painel__lista b { font-weight: 700; }
+.painel__lista span { color: rgba(242, 242, 238, 0.55); }
+.painel__acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 14px; }
+
+.painel__fechar {
+  position: absolute;
+  top: 22px; right: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 14px;
+  font-size: 12px;
+  font-weight: 600;
+  font-stretch: var(--larga);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1.5px solid rgba(242, 242, 238, 0.16);
+  border-radius: 999px;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.painel__fechar svg { width: 12px; height: 12px; transition: transform 0.3s var(--ease-sai); }
+@media (hover: hover) and (pointer: fine) {
+  .painel__fechar:hover { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
+  .painel__fechar:hover svg { transform: rotate(90deg); }
+}
+.painel__fechar:active { transform: scale(0.96); }
+.painel :focus-visible { outline-color: var(--vermelho); }
+.painel__titulo:focus { outline: none; }
+
+@media (max-width: 760px) {
+  .painel {
+    width: 100vw;
+    height: 100%;
+    max-height: none;
+    border-radius: 0;
+    transform: translateY(40px);
+  }
+  .painel__caixa { display: flex; flex-direction: column; overflow-y: auto; }
+  .painel__foto { flex: none; height: 44vh; }
+  .painel__texto { overflow: visible; padding: 22px var(--margem) calc(28px + env(safe-area-inset-bottom)); gap: 12px; }
+  .painel__fechar { position: fixed; top: 14px; right: 14px; background: var(--papel); }
+  .painel__titulo { margin-top: 4px; font-size: 42px; }
+  .painel__corpo { font-size: 15px; }
+  .painel__lista li { grid-template-columns: 78px 1fr; }
+  .painel__lista li span:last-child { grid-column: 2; }
+  .painel__acoes .botao { flex: 1 1 100%; }
+}
