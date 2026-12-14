@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carpintería D&amp;Q · Funes · Muebles, aberturas y restauración en madera</title>
+<meta name="description" content="Carpintería D&amp;Q, en Av. Santa Fe 5987, Funes. Carpintería tradicional y restauración: muebles a medida, puertas, postigos, escaleras, galerías y vestidores.">
+<meta name="theme-color" content="#2b1d14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --aserrin: #f1e7d6;   /* el aserrín del taller */
+    --nogal: #2b1d14;     /* madera oscura, el texto */
+    --pino: #b8743a;      /* pino recién lijado */
+    --hierro: #1c1c1a;
+    --gris: #6b5d52;
+    --linea: rgba(43,29,20,.18);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--aserrin); color: var(--nogal); font: 400 17px/1.55 'Work Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--pino); outline-offset: 3px; }
+  h1, h2, h3 { font-family: 'Zilla Slab', Georgia, serif; font-weight: 700; margin: 0; letter-spacing: -.01em; }
+  .env { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+  .logo { color: var(--nogal); width: 210px; height: auto; }
+  .logo .marcas { stroke: var(--aserrin); }
+
+  .barra { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 22px; max-width: 1160px; margin: 0 auto; }
+  .boton { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; background: var(--nogal); color: var(--aserrin); text-decoration: none; font-weight: 600; border: 0; border-radius: 3px; cursor: pointer; font: 600 16px 'Work Sans', sans-serif; }
+  .boton:hover { background: var(--pino); color: var(--nogal); }
+  .boton--borde { background: transparent; color: var(--nogal); box-shadow: inset 0 0 0 1.5px var(--nogal); }
+
+  /* portada: el título grande al lado de la escalera, que es el trabajo más vistoso */
+  .portada { display: grid; gap: 28px; padding: 20px 22px 70px; max-width: 1160px; margin: 0 auto; }
+  .portada h1 { font-size: clamp(42px, 7vw, 92px); line-height: .98; max-width: 11ch; }
+  .portada p { color: var(--gris); max-width: 44ch; margin: 18px 0 26px; font-size: 18px; }
+  .portada__fotos { display: grid; grid-template-columns: 1.1fr 1fr; gap: 12px; align-items: end; }
+  .portada__fotos img { width: 100%; object-fit: cover; }
+  .portada__fotos img:first-child { aspect-ratio: 3 / 5; }
+  .portada__fotos img:last-child { aspect-ratio: 3 / 4; }
+  .botones { display: flex; flex-wrap: wrap; gap: 10px; }
+  @media (min-width: 900px) { .portada { grid-template-columns: 1fr 1fr; align-items: center; padding-top: 40px; } }
+
+  /* trabajos: cada foto con lo que es y la madera */
+  .trabajos { background: var(--nogal); color: var(--aserrin); padding: 74px 0 84px; }
+  .trabajos h2 { font-size: clamp(34px, 4.6vw, 56px); }
+  .trabajos .bajada { color: rgba(241,231,214,.72); max-width: 52ch; margin: 12px 0 34px; }
+  .galeria { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media (min-width: 900px) { .galeria { grid-template-columns: repeat(4, 1fr); gap: 18px; } }
+  .galeria figure { margin: 0; }
+  .galeria img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  .galeria .ancha { grid-column: span 2; }
+  .galeria .ancha img { aspect-ratio: 16 / 9; }
+  .galeria figcaption { margin-top: 10px; font-size: 15px; }
+  .galeria figcaption b { display: block; font-family: 'Zilla Slab', serif; font-size: 20px; }
+
+  .servicios { padding: 80px 0; }
+  .servicios h2 { font-size: clamp(34px, 4.6vw, 56px); }
+  .lista { display: grid; gap: 0; margin-top: 28px; border-top: 1px solid var(--linea); }
+  @media (min-width: 900px) { .lista { grid-template-columns: 1fr 1fr; column-gap: 50px; } }
+  .lista div { padding: 20px 0; border-bottom: 1px solid var(--linea); }
+  .lista h3 { font-size: 23px; }
+  .lista p { margin: 6px 0 0; color: var(--gris); }
+
+  /* el presupuesto: se elige el trabajo y sale el WhatsApp armado */
+  .presu { background: var(--pino); padding: 74px 0; }
+  .presu__caja { display: grid; gap: 30px; }
+  @media (min-width: 900px) { .presu__caja { grid-template-columns: 1fr 1fr; } }
+  .presu h2 { font-size: clamp(34px, 4.6vw, 56px); }
+  .presu p { max-width: 44ch; }
+  .presu form { background: var(--aserrin); padding: 24px; border-radius: 3px; }
+  .presu label { display: block; font-weight: 600; margin: 0 0 8px; }
+  .presu select, .presu textarea { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid var(--linea); border-radius: 3px; background: #fff; color: var(--nogal); margin-bottom: 18px; }
+  .presu textarea { min-height: 96px; resize: vertical; }
+
+  .opinan { padding: 80px 0; }
+  .opinan__caja { display: grid; gap: 26px; }
+  @media (min-width: 900px) { .opinan__caja { grid-template-columns: 1fr 1fr 1fr; } }
+  .opinan blockquote { margin: 0; font-family: 'Zilla Slab', serif; font-weight: 500; font-size: 22px; line-height: 1.35; }
+  .opinan cite { display: block; margin-top: 10px; font: 400 14px 'Work Sans', sans-serif; color: var(--gris); }
+  .opinan .nota { font-family: 'Zilla Slab', serif; font-size: 64px; font-weight: 700; line-height: 1; color: var(--pino); }
+
+  .pie { background: var(--hierro); color: var(--aserrin); padding: 60px 0 40px; }
+  .pie__caja { display: grid; gap: 30px; }
+  @media (min-width: 900px) { .pie__caja { grid-template-columns: 1fr 1fr; align-items: end; } }
+  .pie .logo { color: var(--aserrin); width: 260px; }
+  .pie .logo .marcas { stroke: var(--hierro); }
+  .pie dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; margin: 0; }
+  .pie dt { font-weight: 600; }
+  .pie dd { margin: 0; color: rgba(241,231,214,.8); }
+  .pie small { display: block; margin-top: 40px; color: rgba(241,231,214,.5); }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 372 120">
+    <path d="M6 6h18v90h90v18H6z" fill="currentColor"/>
+    <path class="marcas" d="M10 22h10M10 38h6M10 54h10M10 70h6M10 86h10M40 110v-10M56 110v-6M72 110v-10M88 110v-6" stroke-width="2.4" stroke-linecap="square"/>
+    <text x="38" y="80" font-family="'Zilla Slab', Georgia, serif" font-weight="700" font-size="74" letter-spacing="-2" fill="currentColor">D&amp;Q</text>
+    <text x="200" y="56" font-family="'Work Sans', Arial, sans-serif" font-weight="600" font-size="15" letter-spacing="3.2" fill="currentColor">CARPINTERÍA</text>
+    <text x="200" y="78" font-family="'Work Sans', Arial, sans-serif" font-weight="400" font-size="13" letter-spacing="3.2" fill="currentColor">MADERA · HIERRO</text>
+  </symbol>
+</svg>
+
+<header class="barra">
+  <a href="#inicio" aria-label="Carpintería D&amp;Q, inicio"><svg class="logo" viewBox="0 0 372 120"><use href="#logo"/></svg></a>
+  <a class="boton" href="#presupuesto">Presupuesto</a>
+</header>
+
+<main id="inicio">
+  <section class="portada">
+    <div>
+      <h1>Todo lo que necesites en madera</h1>
+      <p>Carpintería tradicional y restauración en Funes. Muebles a medida, puertas, postigos, escaleras, galerías y vestidores, con asesoramiento sobre qué madera conviene para cada trabajo.</p>
+      <div class="botones">
+        <a class="boton" href="#presupuesto">Pedir presupuesto</a>
+        <a class="boton boton--borde" href="#trabajos">Ver trabajos</a>
+      </div>
+    </div>
+    <div class="portada__fotos">
+      <img src="img/escalera.jpg" alt="Escalera de escalones de madera sobre estructura de hierro" fetchpriority="high">
+      <img src="img/postigo.jpg" alt="Postigo de madera con tablillas, recién barnizado">
+    </div>
+  </section>
+
+  <section class="trabajos" id="trabajos" aria-labelledby="t-trab">
+    <div class="env">
+      <h2 id="t-trab">Trabajos hechos</h2>
+      <p class="bajada">Fotos de trabajos terminados, sacadas en el taller y en las casas.</p>
+      <div class="galeria">
+        <figure><img src="img/mueble.jpg" alt="Mueble de madera con estantes de listones" loading="lazy"><figcaption><b>Mueble a medida</b>Estantes de listones</figcaption></figure>
+        <figure><img src="img/galeria.jpg" alt="Techo de galería de madera visto desde abajo" loading="lazy"><figcaption><b>Galería</b>Estructura y techo de madera</figcaption></figure>
+        <figure><img src="img/vestidor.jpg" alt="Vestidor blanco con estantes y barral" loading="lazy"><figcaption><b>Vestidor</b>Estantes a medida</figcaption></figure>
+        <figure><img src="img/escalera.jpg" alt="Escalera con escalones de madera y estructura de hierro" loading="lazy"><figcaption><b>Escalera</b>Madera y hierro</figcaption></figure>
+        <figure class="ancha"><img src="img/portones.jpg" alt="Portones bajos de madera para un patio" loading="lazy"><figcaption><b>Portones</b>Para patio</figcaption></figure>
+        <figure class="ancha"><img src="img/cerco.jpg" alt="Cerco de tablas horizontales de madera frente a una casa" loading="lazy"><figcaption><b>Cerco</b>Tablas horizontales</figcaption></figure>
+        <figure class="ancha"><img src="img/baul.jpg" alt="Baúl de listones de madera clara sobre el pasto" loading="lazy"><figcaption><b>Baúl</b>Listones de madera</figcaption></figure>
+        <figure><img src="img/postigo.jpg" alt="Postigo de madera con tablillas" loading="lazy"><figcaption><b>Postigos</b>Aberturas</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="env servicios" aria-labelledby="t-serv">
+    <h2 id="t-serv">Qué hacemos</h2>
+    <div class="lista">
+      <div><h3>Muebles a medida</h3><p>Mesas, muebles de guardado, mesas de jardín. Si traés un diseño, lo adaptamos.</p></div>
+      <div><h3>Aberturas</h3><p>Puertas y postigos de madera.</p></div>
+      <div><h3>Escaleras, galerías y cercos</h3><p>Madera sola o combinada con hierro.</p></div>
+      <div><h3>Restauración</h3><p>Muebles y aberturas que se pueden recuperar.</p></div>
+    </div>
+  </section>
+
+  <section class="presu" id="presupuesto" aria-labelledby="t-presu">
+    <div class="env presu__caja">
+      <div>
+        <h2 id="t-presu">Pedí presupuesto por WhatsApp</h2>
+        <p>Elegí el trabajo, contá en dos líneas qué necesitás y te llega el mensaje listo para mandar. Si tenés una foto o un diseño, mandalo en el mismo chat.</p>
+      </div>
+      <form id="form-presu">
+        <label for="tipo">¿Qué trabajo es?</label>
+        <select id="tipo" name="tipo">
+          <option>Un mueble a medida</option>
+          <option>Una puerta o un postigo</option>
+          <option>Una escalera</option>
+          <option>Una galería o un deck</option>
+          <option>Un cerco o un portón</option>
+          <option>Restaurar algo de madera</option>
+          <option>Otro trabajo</option>
+        </select>
+        <label for="detalle">Contanos un poco (medidas, madera, dónde va)</label>
+        <textarea id="detalle" name="detalle" placeholder="Ej.: mesa de jardín para 6, de 1,80 m"></textarea>
+        <a class="boton" id="enviar" href="#" target="_blank" rel="noopener">Mandar por WhatsApp</a>
+      </form>
+    </div>
+  </section>
+
+  <section class="env opinan" aria-labelledby="t-op">
+    <h2 id="t-op" style="position:absolute;left:-9999px">Opiniones en Google</h2>
+    <div class="opinan__caja">
+      <div><p class="nota" style="margin:0">4,8</p><p style="margin:6px 0 0;color:var(--gris)">de 5 en Google, con 10 opiniones</p></div>
+      <blockquote>“Me asesoró en los distintos tipos de madera y realizó un trabajo muy prolijo, de calidad y en los tiempos estipulados.”<cite>Facundo, en Google</cite></blockquote>
+      <blockquote>“Le di a Mauricio un diseño que obtuve de Internet y me guió con ideas muy útiles para darle mi propia impronta.”<cite>Sebastián, en Google</cite></blockquote>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="env pie__caja">
+    <div><svg class="logo" viewBox="0 0 372 120" role="img" aria-label="D&amp;Q Carpintería"><use href="#logo"/></svg></div>
+    <dl>
+      <dt>Taller</dt><dd>Av. Santa Fe 5987, Funes</dd>
+      <dt>WhatsApp</dt><dd><a href="https://api.whatsapp.com/send?phone=5493415850445">341 585-0445</a></dd>
+      <dt>Correo</dt><dd><a href="mailto:dyqcarpinteria@gmail.com">dyqcarpinteria@gmail.com</a></dd>
+    </dl>
+  </div>
+  <div class="env"><small>Carpintería D&amp;Q · Funes</small></div>
+</footer>
+
+<script>
+  const tipo = document.getElementById('tipo');
+  const detalle = document.getElementById('detalle');
+  const enviar = document.getElementById('enviar');
+  const armar = () => {
+    let msg = `¡Hola Mauricio! Quería pedir presupuesto para ${tipo.value.charAt(0).toLowerCase() + tipo.value.slice(1)}.`;
+    if (detalle.value.trim()) msg += ` ${detalle.value.trim()}`;
+    enviar.href = 'https://api.whatsapp.com/send?phone=5493415850445&text=' + encodeURIComponent(msg);
+  };
+  tipo.addEventListener('change', armar);
+  detalle.addEventListener('input', armar);
+  armar();
+</script>
+</body>
+</html>

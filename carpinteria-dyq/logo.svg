@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 372 120" role="img" aria-label="D&amp;Q Carpintería">
+  <!-- la escuadra de carpintero: el ángulo recto que abraza las letras -->
+  <path d="M6 6h18v90h90v18H6z" fill="currentColor"/>
+  <path d="M10 22h10M10 38h6M10 54h10M10 70h6M10 86h10M40 110v-10M56 110v-6M72 110v-10M88 110v-6" stroke="#f1e7d6" stroke-width="2.4" stroke-linecap="square"/>
+  <text x="38" y="80" font-family="'Zilla Slab', 'Rockwell', Georgia, serif" font-weight="700" font-size="74" letter-spacing="-2" fill="currentColor">D&amp;Q</text>
+  <text x="200" y="56" font-family="'Work Sans', Arial, sans-serif" font-weight="600" font-size="15" letter-spacing="3.2" fill="currentColor">CARPINTERÍA</text>
+  <text x="200" y="78" font-family="'Work Sans', Arial, sans-serif" font-weight="400" font-size="13" letter-spacing="3.2" fill="currentColor">MADERA · HIERRO</text>
+</svg>

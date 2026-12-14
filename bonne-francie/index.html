@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bonne Francie · Glace et Café · La carta</title>
+<meta name="description" content="La carta de Bonne Francie, glace et café en Candelaria 2125, Funes: cafetería, boulangerie, platos y bebidas.">
+<meta name="theme-color" content="#7a2a24">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --muro: #c98a74;      /* la pared terracota del local */
+    --rojo: #7a2a24;      /* las cortinas */
+    --papel: #f6efe4;     /* el papel de la carta */
+    --tinta: #4a2a20;     /* el marrón de su logo */
+    --suave: #8a6a5c;
+    --hierro: #ffffff;
+    --linea: rgba(74, 42, 32, .22);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--muro); color: var(--tinta); font: 400 16px/1.45 'Figtree', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  .serif { font-family: 'Bodoni Moda', Georgia, serif; }
+
+  /* portada: la fachada rosa con el nombre en el cartel */
+  .portada { position: relative; min-height: 78svh; display: grid; align-items: end; color: var(--hierro); overflow: hidden; }
+  .portada img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  .portada::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(40,14,10,0) 35%, rgba(40,14,10,.72) 100%); }
+  .portada__txt { position: relative; z-index: 1; padding: 0 22px 34px; max-width: 760px; margin: 0 auto; width: 100%; }
+  .portada h1 { margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: clamp(44px, 12vw, 96px); line-height: .92; letter-spacing: -.01em; }
+  .portada h1 small { display: block; margin-top: 10px; font-size: .3em; font-style: italic; font-weight: 400; letter-spacing: .02em; }
+  .portada p { margin: 16px 0 0; font-size: 15px; opacity: .92; }
+
+  /* la carta: una hoja de papel sobre la pared */
+  .hoja { position: relative; max-width: 760px; margin: -18px auto 0; background: var(--papel); border-radius: 18px 18px 0 0; box-shadow: 0 -1px 0 rgba(0,0,0,.04); }
+  .indice { position: sticky; top: 0; z-index: 5; display: flex; gap: 4px; overflow-x: auto; padding: 10px 14px; background: var(--papel); border-radius: 18px 18px 0 0; border-bottom: 1px solid var(--linea); scrollbar-width: none; }
+  .indice::-webkit-scrollbar { display: none; }
+  .indice a { flex: 0 0 auto; padding: 9px 15px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 14px; color: var(--suave); min-height: 40px; display: inline-flex; align-items: center; }
+  .indice a.activo { background: var(--rojo); color: var(--papel); }
+  .indice a:focus-visible { outline: 2px solid var(--rojo); outline-offset: 2px; }
+
+  section { padding: 34px 22px 10px; }
+  h2 { margin: 0 0 4px; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: clamp(34px, 8vw, 48px); line-height: 1; }
+  h2 + .bajada { margin: 0 0 20px; color: var(--suave); font-size: 14px; }
+  h3 { margin: 28px 0 8px; font-family: 'Bodoni Moda', serif; font-style: italic; font-weight: 500; font-size: 22px; }
+
+  .foto { margin: 6px -22px 18px; }
+  .foto img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  @media (min-width: 760px) { .foto { margin: 6px 0 18px; } .foto img { border-radius: 10px; } }
+
+  ul.items { list-style: none; margin: 0; padding: 0; }
+  .item { display: grid; grid-template-columns: 1fr auto; column-gap: 14px; padding: 11px 0; border-bottom: 1px dotted var(--linea); }
+  .item:last-child { border-bottom: 0; }
+  .item b { font-weight: 600; font-size: 17px; }
+  .item i { display: block; color: var(--suave); font-style: normal; font-size: 14px; }
+  .item .p { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; align-self: start; padding-top: 1px; }
+  .sabores { margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; grid-column: 1 / -1; }
+  .sabores li { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: rgba(122, 42, 36, .08); color: var(--tinta); }
+
+  /* las combinaciones de la merienda: lo que más se pide de tarde */
+  .combis { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 6px 0 8px; }
+  .combi { padding: 14px; border-radius: 12px; background: #fff; border: 1px solid var(--linea); }
+  .combi b { display: block; font-family: 'Bodoni Moda', serif; font-size: 18px; font-weight: 500; line-height: 1.15; }
+  .combi span { display: block; margin-top: 8px; font-weight: 600; }
+
+  .pie { max-width: 760px; margin: 0 auto; padding: 36px 22px 44px; background: var(--rojo); color: var(--papel); }
+  .pie h2 { color: var(--papel); }
+  .pie p { margin: 8px 0 0; }
+  .pie .botones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .pie .botones a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 18px; border-radius: 999px; background: var(--papel); color: var(--rojo); text-decoration: none; font-weight: 600; }
+  .pie .botones a.secundario { background: transparent; color: var(--papel); box-shadow: inset 0 0 0 1.5px rgba(246,239,228,.6); }
+  .pie small { display: block; margin-top: 26px; opacity: .7; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<header class="portada">
+  <img src="img/fachada.jpg" alt="La entrada de Bonne Francie, con la pared rosa, los faroles y las cortinas rojas" fetchpriority="high">
+  <div class="portada__txt">
+    <h1>Bonne Francie<small>glace et café</small></h1>
+    <p>Un rincón francés en Funes · Candelaria 2125</p>
+  </div>
+</header>
+
+<main class="hoja">
+  <nav class="indice" aria-label="Secciones de la carta">
+    <a href="#cafe">Cafetería</a>
+    <a href="#boulangerie">Boulangerie</a>
+    <a href="#merienda">Merienda</a>
+    <a href="#platos">Platos</a>
+    <a href="#bebidas">Bebidas</a>
+  </nav>
+
+  <section id="cafe" aria-labelledby="t-cafe">
+    <h2 id="t-cafe">Cafetería</h2>
+    <p class="bajada">El nombre en francés, y abajo lo que es.</p>
+    <div class="foto"><img src="img/cappuccino.jpg" alt="Un cappuccino en taza blanca con borde dorado" loading="lazy"></div>
+    <h3>A repetir</h3>
+    <ul class="items">
+      <li class="item"><span><b>Café</b><i>100% café</i></span><span class="p">$ 5.000</span></li>
+      <li class="item"><span><b>Café au lait</b><i>70% café, 30% leche</i></span><span class="p">$ 5.000</span></li>
+      <li class="item"><span><b>Lait taché</b><i>Lágrima</i></span><span class="p">$ 5.000</span></li>
+      <li class="item"><span><b>Café noisette</b><i>Cortado</i></span><span class="p">$ 5.000</span></li>
+      <li class="item"><span><b>Té</b></span><span class="p">$ 4.000</span></li>
+      <li class="item"><span><b>Mate cocido</b></span><span class="p">$ 4.000</span></li>
+      <li class="item"><span><b>Chocolatada fría</b></span><span class="p">$ 4.000</span></li>
+      <li class="item"><span><b>Chocolatada en cajita</b></span><span class="p"></span></li>
+      <li class="item"><span><b>Submarino</b></span><span class="p">$ 5.500</span></li>
+    </ul>
+    <h3>Especialidades</h3>
+    <ul class="items">
+      <li class="item"><span><b>Cappuccino clásico</b><i>Espresso, leche vaporizada, espuma y cacao</i></span><span class="p">$ 5.000</span></li>
+      <li class="item"><span><b>Cappuccino à la cannelle</b><i>Espresso, leche vaporizada, espuma y canela</i></span><span class="p">$ 5.000</span></li>
+      <li class="item"><span><b>Moka</b><i>Más suave y dulce que el cappuccino, con chocolate derretido</i></span><span class="p">$ 5.500</span></li>
+      <li class="item"><span><b>Café allongé</b><i>Espresso con más agua caliente</i></span><span class="p">$ 5.000</span></li>
+      <li class="item"><span><b>Affogato</b><i>Helado con café</i></span><span class="p"></span></li>
+      <li class="item"><span><b>Café Tanqueray Royale</b><i>Café con gin Tanqueray Royale</i></span><span class="p">$ 5.500</span></li>
+      <li class="item"><span><b>Café saborizado</b></span><span class="p">$ 5.500</span>
+        <ul class="sabores" aria-label="Sabores"><li>toffee caramel</li><li>vainilla</li><li>pistacho</li><li>avellanas</li><li>chocolate blanco</li></ul></li>
+      <li class="item"><span><b>Café froid</b><i>Café frío</i></span><span class="p">$ 6.500</span>
+        <ul class="sabores" aria-label="Sabores"><li>clásico</li><li>vainilla</li><li>avellanas</li><li>toffee caramel</li><li>pistacho</li><li>canela</li><li>cacao</li></ul></li>
+    </ul>
+  </section>
+
+  <section id="boulangerie" aria-labelledby="t-boul">
+    <h2 id="t-boul">Boulangerie</h2>
+    <p class="bajada">Para acompañar el café.</p>
+    <div class="foto"><img src="img/cookie.jpg" alt="Una cookie con chips de chocolate sobre un plato de porcelana" loading="lazy"></div>
+    <ul class="items">
+      <li class="item"><span><b>Medialuna</b></span><span class="p">$ 2.000</span></li>
+      <li class="item"><span><b>Bizcocho</b></span><span class="p"></span></li>
+      <li class="item"><span><b>Estrella de membrillo</b></span><span class="p"></span></li>
+      <li class="item"><span><b>Hexágono</b><i>Dulce de leche y pastelera</i></span><span class="p"></span></li>
+      <li class="item"><span><b>Avioncito con pastelera</b></span><span class="p"></span></li>
+      <li class="item"><span><b>Chipá relleno de queso</b></span><span class="p">$ 4.500</span></li>
+    </ul>
+    <h3>Croissants</h3>
+    <ul class="items">
+      <li class="item"><span><b>Croissant clásico</b><i>Con o sin semillas · también en tamaño XXL</i></span><span class="p">$ 3.500</span></li>
+      <li class="item"><span><b>Croissant relleno</b><i>Con o sin semillas · también en tamaño XXL</i></span><span class="p">$ 6.000</span>
+        <ul class="sabores" aria-label="Rellenos"><li>pistacho y nueces</li><li>nutella y nueces</li><li>pastelera y frutas</li><li>oreo y dulce de leche</li></ul></li>
+    </ul>
+    <h3>Tostadas</h3>
+    <ul class="items">
+      <li class="item"><span><b>Clásicas</b><i>Queso y mermelada</i></span><span class="p">$ 5.000</span></li>
+      <li class="item"><span><b>Frutal</b><i>Miel y frutas de estación</i></span><span class="p">$ 5.500</span></li>
+      <li class="item"><span><b>Nutella</b><i>Nutella y frutos secos</i></span><span class="p">$ 5.500</span></li>
+      <li class="item"><span><b>Avocado toast</b><i>Palta, huevo, tomates cherry y frutos secos</i></span><span class="p">$ 8.000</span></li>
+      <li class="item"><span><b>Extra miel o Nutella</b></span><span class="p">$ 1.000</span></li>
+    </ul>
+    <h3>Dulces</h3>
+    <ul class="items">
+      <li class="item"><span><b>Cookies clásicas</b></span><span class="p">$ 4.500</span>
+        <ul class="sabores" aria-label="Sabores"><li>chips</li><li>red velvet</li><li>nuez</li><li>kinder</li><li>oreo</li><li>nutella</li><li>ferrero</li><li>pistacho</li></ul></li>
+      <li class="item"><span><b>Alfajor de maicena</b></span><span class="p">$ 4.000</span></li>
+      <li class="item"><span><b>Alfajor de chocolate</b></span><span class="p">$ 5.500</span></li>
+      <li class="item"><span><b>Alfajor de pistacho</b></span><span class="p">$ 5.500</span></li>
+      <li class="item"><span><b>Cuadrados</b></span><span class="p">$ 4.500</span>
+        <ul class="sabores" aria-label="Sabores"><li>pastafrola de dulce de leche</li><li>pastafrola de membrillo</li><li>coco</li><li>espumita de limón</li><li>brownie</li></ul></li>
+      <li class="item"><span><b>Rolls</b></span><span class="p">$ 5.500</span>
+        <ul class="sabores" aria-label="Sabores"><li>canela</li><li>pistacho</li><li>nutella</li></ul></li>
+      <li class="item"><span><b>Muffins de vainilla</b></span><span class="p">$ 4.000</span>
+        <ul class="sabores" aria-label="Sabores"><li>con arándanos</li><li>con dulce de leche</li><li>pastelera y frutas</li></ul></li>
+      <li class="item"><span><b>Budines</b></span><span class="p">$ 4.000</span>
+        <ul class="sabores" aria-label="Sabores"><li>chips</li><li>chocolate</li><li>carrot</li></ul></li>
+      <li class="item"><span><b>Crêpes</b></span><span class="p">$ 5.000</span>
+        <ul class="sabores" aria-label="Sabores"><li>dulce de leche</li><li>nutella</li><li>pistacho</li></ul></li>
+    </ul>
+  </section>
+
+  <section id="merienda" aria-labelledby="t-mer">
+    <h2 id="t-mer">Combinaisons</h2>
+    <p class="bajada">Una infusión a elección, con algo para acompañar.</p>
+    <div class="combis">
+      <div class="combi"><b>Infusión + medialunas</b><span>$ 6.500</span></div>
+      <div class="combi"><b>Infusión + croissant clásico</b><span>$ 7.500</span></div>
+      <div class="combi"><b>Infusión + croissant relleno</b><span>$ 11.000</span></div>
+      <div class="combi"><b>Infusión + tostadas clásicas</b><span>$ 9.000</span></div>
+      <div class="combi"><b>Infusión + tostada frutal o Nutella</b><span>$ 10.500</span></div>
+      <div class="combi"><b>Infusión + avocado toast</b><span>$ 12.000</span></div>
+      <div class="combi"><b>Infusión + saludable</b><span>$ 12.000</span></div>
+      <div class="combi"><b>Combo saludable</b><span>$ 7.000</span></div>
+    </div>
+    <p class="bajada" style="margin-top:10px">Saludable: yogur natural sin azúcar con granola y frutos secos.</p>
+  </section>
+
+  <section id="platos" aria-labelledby="t-pla">
+    <h2 id="t-pla">Platos</h2>
+    <p class="bajada">Cocina francesa de casa.</p>
+    <div class="foto"><img src="img/espejo.jpg" alt="El salón de Bonne Francie reflejado en un espejo antiguo" loading="lazy" style="aspect-ratio:16/10;object-position:50% 40%"></div>
+    <ul class="items">
+      <li class="item"><span><b>Croque monsieur</b><i>Sándwich de jamón y queso con bechamel y queso gratinado</i></span><span class="p">$ 8.000</span></li>
+      <li class="item"><span><b>Croque madame</b><i>El croque monsieur con huevo</i></span><span class="p">$ 9.500</span></li>
+      <li class="item"><span><b>Focaccia farcie</b><i>Focaccia rellena de jamón, queso, lechuga y tomate</i></span><span class="p">$ 9.500</span></li>
+      <li class="item"><span><b>Crêpe noir</b><i>Torta negra con jamón y queso</i></span><span class="p">$ 8.000</span></li>
+      <li class="item"><span><b>Riz jaune</b><i>Arroz amarillo con bocados de pollo y vegetales</i></span><span class="p"></span></li>
+      <li class="item"><span><b>Poulet à la crème</b><i>Pollo con papas a la crema</i></span><span class="p"></span></li>
+      <li class="item"><span><b>Poulet aux poireaux</b><i>Pollo con papas y salsa de puerro</i></span><span class="p"></span></li>
+      <li class="item"><span><b>Suprême en peluche</b><i>Suprema rellena de jamón y queso, con ensalada</i></span><span class="p"></span></li>
+      <li class="item"><span><b>Hachis parmentier</b><i>Gratinado de papas y carne picada</i></span><span class="p"></span></li>
+      <li class="item"><span><b>Pot-au-feu</b><i>Cocido de carne y verduras</i></span><span class="p"></span></li>
+    </ul>
+    <h3>Pizzas</h3>
+    <ul class="items">
+      <li class="item"><span><b>Pizza à la viande</b><i>Mozzarella y carne</i></span><span class="p"></span></li>
+      <li class="item"><span><b>Pizza au poulet</b><i>Mozzarella, pollo y mix de vegetales</i></span><span class="p"></span></li>
+    </ul>
+    <h3>Menu enfant</h3>
+    <ul class="items">
+      <li class="item"><span><b>7 patitas de pollo con 7 caritas de papa</b></span><span class="p"></span></li>
+      <li class="item"><span><b>Suprema con papas</b></span><span class="p"></span></li>
+    </ul>
+  </section>
+
+  <section id="bebidas" aria-labelledby="t-beb">
+    <h2 id="t-beb">Bebidas</h2>
+    <p class="bajada">Frías.</p>
+    <ul class="items">
+      <li class="item"><span><b>Jus d'orange</b><i>Exprimido de naranja</i></span><span class="p">$ 6.000</span></li>
+      <li class="item"><span><b>Smoothies</b><i>Banana o multifrutal</i></span><span class="p">$ 6.000</span></li>
+      <li class="item"><span><b>Jarra de limonada</b></span><span class="p">$ 6.000</span></li>
+      <li class="item"><span><b>Stella Artois</b><i>Lata</i></span><span class="p">$ 6.000</span></li>
+      <li class="item"><span><b>Schneider</b><i>Lata</i></span><span class="p">$ 6.000</span></li>
+      <li class="item"><span><b>Coca-Cola 500 ml</b><i>Común o Zero</i></span><span class="p">$ 5.000</span></li>
+      <li class="item"><span><b>Sprite 500 ml</b></span><span class="p">$ 5.000</span></li>
+      <li class="item"><span><b>Fanta 500 ml</b></span><span class="p">$ 5.000</span></li>
+      <li class="item"><span><b>Agua saborizada</b></span><span class="p"></span></li>
+      <li class="item"><span><b>Agua sin gas 600 ml</b></span><span class="p"></span></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="pie">
+  <h2>À bientôt</h2>
+  <p>Candelaria 2125, Funes.</p>
+  <div class="botones">
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=Bonne+Francie+Candelaria+2125+Funes" target="_blank" rel="noopener">Cómo llegar</a>
+    <a class="secundario" href="https://www.instagram.com/bonnefrancie/" target="_blank" rel="noopener">@bonnefrancie</a>
+    <a class="secundario" href="tel:+543412572123">Llamar</a>
+  </div>
+  <small>Precios de la carta vigente. Pueden cambiar sin aviso.</small>
+</footer>
+
+<script>
+  // marca en el índice la sección que se está leyendo
+  const links = [...document.querySelectorAll('.indice a')];
+  const secciones = links.map(a => document.querySelector(a.getAttribute('href')));
+  const marcar = () => {
+    let actual = 0;
+    secciones.forEach((s, i) => { if (s.getBoundingClientRect().top < 120) actual = i; });
+    links.forEach((a, i) => a.classList.toggle('activo', i === actual));
+    const activo = links[actual];
+    const nav = activo.parentElement;
+    const izq = activo.offsetLeft - 14;
+    if (izq < nav.scrollLeft || izq + activo.offsetWidth > nav.scrollLeft + nav.clientWidth) nav.scrollTo({ left: izq, behavior: 'smooth' });
+  };
+  addEventListener('scroll', marcar, { passive: true });
+  marcar();
+</script>
+</body>
+</html>

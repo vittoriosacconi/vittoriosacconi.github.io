@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tupá · Espacio Jardín · Vivero y deco en Funes</title>
+<meta name="description" content="Tupá, vivero y decoración en Córdoba 2594 (Ruta 9), Funes. Plantas de exterior e interior, macetas y deco de jardín. Lunes a sábados de 9:30 a 19, domingos de 9:30 a 13.">
+<meta name="theme-color" content="#2f3a2b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #2f3a2b;     /* el follaje en sombra */
+    --corten: #a9532a;    /* el cartel de chapa oxidada */
+    --piedra: #efe9de;    /* el canto rodado del piso */
+    --hoja: #6f8a4e;
+    --tinta: #22281f;
+    --gris: #5d6456;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--piedra); color: var(--tinta); font: 400 17px/1.55 'Hanken Grotesk', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--corten); outline-offset: 3px; }
+  .envoltura { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+  h1, h2, h3 { font-family: 'Young Serif', Georgia, serif; font-weight: 400; letter-spacing: -.01em; margin: 0; }
+
+  .barra { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; max-width: 1180px; margin: 0 auto; }
+  .marca { display: flex; align-items: baseline; gap: 10px; text-decoration: none; }
+  .marca b { font-family: 'Young Serif', serif; font-weight: 400; font-size: 30px; color: var(--corten); }
+  .marca span { font-size: 12px; letter-spacing: .12em; color: var(--gris); }
+  .boton { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border-radius: 999px; background: var(--corten); color: #fff; text-decoration: none; font-weight: 600; }
+  .boton:hover { background: #8f4320; }
+  .boton--claro { background: transparent; color: var(--verde); box-shadow: inset 0 0 0 1.5px var(--verde); }
+  .boton--claro:hover { background: var(--verde); color: var(--piedra); }
+  .barra .boton { min-height: 42px; font-size: 15px; }
+
+  /* portada: la foto del vivero entera, el texto al costado */
+  .portada { display: grid; grid-template-columns: 1fr; gap: 26px; padding-top: 10px; padding-bottom: 56px; }
+  .portada h1 { font-size: clamp(40px, 6.4vw, 78px); line-height: 1.02; color: var(--verde); max-width: 12ch; }
+  .portada p { margin: 18px 0 26px; max-width: 46ch; color: var(--gris); font-size: 18px; }
+  .portada__foto { position: relative; }
+  .portada__foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
+  .portada__foto figcaption { margin-top: 10px; font-size: 14px; color: var(--gris); }
+  .portada__botones { display: flex; flex-wrap: wrap; gap: 10px; }
+  @media (min-width: 900px) {
+    .portada { grid-template-columns: 5fr 6fr; align-items: center; padding-top: 30px; padding-bottom: 90px; }
+  }
+
+  /* lo que hay: una grilla de fotos verticales, como una recorrida por el vivero */
+  .rubros { background: var(--verde); color: var(--piedra); padding: 70px 0 80px; }
+  .rubros h2 { font-size: clamp(32px, 4.4vw, 52px); max-width: 16ch; }
+  .rubros .bajada { color: rgba(239,233,222,.75); max-width: 50ch; margin: 14px 0 34px; }
+  .grilla { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  @media (min-width: 900px) { .grilla { grid-template-columns: repeat(4, 1fr); gap: 18px; } }
+  .rubro { margin: 0; }
+  .rubro img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; }
+  .rubro figcaption { margin-top: 10px; }
+  .rubro b { display: block; font-family: 'Young Serif', serif; font-weight: 400; font-size: 21px; }
+  .rubro span { font-size: 14px; color: rgba(239,233,222,.72); }
+
+  /* el asesor: contás cómo es tu lugar y sale el mensaje armado */
+  .asesor { padding: 80px 0; }
+  .asesor__caja { display: grid; gap: 34px; }
+  @media (min-width: 900px) { .asesor__caja { grid-template-columns: 1fr 1fr; align-items: start; } }
+  .asesor h2 { font-size: clamp(32px, 4.4vw, 52px); color: var(--verde); }
+  .asesor p { color: var(--gris); max-width: 46ch; }
+  fieldset { border: 0; margin: 0 0 22px; padding: 0; }
+  legend { font-weight: 700; margin-bottom: 10px; }
+  .opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opciones label { position: relative; }
+  .opciones input { position: absolute; opacity: 0; inset: 0; }
+  .opciones span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px rgba(34,40,31,.18); cursor: pointer; }
+  .opciones input:checked + span { background: var(--verde); color: var(--piedra); box-shadow: none; }
+  .opciones input:focus-visible + span { outline: 2px solid var(--corten); outline-offset: 2px; }
+  .mensaje { margin: 6px 0 18px; padding: 16px 18px; background: #fff; border-radius: 4px; border-left: 3px solid var(--hoja); font-size: 16px; }
+  .mensaje small { display: block; color: var(--gris); font-size: 12px; margin-bottom: 4px; letter-spacing: .04em; }
+  .asesor__foto img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 4px; }
+
+  .opiniones { padding: 0 0 80px; }
+  .opiniones__caja { display: grid; gap: 22px; border-top: 1px solid rgba(34,40,31,.16); padding-top: 40px; }
+  @media (min-width: 900px) { .opiniones__caja { grid-template-columns: 1fr 1.4fr 1.4fr; } }
+  .nota b { font-family: 'Young Serif', serif; font-weight: 400; font-size: 64px; color: var(--corten); line-height: 1; }
+  .nota span { display: block; color: var(--gris); font-size: 15px; margin-top: 6px; }
+  blockquote { margin: 0; font-family: 'Young Serif', serif; font-size: 22px; line-height: 1.35; color: var(--verde); }
+  blockquote cite { display: block; margin-top: 10px; font: 400 14px 'Hanken Grotesk', sans-serif; color: var(--gris); }
+
+  .visita { background: var(--corten); color: #fff; padding: 70px 0; }
+  .visita__caja { display: grid; gap: 30px; }
+  @media (min-width: 900px) { .visita__caja { grid-template-columns: 1.2fr 1fr; align-items: center; } }
+  .visita h2 { font-size: clamp(32px, 4.4vw, 52px); }
+  .visita dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; margin: 22px 0 26px; }
+  .visita dt { font-weight: 700; }
+  .visita dd { margin: 0; }
+  .visita .boton { background: #fff; color: var(--corten); }
+  .visita .boton--claro { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.7); }
+  .visita img { width: 100%; max-width: 420px; border-radius: 4px; }
+  .pie { padding: 26px 22px; text-align: center; font-size: 14px; color: var(--gris); }
+</style>
+</head>
+<body>
+
+<header class="barra">
+  <a class="marca" href="#inicio" aria-label="Tupá, inicio"><b>Tupá</b><span>ESPACIO JARDÍN</span></a>
+  <a class="boton" href="https://api.whatsapp.com/send?phone=5493412623724&amp;text=%C2%A1Hola!%20Quer%C3%ADa%20hacer%20una%20consulta." target="_blank" rel="noopener">WhatsApp</a>
+</header>
+
+<main id="inicio">
+  <section class="envoltura portada">
+    <div>
+      <h1>Vivero y deco sobre Ruta 9</h1>
+      <p>Plantas de exterior y de interior, macetas, muebles y objetos para el jardín. Te asesoramos para que cada planta vaya al lugar donde va a estar bien.</p>
+      <div class="portada__botones">
+        <a class="boton" href="#asesor">Contanos tu lugar</a>
+        <a class="boton boton--claro" href="#visita">Cómo llegar</a>
+      </div>
+    </div>
+    <figure class="portada__foto" style="margin:0">
+      <img src="img/vivero.jpg" alt="El vivero Tupá: casa de tejas rojas, plantas en macetas y piso de piedra" fetchpriority="high">
+      <figcaption>Córdoba 2594, Funes</figcaption>
+    </figure>
+  </section>
+
+  <section class="rubros" aria-labelledby="t-rubros">
+    <div class="envoltura">
+      <h2 id="t-rubros">Lo que vas a encontrar</h2>
+      <p class="bajada">Una muestra de lo que hay en el vivero. Lo que entra cambia con la temporada: si buscás algo puntual, preguntá antes de venir.</p>
+      <div class="grilla">
+        <figure class="rubro"><img src="img/exterior.jpg" alt="Salvias en flor al sol" loading="lazy"><figcaption><b>Exterior</b><span>Flores y arbustos para sol pleno</span></figcaption></figure>
+        <figure class="rubro"><img src="img/interior.jpg" alt="Plantas de interior sobre una mesa, con macetas de cuero y barro" loading="lazy"><figcaption><b>Interior</b><span>Para dentro de casa</span></figcaption></figure>
+        <figure class="rubro"><img src="img/palmeras.jpg" alt="Palmeras y follaje verde" loading="lazy"><figcaption><b>Palmeras y follaje</b><span>Plantas grandes</span></figcaption></figure>
+        <figure class="rubro"><img src="img/suculentas.jpg" alt="Suculentas y cactus en macetas de cemento" loading="lazy"><figcaption><b>Suculentas y cactus</b><span>Poco riego</span></figcaption></figure>
+        <figure class="rubro"><img src="img/gallina.jpg" alt="Una gallina de chapa oxidada entre las flores" loading="lazy"><figcaption><b>Deco de jardín</b><span>Figuras de chapa y más</span></figcaption></figure>
+        <figure class="rubro"><img src="img/banco.jpg" alt="Banco de madera maciza sobre el piso de piedra" loading="lazy"><figcaption><b>Muebles</b><span>Bancos de madera</span></figcaption></figure>
+        <figure class="rubro"><img src="img/navidad.jpg" alt="Arbolitos de Navidad de mimbre y vidrio en la parte de deco" loading="lazy"><figcaption><b>Deco</b><span>Objetos para la casa</span></figcaption></figure>
+        <figure class="rubro"><img src="img/lavanda.jpg" alt="Lavandas en una carretilla de hierro" loading="lazy"><figcaption><b>Aromáticas</b><span>Lavandas y más</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="envoltura asesor" id="asesor" aria-labelledby="t-asesor">
+    <div class="asesor__caja">
+      <div>
+        <h2 id="t-asesor">¿Qué planta va en tu lugar?</h2>
+        <p>Elegí cómo es el lugar y te armamos el mensaje para mandarnos por WhatsApp. Si podés, sumá una foto del espacio.</p>
+        <form id="form-asesor">
+          <fieldset>
+            <legend>¿Dónde va?</legend>
+            <div class="opciones">
+              <label><input type="radio" name="donde" value="adentro de casa" checked><span>Adentro</span></label>
+              <label><input type="radio" name="donde" value="en el jardín"><span>Jardín</span></label>
+              <label><input type="radio" name="donde" value="en un balcón o galería"><span>Balcón o galería</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>¿Cuánta luz le da?</legend>
+            <div class="opciones">
+              <label><input type="radio" name="luz" value="sol directo" checked><span>Sol directo</span></label>
+              <label><input type="radio" name="luz" value="media sombra"><span>Media sombra</span></label>
+              <label><input type="radio" name="luz" value="poca luz"><span>Poca luz</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>¿Cuánto tiempo le podés dedicar?</legend>
+            <div class="opciones">
+              <label><input type="radio" name="cuidado" value="que necesite poco cuidado" checked><span>Poco</span></label>
+              <label><input type="radio" name="cuidado" value="que pueda regar seguido"><span>Riego seguido</span></label>
+            </div>
+          </fieldset>
+          <p class="mensaje" aria-live="polite"><small>TU MENSAJE</small><span id="texto-mensaje"></span></p>
+          <a class="boton" id="enviar-asesor" href="#" target="_blank" rel="noopener">Mandar por WhatsApp</a>
+        </form>
+      </div>
+      <figure class="asesor__foto" style="margin:0"><img src="img/macetas.jpg" alt="Palmeras en macetas de fibra natural sobre el piso de piedra" loading="lazy" style="aspect-ratio:4/5"></figure>
+    </div>
+  </section>
+
+  <section class="envoltura opiniones" aria-labelledby="t-op">
+    <h2 id="t-op" class="so-leer" style="position:absolute;left:-9999px">Opiniones en Google</h2>
+    <div class="opiniones__caja">
+      <p class="nota" style="margin:0"><b>4,9</b><span>de 5 en Google, con 7 opiniones</span></p>
+      <blockquote>“Me encanta el lugar, mucha variedad, buenos precios y excelente asesoramiento.”<cite>Opinión en Google</cite></blockquote>
+      <blockquote>“Variedad, buen gusto y atención personalizada.”<cite>Opinión en Google</cite></blockquote>
+    </div>
+  </section>
+
+  <section class="visita" id="visita" aria-labelledby="t-visita">
+    <div class="envoltura visita__caja">
+      <div>
+        <h2 id="t-visita">Pasá a recorrerlo</h2>
+        <dl>
+          <dt>Dónde</dt><dd>Córdoba 2594 (Ruta 9), Funes</dd>
+          <dt>Lunes a sábados</dt><dd>9:30 a 19 h</dd>
+          <dt>Domingos</dt><dd>9:30 a 13 h</dd>
+          <dt>Teléfono</dt><dd>341 262-3724</dd>
+        </dl>
+        <div class="portada__botones">
+          <a class="boton" href="https://maps.app.goo.gl/oZHaz93Fakk1ARWE7" target="_blank" rel="noopener">Abrir en Google Maps</a>
+          <a class="boton boton--claro" href="https://www.instagram.com/tupa.espaciojardin/" target="_blank" rel="noopener">@tupa.espaciojardin</a>
+        </div>
+      </div>
+      <img src="img/cartel.jpg" alt="El cartel redondo de chapa oxidada de Tupá en la fachada" loading="lazy">
+    </div>
+  </section>
+</main>
+
+<footer class="pie">Tupá · Espacio Jardín · Funes</footer>
+
+<script>
+  const form = document.getElementById('form-asesor');
+  const texto = document.getElementById('texto-mensaje');
+  const enviar = document.getElementById('enviar-asesor');
+  const armar = () => {
+    const d = new FormData(form);
+    const msg = `¡Hola! Busco una planta para ${d.get('donde')}, con ${d.get('luz')}, ${d.get('cuidado')}. ¿Qué me recomiendan?`;
+    texto.textContent = msg;
+    enviar.href = 'https://api.whatsapp.com/send?phone=5493412623724&text=' + encodeURIComponent(msg);
+  };
+  form.addEventListener('change', armar);
+  armar();
+</script>
+</body>
+</html>
