@@ -4,7 +4,7 @@
 
 const WA = '5493416530378';
 // enlace de WhatsApp con el mensaje ya escrito
-export const wa = (msg) => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+export const wa = (msg) => `https://api.whatsapp.com/send?phone=${WA}&text=${encodeURIComponent(msg)}`;
 
 export const ESCOLA = {
   nome: 'Danzas W',
