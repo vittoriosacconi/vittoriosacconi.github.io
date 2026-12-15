@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El Toldero de Funes · Toldos, cerramientos y cubrepiletas</title>
+<meta name="description" content="Toldos, cerramientos de lona y cristal, cubrepiletas y cortinas roller a medida en Funes. Pedí tu presupuesto por WhatsApp.">
+<meta property="og:title" content="El Toldero de Funes">
+<meta property="og:description" content="Toldos, cerramientos y cubrepiletas a medida en Funes.">
+<meta property="og:image" content="https://vittoriosacconi.github.io/el-toldero/cerramiento-pileta.jpg">
+<meta name="theme-color" content="#1f4d46">
+<link rel="icon" href="marca.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--verde:#1f4d46;--verde2:#173a35;--arena:#f3ece0;--arena2:#e8dfcf;--tinta:#1b2523;--mut:#6c6a60;--naranja:#e0622b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--arena);color:var(--tinta);font:400 16px/1.55 'Schibsted Grotesk',sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.cont{max-width:1120px;margin:0 auto;padding:0 20px}
+
+header.top{position:sticky;top:0;z-index:10;background:rgba(243,236,224,.95);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid var(--arena2)}
+header.top .cont{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:40px;height:38px}
+.logo b{font-weight:800;font-size:21px;letter-spacing:-.03em;color:var(--verde);line-height:1}
+.logo small{display:block;font-size:10px;letter-spacing:.22em;color:var(--mut);font-weight:600;margin-top:3px}
+.cta{display:inline-block;background:var(--naranja);color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:11px 18px;border-radius:10px;border:0;cursor:pointer}
+header.top .cta{padding:9px 14px;font-size:14px}
+
+.hero{background:var(--verde);color:var(--arena)}
+.hero .cont{display:grid;gap:26px;padding-top:34px;padding-bottom:0}
+.hero h1{font-weight:800;font-size:clamp(40px,10.5vw,76px);line-height:.98;letter-spacing:-.035em}
+.hero p{font-size:18px;color:#d3e0dc;max-width:30em;margin-top:16px}
+.hero .acc{display:flex;gap:14px;align-items:center;margin-top:24px;flex-wrap:wrap}
+.hero .acc a.sec{color:var(--arena);font-weight:600;font-size:15px}
+.hero figure{position:relative;border-radius:14px 14px 0 0;overflow:hidden;aspect-ratio:4/3}
+.hero figure img{width:100%;height:100%;object-fit:cover}
+.hero figcaption{position:absolute;left:12px;bottom:12px;background:rgba(23,58,53,.85);color:var(--arena);font-size:13px;padding:5px 10px;border-radius:6px}
+/* festón: el borde del toldo, la marca de la página */
+.feston{height:22px;background:radial-gradient(circle at 50% 0,var(--verde) 11px,transparent 11.5px) 0 0/22px 22px repeat-x}
+@media(min-width:900px){.hero .cont{grid-template-columns:1.05fr 1fr;align-items:end;padding-top:70px}.hero .txt{padding-bottom:70px}.hero figure{aspect-ratio:4/4.4}}
+
+section{padding:64px 0}
+h2{font-weight:800;font-size:clamp(32px,7vw,50px);line-height:1.02;letter-spacing:-.03em;color:var(--verde)}
+.intro{color:var(--mut);font-size:17px;max-width:34em;margin-top:10px}
+
+.rubros{display:grid;gap:18px;margin-top:34px}
+.rubro{background:#fff;border-radius:14px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.rubro img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.rubro div{padding:16px 18px 20px}
+.rubro h3{font-weight:700;font-size:21px;letter-spacing:-.01em}
+.rubro p{color:var(--mut);font-size:15px;margin-top:4px}
+@media(min-width:700px){.rubros{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.rubros{grid-template-columns:repeat(3,1fr)}}
+
+.presu{background:var(--verde2);color:var(--arena)}
+.presu h2{color:var(--arena)}
+.presu .intro{color:#b9cfc8}
+.form{margin-top:30px;display:grid;gap:24px;max-width:720px}
+.paso h3{font-weight:600;font-size:15px;color:#b9cfc8;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:600 15px 'Schibsted Grotesk',sans-serif;color:var(--arena);background:none;border:1.5px solid rgba(243,236,224,.35);border-radius:999px;padding:9px 15px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--arena);color:var(--verde2);border-color:var(--arena)}
+.chips .col{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px;border:1px solid rgba(255,255,255,.4)}
+.medidas{display:flex;gap:12px}
+.medidas label{flex:1;font-size:14px;color:#b9cfc8}
+.medidas input,.form textarea{display:block;width:100%;margin-top:6px;font:500 17px 'Schibsted Grotesk',sans-serif;color:var(--arena);background:rgba(243,236,224,.07);border:1.5px solid rgba(243,236,224,.3);border-radius:10px;padding:12px}
+.form textarea{min-height:84px;font-size:16px;resize:vertical}
+.resumen{background:rgba(243,236,224,.08);border-radius:12px;padding:16px;font-size:15px;color:#d3e0dc;white-space:pre-line}
+.form .cta{justify-self:start;font-size:16px;padding:14px 22px}
+
+.trabajos{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 20px 6px;margin:0 -20px;scrollbar-width:thin}
+.trabajos figure{flex:0 0 74%;max-width:360px;scroll-snap-align:start}
+.trabajos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.trabajos figcaption{font-size:14px;color:var(--mut);margin-top:8px}
+
+.contacto{background:#fff}
+.contacto .cont{display:grid;gap:26px}
+.dato{border-top:1px solid var(--arena2);padding-top:14px}
+.dato span{display:block;font-size:13px;color:var(--mut)}
+.dato a,.dato b{font-weight:700;font-size:19px;text-decoration:none}
+@media(min-width:800px){.contacto .cont{grid-template-columns:1.2fr 1fr 1fr 1fr;align-items:end}}
+footer{background:var(--verde);color:#b9cfc8;font-size:13px;padding:22px 0 calc(22px + env(safe-area-inset-bottom))}
+footer .cont{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+:focus-visible{outline:3px solid var(--naranja);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="cont">
+  <a class="logo" href="#" aria-label="El Toldero de Funes">
+    <svg viewBox="0 0 120 112" aria-hidden="true"><path d="M16.00 18 L33.60 18 L28.80 46 A10.40 9.36 0 0 1 8.00 46 Z" fill="#1f4d46"/><path d="M33.60 18 L51.20 18 L49.60 46 A10.40 9.36 0 0 1 28.80 46 Z" fill="#e0622b"/><path d="M51.20 18 L68.80 18 L70.40 46 A10.40 9.36 0 0 1 49.60 46 Z" fill="#1f4d46"/><path d="M68.80 18 L86.40 18 L91.20 46 A10.40 9.36 0 0 1 70.40 46 Z" fill="#e0622b"/><path d="M86.40 18 L104.00 18 L112.00 46 A10.40 9.36 0 0 1 91.20 46 Z" fill="#1f4d46"/><rect x="51" y="58" width="18" height="48" rx="3" fill="#1f4d46"/></svg>
+    <span><b>El Toldero</b><small>TOLDOS · FUNES</small></span>
+  </a>
+  <a class="cta" href="#presupuesto">Presupuesto</a>
+</div></header>
+
+<div class="hero">
+  <div class="cont">
+    <div class="txt">
+      <h1>Sombra en el patio, reparo en la galería y la pileta tapada.</h1>
+      <p>Hacemos toldos, cerramientos, cubrepiletas y cortinas a medida en Funes. También arreglamos lonas, reposeras y hamacas.</p>
+      <div class="acc"><a class="cta" href="#presupuesto">Pedir presupuesto</a><a class="sec" href="#trabajos">Ver trabajos</a></div>
+    </div>
+    <figure><img src="cerramiento-pileta.jpg" alt="Cerramiento de lona con ventana de cristal frente a una pileta"><figcaption>Cerramiento con cristal, en Funes</figcaption></figure>
+  </div>
+</div>
+<div class="feston" aria-hidden="true"></div>
+
+<section id="que-hacemos"><div class="cont">
+  <h2>Qué hacemos</h2>
+  <p class="intro">Todo se confecciona a medida, con la lona y el color que elijas.</p>
+  <div class="rubros">
+    <article class="rubro"><img src="toldo-brazo.jpg" alt="Toldos de brazo color arena en una casa" loading="lazy"><div><h3>Toldos</h3><p>De brazo para ventanas y galerías, y toldos para frentes de locales.</p></div></article>
+    <article class="rubro"><img src="cerramiento-cristal.jpg" alt="Cerramiento de lona con cristal en una galería" loading="lazy"><div><h3>Cerramientos</h3><p>De lona y cristal enrollables, para galerías, quinchos y patios.</p></div></article>
+    <article class="rubro"><img src="cubrepileta.jpg" alt="Cubrepileta azul tensado sobre una pileta" loading="lazy"><div><h3>Cubrepiletas</h3><p>Azules, verdes o grises, tensados para que la pileta quede limpia todo el invierno.</p></div></article>
+    <article class="rubro"><img src="roller-screen.jpg" alt="Cortina roller screen bajada en una galería" loading="lazy"><div><h3>Cortinas roller</h3><p>Screen para cortar el sol sin perder la vista, o lisas para cerrar del todo.</p></div></article>
+    <article class="rubro"><img src="techo-lona.jpg" alt="Techo de lona verde visto desde abajo" loading="lazy"><div><h3>Techos de lona</h3><p>Para pérgolas, estacionamientos y espacios al aire libre.</p></div></article>
+    <article class="rubro"><img src="hamaca.jpg" alt="Hamaca de jardín con lona a rayas verdes y blancas" loading="lazy"><div><h3>Arreglos</h3><p>Cambio de lonas, reposeras y hamacas de jardín, y reparaciones en general.</p></div></article>
+  </div>
+</div></section>
+
+<section class="presu" id="presupuesto"><div class="cont">
+  <h2>Pedí tu presupuesto</h2>
+  <p class="intro">Contanos qué necesitás y te respondemos por WhatsApp. Si tenés una foto del lugar, mandala en el mismo chat.</p>
+  <div class="form">
+    <div class="paso"><h3>1. ¿Qué necesitás?</h3><div class="chips" id="tipo"></div></div>
+    <div class="paso"><h3>2. Medidas aproximadas</h3>
+      <div class="medidas">
+        <label>Ancho (m)<input id="ancho" inputmode="decimal" placeholder="Ej: 4"></label>
+        <label>Alto o largo (m)<input id="alto" inputmode="decimal" placeholder="Ej: 2,5"></label>
+      </div>
+    </div>
+    <div class="paso"><h3>3. Color de la lona</h3><div class="chips" id="color"></div></div>
+    <div class="paso"><h3>4. ¿Algo más?</h3><textarea id="nota" placeholder="Ej: es para la galería de atrás, que da al oeste"></textarea></div>
+    <div class="resumen" id="resumen" aria-live="polite"></div>
+    <a class="cta" id="enviar" href="#">Mandar por WhatsApp</a>
+  </div>
+</div></section>
+
+<section id="trabajos"><div class="cont">
+  <h2>Trabajos recientes</h2>
+  <div class="trabajos">
+    <figure><img src="toldo-naranja.jpg" alt="Toldo naranja con festón sobre una ventana" loading="lazy"><figcaption>Toldo con festón</figcaption></figure>
+    <figure><img src="cubrepileta-verde.jpg" alt="Cubrepileta verde" loading="lazy"><figcaption>Cubrepileta verde</figcaption></figure>
+    <figure><img src="cerramiento-verde.jpg" alt="Cerramiento verde con ventanas de cristal" loading="lazy"><figcaption>Cerramiento con ventanas</figcaption></figure>
+    <figure><img src="toldos-local.jpg" alt="Toldos amarillos en el frente de un local" loading="lazy"><figcaption>Frente de local</figcaption></figure>
+    <figure><img src="cerramiento-gris.jpg" alt="Cerramiento gris con cristal en un quincho" loading="lazy"><figcaption>Quincho cerrado</figcaption></figure>
+    <figure><img src="cubrepileta-gris.jpg" alt="Cubrepileta gris en una pileta grande" loading="lazy"><figcaption>Cubrepileta gris</figcaption></figure>
+    <figure><img src="reposeras.jpg" alt="Reposeras con tela nueva" loading="lazy"><figcaption>Reposeras con tela nueva</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="contacto"><div class="cont">
+  <h2>Estamos en Funes</h2>
+  <div class="dato"><span>Dirección</span><a href="https://www.google.com/maps/search/?api=1&query=Arturo+Illia+1565+Funes+Santa+Fe" target="_blank" rel="noopener">Arturo Illia 1565 bis</a></div>
+  <div class="dato"><span>WhatsApp</span><a id="wa2" href="#">341 400-2437</a></div>
+  <div class="dato"><span>Instagram</span><a href="https://www.instagram.com/eltolderodefunes/" target="_blank" rel="noopener">@eltolderodefunes</a></div>
+</div></section>
+
+<footer><div class="cont"><span>El Toldero de Funes</span><span>Toldos · Cerramientos · Cubrepiletas</span></div></footer>
+
+<script>
+const WA='5493414002437';
+const TIPOS=['Toldo','Cerramiento','Cubrepileta','Cortina roller','Techo de lona','Arreglo'];
+const COLORES=[['Verde','#2f6b4f'],['Azul','#1f6fb2'],['Gris','#8a8f91'],['Arena','#d9c49a'],['Naranja','#e0622b'],['Cristal','rgba(255,255,255,.25)'],['No sé todavía','transparent']];
+let tipo=null,color=null;
+const $=s=>document.querySelector(s);
+$('#tipo').innerHTML=TIPOS.map(t=>`<button type="button" aria-pressed="false">${t}</button>`).join('');
+$('#color').innerHTML=COLORES.map(([n,c])=>`<button type="button" aria-pressed="false" data-c="${n}">${c!=='transparent'?`<span class="col" style="background:${c}"></span>`:''}${n}</button>`).join('');
+function grupo(id,set){document.querySelectorAll(id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll(id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));set(b.dataset.c||b.textContent);armar()})}
+grupo('#tipo',v=>tipo=v); grupo('#color',v=>color=v);
+['#ancho','#alto','#nota'].forEach(s=>$(s).oninput=armar);
+function armar(){
+  const a=$('#ancho').value.trim(),h=$('#alto').value.trim(),n=$('#nota').value.trim();
+  let t='Hola! Quería pedir un presupuesto.';
+  if(tipo)t+=`\nQué: ${tipo}`;
+  if(a||h)t+=`\nMedidas: ${a||'?'} m de ancho × ${h||'?'} m`;
+  if(color)t+=`\nColor: ${color}`;
+  if(n)t+=`\n${n}`;
+  $('#resumen').textContent=t;
+  $('#enviar').href='https://api.whatsapp.com/send?phone='+WA+'&text='+encodeURIComponent(t);
+}
+armar();
+$('#wa2').href='https://api.whatsapp.com/send?phone='+WA+'&text='+encodeURIComponent('Hola! Les escribo desde la página.');
+</script>
+</body>
+</html>

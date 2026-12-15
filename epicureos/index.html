@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Epicúreos · Carta</title>
+<meta name="description" content="La carta de Epicúreos, Funes: tapeos, pastas caseras, principales, coctelería y vinos.">
+<meta property="og:title" content="Epicúreos · Carta">
+<meta property="og:description" content="Tapeos, pastas caseras, coctelería y vinos. Lennox 2308, Funes.">
+<meta property="og:image" content="https://vittoriosacconi.github.io/epicureos/plato.jpg">
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#16110d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#16110d;--bg2:#1e1813;--line:#33291f;--txt:#efe5d3;--mut:#a3937d;--vino:#a8434d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:112px}
+body{background:var(--bg);color:var(--txt);font:400 15px/1.5 Manrope,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.serif{font-family:'Instrument Serif',serif;font-weight:400}
+
+/* portada */
+.portada{position:relative;min-height:88svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 22px 30px;overflow:hidden}
+.portada img{position:absolute;top:0;left:0;width:100%;height:68%;object-fit:cover;object-position:50% 45%}
+.portada:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,17,13,.35) 0%,rgba(22,17,13,0) 22%,rgba(22,17,13,0) 45%,var(--bg) 68%)}
+.portada>*{position:relative;z-index:1}
+.marca{position:absolute;top:22px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.04em;z-index:1}
+.marca b{font-family:'Instrument Serif',serif;font-weight:400;font-size:24px;letter-spacing:0}
+.saludo{font-size:14px;color:#d9ccb6;margin-bottom:6px}
+h1{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(46px,13vw,84px);line-height:.95;letter-spacing:-.01em}
+.portada p.sub{margin-top:14px;max-width:30em;color:#d9ccb6;font-size:15px}
+
+/* cambio comer / tomar */
+.barra{position:sticky;top:0;z-index:5;background:rgba(22,17,13,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.modo{display:flex;gap:6px;padding:12px 16px 8px}
+.modo button{flex:1;font:600 14px Manrope,sans-serif;color:var(--mut);background:none;border:1px solid var(--line);border-radius:999px;padding:9px 0;cursor:pointer}
+.modo button[aria-pressed=true]{background:var(--txt);color:var(--bg);border-color:var(--txt)}
+.indice{display:flex;gap:18px;overflow-x:auto;padding:6px 18px 12px;scrollbar-width:none}
+.indice::-webkit-scrollbar{display:none}
+.indice a{white-space:nowrap;text-decoration:none;font-size:13.5px;color:var(--mut);padding-bottom:3px;border-bottom:1.5px solid transparent}
+.indice a.on{color:var(--txt);border-color:var(--vino)}
+
+main{max-width:680px;margin:0 auto;padding:6px 20px 40px}
+.vista[hidden]{display:none}
+section{padding-top:34px}
+h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:38px;line-height:1;margin-bottom:4px}
+.nota{color:var(--mut);font-size:13.5px;margin-bottom:8px}
+.it{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.it h3{font-weight:600;font-size:15.5px;line-height:1.35}
+.it .p{font-weight:600;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.it p{grid-column:1/2;color:var(--mut);font-size:13.8px;line-height:1.45}
+.it .tag{display:inline-block;font-size:11px;font-weight:600;color:var(--bg);background:#d7c29d;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.sub3{font-family:'Instrument Serif',serif;font-style:italic;font-size:22px;color:#e4cfae;margin:22px 0 2px}
+
+.foto{margin:34px -20px 0;height:62vw;max-height:380px;overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover}
+.efectivo{margin-top:30px;padding:16px 18px;border:1px solid var(--line);border-radius:10px;font-size:14px;color:#d9ccb6;display:flex;gap:12px;align-items:center}
+.efectivo b{font-family:'Instrument Serif',serif;font-weight:400;font-size:34px;line-height:1;color:var(--txt)}
+.mas{margin-top:18px;color:var(--mut);font-size:13.8px}
+
+footer{border-top:1px solid var(--line);margin-top:20px;padding:34px 20px calc(40px + env(safe-area-inset-bottom));text-align:center}
+footer h2{font-size:34px;margin-bottom:6px}
+footer p{color:var(--mut);font-size:14px}
+.btn{display:inline-block;margin-top:18px;background:var(--txt);color:var(--bg);text-decoration:none;font-weight:700;font-size:15px;padding:14px 26px;border-radius:999px}
+.datos{display:flex;justify-content:center;gap:18px;margin-top:22px;font-size:13.5px;color:var(--mut)}
+.datos a{text-decoration:none;border-bottom:1px solid var(--line)}
+:focus-visible{outline:2px solid #e4cfae;outline-offset:3px}
+@media (min-width:900px){.portada{min-height:80vh;padding:0 8vw 50px}.marca{left:8vw;right:8vw}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="portada">
+  <img src="plato.jpg" alt="Tapeos de Epicúreos servidos en la mesa">
+  <div class="marca"><b>Epicúreos</b><span>Lennox 2308 · Funes</span></div>
+  <p class="saludo" id="saludo">Buenas noches.</p>
+  <h1>Merecedores<br>del placer.</h1>
+  <p class="sub">Tapeos para compartir, pastas caseras, coctelería y vinos argentinos.</p>
+</header>
+
+<div class="barra">
+  <div class="modo" role="group" aria-label="Elegí la carta">
+    <button type="button" data-v="comer" aria-pressed="true">Para comer</button>
+    <button type="button" data-v="tomar" aria-pressed="false">Para tomar</button>
+  </div>
+  <nav class="indice" id="indice" aria-label="Secciones"></nav>
+</div>
+
+<main>
+  <div class="vista" id="comer"></div>
+  <div class="vista" id="tomar" hidden></div>
+  <div class="efectivo"><b>10%</b><span>de descuento pagando en efectivo, en toda la carta.</span></div>
+</main>
+
+<footer>
+  <h2>¿Venís esta noche?</h2>
+  <p>Reservá tu mesa por WhatsApp y te confirmamos.</p>
+  <a class="btn" id="reservar" href="#">Reservar mesa</a>
+  <div class="datos">
+    <a href="https://www.google.com/maps/place/Epicureos/@-32.9300626,-60.8205316,17z" target="_blank" rel="noopener">Lennox 2308, Funes</a>
+    <a href="https://www.instagram.com/epicureos.funes/" target="_blank" rel="noopener">@epicureos.funes</a>
+  </div>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const WA='5493413286880';
+const CARTA={
+comer:[
+ {id:'tapeos',t:'Tapeos',n:'Para compartir al centro de la mesa.',sub:[
+  {s:'Bruschettas de pan de masa madre',i:[
+   ['Jamón crudo','Pincelada de aceite de ajo, tomate rallado, oliva y albahaca.',18000],
+   ['Peras asadas','Con especias, camembert, miel y pistacho.',16000],
+   ['Salmón ahumado','Queso crema y ciboulette, ralladura de limón.',20000]]},
+  {s:'Croquetas',i:[
+   ['De jamón crudo y provolone','Con bechamel, sobre mousse de palta y coronadas de alioli.',16000],
+   ['De brócoli y parmesano','Con alioli de limón.',16000]]},
+  {s:'Del mar y de la casa',i:[
+   ['Langostinos madrileños','Marinados en limón, oliva y pimienta, con alioli, tomates cherry, palta y cebolla encurtida.',22000],
+   ['Langostinos rebozados en panko','Dips de alioli y sweet chilli artesanal.',22000],
+   ['Rabas rebozadas en panko','Dip de alioli y salsa tártara.',20000],
+   ['Mejillones en aceite y hierbas','',16000],
+   ['Papas bravas','Cubos de papa en doble cocción, salsa brava de tomate y chile, alioli y ciboulette.',15000],
+   ['Provoleta al horno','Mermelada de tomate, rúcula y reducción balsámica.',18000],
+   ['Mollejas crocantes','Mousse de palta y criolla de mango.',22000],
+   ['Tortilla de papas y chorizo colorado','',16000],
+   ['Tortilla de remolacha','Queso azul, cebolla caramelizada y pistachos.',17000],
+   ['Selección de quesos','Brie, gruyère y parmesano marinado en hierbas, con chutney de frutas.',12000],
+   ['Mini burrata','Jamón crudo, cherry, oliva y tostaditas de masa madre.',14000]]}]},
+ {id:'empanadas',t:'Empanadas',i:[
+   ['De carne cortada a cuchillo','Dip de criolla y gajos de limón.',4800],
+   ['De hongos, brócoli y parmesano','Dip de alioli de limón.',4800],
+   ['De salmón rosado','Dip de criolla y gajos de limón.',7000]]},
+ {id:'ensaladas',t:'Ensaladas',i:[
+   ['De verano','Hojas verdes, duraznos grillados, jamón crudo, burratina, almendras garrapiñadas, albahaca y vinagreta balsámica.',32000],
+   ['Caesar','Lechuga, pollo grillado, lardón de panceta, croutons, parmesano y aderezo caesar.',28000]]},
+ {id:'principales',t:'Principales',foto:'mesa.jpg',i:[
+   ['Ojo de bife de novillo Angus','Certificado. Reducción de oporto y fondo oscuro de huesos, esferas de papa boom.',38000],
+   ['Lomo de ternera','Salsa bordelesa, pavé de papas frito, champiñones salteados con hierbas y gremolata.',38000],
+   ['Salmón rosado','Salsa bearnesa, papines, brócoli y tomates cherry en horno de barro.',36000],
+   ['Pulpo español grillado','Papas horneadas con oliva y pimentón ahumado, salsa criolla.',65000],
+   ['Ribs de cerdo ahumadas','Barbacoa artesanal, coleslaw y aros de cebolla en panko.',34000],
+   ['Milanesa de ternera','Con papas fritas o puré.',28000],
+   ['Milanesa napolitana','Con papas fritas o puré.',30000]]},
+ {id:'risottos',t:'Risottos',i:[
+   ['De langostinos','Con limón y menta.',28000],
+   ['De remolacha','Queso azul y pistachos.',25000]]},
+ {id:'pastas',t:'Pastas',n:'De elaboración propia.',i:[
+   ['Canelones de espinaca y ricota','Con salsa bolognesa.',27000],
+   ['Sorrentinos de cordero','Bechamel de brócoli, gratinados al horno.',34000],
+   ['Ñoquis de zapallo cabutia','Stracciatella, pesto de albahaca y cherry confitados.',28000],
+   ['Fasolettos de masa verde','Rellenos de pollo escalfado y verdeo, salsa de champiñones.',26000],
+   ['Sorrentinos de salmón rosado','Masa de tinta de calamar, salsa crema de camarones.',38000],
+   ['Sorrentinos de calabaza y quesos','Masa de remolacha, salsa crema ligeramente cítrica.',27000],
+   ['Tagliatelles caseros','Salsa a elección: crema, tomate, mixta o champiñones.',24000]]},
+ {id:'sintacc',t:'Sin TACC',i:[
+   ['Suprema napolitana','Con papas fritas.',25000],
+   ['Canelones de verdura y carne','Con salsa de tomate.',25000],
+   ['Canelones de verdura','Con salsa de tomate.',25000],
+   ['Chop suey','',25000]]},
+ {id:'chicos',t:'Para los chicos',i:[
+   ['Nuggets de pechuga','De elaboración propia, en panko. Con fideos con manteca, mac and cheese o puré.',20000],
+   ['Bife de lomo con puré','',22000]]},
+ {id:'postres',t:'Postres',i:[
+   ['Flan de coco','Con dulce de leche.',10000],
+   ['Cheesecake de frutos rojos','',11000],
+   ['Crumble de manzana y pera','Con helado de crema americana.',13000],
+   ['Peras al malbec','Con crema diplomata.',9000],
+   ['Queso y dulce','Queso semiduro, dulce de batata y cascaritas de naranja confitadas.',8500]]}
+],
+tomar:[
+ {id:'clasicos',t:'Coctelería clásica',foto:'vino.jpg',i:[
+   ['Negroni','Carpano rosso, Campari y Beefeater.',11000],
+   ['Negroni perfetto','Tanqueray, Antica Formula y Campari.',11000],
+   ['Old fashioned','Wild Turkey, angostura y perfume de naranja.',11000],
+   ['Aperol spritz','Aperol, Cinzano Pro Spritz y soda.',9500],
+   ['Margarita','Tequila, licor de naranja y lima, borde de sal.',9500],
+   ['Mojito','Bacardí Carta Blanca, menta, lima y soda.',9500],
+   ['Cosmopolitan','Absolut Citron, licor de naranja, lima y arándano.',9500],
+   ['Pisco sour','Pisco Capel, lima, almíbar y clara.',9500],
+   ['Penicilina','Famous Grouse, miel, jengibre y limón.',10000],
+   ['Basil smash','Gin, limón, almíbar y albahaca.',9000],
+   ['Espresso Borghetti','Licor de café, espresso y vodka.',11000],
+   ['Michelada','Cerveza Sol, tomate, limón y borde de tajín.',6900]]},
+ {id:'gintonic',t:'Gin tonic',sub:[
+  {s:'Nacionales',i:[
+   ['Heráclito 40','Limón, enebro y canela.',6300],
+   ['Heráclito Macedonio','Naranja, enebro y coriandro.',6300],
+   ['Apóstoles','Pomelo, cardamomo y enebro.',6300],
+   ['Heredero','Mandarina, enebro y romero.',6300],
+   ['Restinga London Dry','Pomelo y enebro.',6300],
+   ['La Salvaje del Litoral','Limón, enebro y romero.',6100],
+   ['La Salvaje Hibiscus','Flores de hibiscus y pimienta rosa.',6100]]},
+  {s:'Importados',i:[
+   ['Beefeater','',10000],['Tanqueray','',10000],['Tanqueray Sevilla','Naranja y cardamomo.',11000],
+   ['Botanist','',12000],['Bombay','',12000],['Monkey 47','',12000]]}]},
+ {id:'vinos',t:'Vinos',n:'Una parte de la cava. Pedí la carta completa en la mesa.',sub:[
+  {s:'Rutini Colección',i:[
+   ['Pinot Noir 2020','',58000],['Malbec 2019','',54000],['Cabernet Franc 2019','',48000],
+   ['Merlot 2018','',44000],['Chardonnay 2020','',38000],['Sauvignon Blanc 2022','',36000]]},
+  {s:'Catena Zapata',i:[
+   ['Angélica Zapata Malbec Alta 2019','',65000],['Angélica Zapata Merlot Alta 2019','',65000],
+   ['Saint Felicien Malbec 2021','',32000],['Saint Felicien Cabernet Franc 2021','',32000],
+   ['Saint Felicien Pinot Noir 2019','',32000],['Saint Felicien Chardonnay 2021','',32000]]},
+  {s:'Para empezar',i:[
+   ['Trumpeter Malbec','',25000],['Trumpeter Cabernet Sauvignon','',25000],['Trumpeter Chardonnay','',25000],
+   ['Las Celias Reserva Malbec','',20000]]}]},
+ {id:'whisky',t:'Whisky',i:[
+   ['Johnnie Walker Black Label','',9000],['Chivas Regal 12 años','',9500],['Glenfiddich 12 años','',16000],
+   ['The Glenlivet 12 años','',18000],['Glenmorangie 10 años','',22000],['Johnnie Walker Blue Label','',45000]]},
+ {id:'cafe',t:'Cafetería',i:[
+   ['Espresso','',3500],['Doppio','',4000],['Ristretto','',3500],['Cortado','',3500],
+   ['Café con leche','Caliente o frío.',4500],['Té','Frío o caliente.',3000],
+   ['Té en hebras','Negro con fresa y jengibre, con lemongrass y limón, con miel y naranja, o con canela y clavo.',3300]]}
+]};
+
+const fmt=n=>'$'+n.toLocaleString('es-AR');
+const it=([a,b,c])=>`<div class="it"><h3>${a}</h3><span class="p">${fmt(c)}</span>${b?`<p>${b}</p>`:''}</div>`;
+for(const v of ['comer','tomar']){
+  $('#'+v).innerHTML=CARTA[v].map(s=>`
+    ${s.foto?`<div class="foto"><img src="${s.foto}" alt="" loading="lazy"></div>`:''}
+    <section id="${s.id}"><h2>${s.t}</h2>${s.n?`<p class="nota">${s.n}</p>`:''}
+    ${(s.sub||[{i:s.i}]).map(g=>(g.s?`<h4 class="sub3">${g.s}</h4>`:'')+g.i.map(it).join('')).join('')}
+    </section>`).join('');
+}
+let modo='comer';
+function indice(){
+  $('#indice').innerHTML=CARTA[modo].map(s=>`<a href="#${s.id}" data-id="${s.id}">${s.t}</a>`).join('');
+  obs.disconnect(); document.querySelectorAll('#'+modo+' section').forEach(s=>obs.observe(s));
+}
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('#indice a').forEach(a=>{const on=a.dataset.id===e.target.id;a.classList.toggle('on',on);if(on)a.scrollIntoView({inline:'center',block:'nearest'})})}})},{rootMargin:'-120px 0px -65% 0px'});
+document.querySelectorAll('.modo button').forEach(b=>b.onclick=()=>{
+  modo=b.dataset.v;
+  document.querySelectorAll('.modo button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('#comer').hidden=modo!=='comer'; $('#tomar').hidden=modo!=='tomar';
+  indice(); const top=$('.barra').offsetTop; if(scrollY>top) scrollTo({top});
+});
+indice();
+
+const h=new Date().getHours();
+$('#saludo').textContent=h<12?'Buen día.':h<20?'Buenas tardes.':'Buenas noches.';
+$('#reservar').href='https://api.whatsapp.com/send?phone='+WA+'&text='+encodeURIComponent('Hola Epicúreos! Quiero reservar una mesa.\nNombre: \nPersonas: \nDía y hora: ');
+</script>
+</body>
+</html>

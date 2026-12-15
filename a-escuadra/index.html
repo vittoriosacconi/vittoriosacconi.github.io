@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Escuadra Herrería · Funes</title>
+<meta name="description" content="Herrería en Funes: portones, rejas, escaleras, barandas, pérgolas y muebles de hierro a medida. Pedí tu presupuesto por WhatsApp.">
+<meta property="og:title" content="A Escuadra Herrería · Funes">
+<meta property="og:description" content="Portones, rejas, escaleras, pérgolas y muebles de hierro a medida.">
+<meta property="og:image" content="https://vittoriosacconi.github.io/a-escuadra/porton-sol.jpg">
+<meta name="theme-color" content="#1c1c1a">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--hierro:#1c1c1a;--chapa:#2a2a27;--linea:#3b3b37;--papel:#ecebe6;--gris:#a9a79f;--minio:#b8402a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--papel);color:var(--hierro);font:400 16px/1.55 'IBM Plex Sans',sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.cont{max-width:1120px;margin:0 auto;padding:0 20px}
+.cond{font-family:'IBM Plex Sans Condensed',sans-serif;font-weight:700;letter-spacing:-.01em}
+
+header.top{background:var(--hierro);color:var(--papel)}
+header.top .cont{display:flex;justify-content:space-between;align-items:center;height:62px}
+.nombre{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nombre svg{width:26px;height:26px}
+.nombre b{font-family:'IBM Plex Sans Condensed',sans-serif;font-size:20px;letter-spacing:.02em}
+.nombre span{font-size:12px;color:var(--gris);letter-spacing:.08em}
+.btn{display:inline-block;background:var(--minio);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 18px;border-radius:4px}
+header.top .btn{padding:8px 13px;font-size:14px}
+
+.hero{background:var(--hierro);color:var(--papel);padding:26px 0 0}
+.hero .cont{display:grid;gap:28px}
+.hero h1{font-size:clamp(46px,13vw,96px);line-height:.92}
+.hero p{font-size:18px;color:#cfcdc6;max-width:30em;margin-top:14px}
+.hero .meta{display:flex;gap:18px;margin-top:18px;font-size:14px;color:var(--gris);flex-wrap:wrap}
+.hero .meta b{color:var(--papel)}
+.hero .acc{margin-top:24px}
+/* la foto enmarcada con una escuadra: la marca de la página */
+.marco{position:relative;padding:0 0 0 18px}
+.marco img{width:100%;aspect-ratio:4/4.6;object-fit:cover}
+.marco:before{content:"";position:absolute;left:0;top:0;bottom:-18px;width:8px;background:var(--minio)}
+.marco:after{content:"";position:absolute;left:0;right:0;bottom:-18px;height:8px;background:var(--minio)}
+.marco .reglas{position:absolute;left:8px;top:0;bottom:0;width:8px;background:repeating-linear-gradient(180deg,var(--minio) 0 2px,transparent 2px 14px)}
+.marco figcaption{position:absolute;right:10px;top:10px;background:rgba(28,28,26,.85);font-size:13px;padding:4px 9px}
+.hero .pie{height:60px}
+@media(min-width:900px){.hero{padding-top:60px}.hero .cont{grid-template-columns:1fr 1fr;align-items:center}.marco img{aspect-ratio:4/4.3}}
+
+section{padding:64px 0}
+h2{font-size:clamp(34px,8vw,56px);line-height:.98}
+.intro{color:#5d5c56;max-width:34em;margin-top:10px;font-size:17px}
+
+.filtros{display:flex;gap:8px;overflow-x:auto;margin:28px -20px 0;padding:0 20px 4px;scrollbar-width:none}
+.filtros::-webkit-scrollbar{display:none}
+.filtros button{flex:none;font:600 14px 'IBM Plex Sans',sans-serif;background:none;color:var(--hierro);border:1.5px solid #c9c7bf;border-radius:4px;padding:8px 13px;cursor:pointer}
+.filtros button[aria-pressed=true]{background:var(--hierro);color:var(--papel);border-color:var(--hierro)}
+.galeria{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.galeria figure{position:relative}
+.galeria img{width:100%;aspect-ratio:1;object-fit:cover;background:#d9d7d0}
+.galeria figcaption{font-size:13.5px;color:#5d5c56;margin-top:6px;line-height:1.35}
+.galeria figure[hidden]{display:none}
+@media(min-width:800px){.galeria{grid-template-columns:repeat(4,1fr);gap:14px}}
+
+.presu{background:var(--chapa);color:var(--papel)}
+.presu .intro{color:#cfcdc6}
+.form{display:grid;gap:22px;max-width:720px;margin-top:30px}
+.paso h3{font-size:15px;font-weight:600;color:var(--gris);margin-bottom:10px}
+.opciones{display:flex;flex-wrap:wrap;gap:8px}
+.opciones button{font:600 15px 'IBM Plex Sans',sans-serif;color:var(--papel);background:none;border:1.5px solid var(--linea);border-radius:4px;padding:9px 14px;cursor:pointer}
+.opciones button[aria-pressed=true]{background:var(--papel);color:var(--hierro);border-color:var(--papel)}
+.medidas{display:flex;gap:12px}
+.medidas label{flex:1;font-size:14px;color:var(--gris)}
+.medidas input,.form textarea{display:block;width:100%;margin-top:6px;font:500 17px 'IBM Plex Sans',sans-serif;color:var(--papel);background:var(--hierro);border:1.5px solid var(--linea);border-radius:4px;padding:12px}
+.form textarea{min-height:84px;font-size:16px;resize:vertical}
+.msg{border-left:4px solid var(--minio);background:var(--hierro);padding:14px 16px;font-size:15px;color:#cfcdc6;white-space:pre-line}
+.form .btn{justify-self:start;font-size:16px;padding:14px 22px}
+
+.datos .cont{display:grid;gap:22px}
+.dato{border-top:2px solid var(--hierro);padding-top:12px}
+.dato span{display:block;font-size:13px;color:#6f6e67}
+.dato a{font-family:'IBM Plex Sans Condensed',sans-serif;font-weight:700;font-size:22px;text-decoration:none}
+@media(min-width:800px){.datos .cont{grid-template-columns:1.3fr 1fr 1fr 1fr;align-items:end}}
+footer{background:var(--hierro);color:var(--gris);font-size:13px;padding:22px 0 calc(22px + env(safe-area-inset-bottom))}
+:focus-visible{outline:3px solid var(--minio);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="cont">
+  <a class="nombre" href="#">
+    <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 2h5v16h16v5H3z" fill="#b8402a"/></svg>
+    <span><b>A ESCUADRA</b><br>HERRERÍA · FUNES</span>
+  </a>
+  <a class="btn" href="#presupuesto">Presupuesto</a>
+</div></header>
+
+<div class="hero">
+  <div class="cont">
+    <div>
+      <h1 class="cond">Hierro hecho a medida, y a escuadra.</h1>
+      <p>Portones, rejas, escaleras, barandas, pérgolas y muebles. Todo tipo de trabajos de herrería y soldadura en Funes.</p>
+      <div class="meta"><span><b>5,0 ★</b> en Google · 22 opiniones</span><span>Palo Blanco 2213, Funes</span></div>
+      <div class="acc"><a class="btn" href="#presupuesto">Pedir presupuesto</a></div>
+    </div>
+    <figure class="marco"><span class="reglas" aria-hidden="true"></span><img src="porton-sol.jpg" alt="Portón de hierro y madera con un diseño de rayos de sol"><figcaption>Portón con diseño de sol</figcaption></figure>
+  </div>
+  <div class="pie"></div>
+</div>
+
+<section id="trabajos"><div class="cont">
+  <h2 class="cond">Trabajos</h2>
+  <p class="intro">Algunos de los trabajos que hicimos para casas y negocios de la zona.</p>
+  <div class="filtros" id="filtros" role="group" aria-label="Filtrar trabajos"></div>
+  <div class="galeria" id="galeria"></div>
+</div></section>
+
+<section class="presu" id="presupuesto"><div class="cont">
+  <h2 class="cond">Pedí tu presupuesto</h2>
+  <p class="intro">Contanos qué querés hacer y las medidas aproximadas. Te respondemos por WhatsApp; si tenés fotos o un dibujo, mandalos en el mismo chat.</p>
+  <div class="form">
+    <div class="paso"><h3>1. ¿Qué necesitás?</h3><div class="opciones" id="tipo"></div></div>
+    <div class="paso"><h3>2. Medidas aproximadas</h3>
+      <div class="medidas"><label>Ancho (m)<input id="ancho" inputmode="decimal" placeholder="Ej: 3"></label><label>Alto (m)<input id="alto" inputmode="decimal" placeholder="Ej: 1,8"></label></div>
+    </div>
+    <div class="paso"><h3>3. ¿Lo necesitás colocado?</h3><div class="opciones" id="coloc"></div></div>
+    <div class="paso"><h3>4. ¿Algo más?</h3><textarea id="nota" placeholder="Ej: portón corredizo para la entrada del auto, en negro"></textarea></div>
+    <div class="msg" id="msg" aria-live="polite"></div>
+    <a class="btn" id="enviar" href="#">Mandar por WhatsApp</a>
+  </div>
+</div></section>
+
+<section class="datos"><div class="cont">
+  <h2 class="cond">Taller en Funes</h2>
+  <div class="dato"><span>Dirección</span><a href="https://www.google.com/maps/search/?api=1&query=A+Escuadra+Herreria+Palo+Blanco+2213+Funes" target="_blank" rel="noopener">Palo Blanco 2213</a></div>
+  <div class="dato"><span>Teléfono y WhatsApp</span><a id="wa2" href="#">3549 52-8277</a></div>
+  <div class="dato"><span>Instagram</span><a href="https://www.instagram.com/a_escuadra_herreria/" target="_blank" rel="noopener">@a_escuadra_herreria</a></div>
+</div></section>
+
+<footer><div class="cont">A Escuadra Herrería · Funes, Santa Fe</div></footer>
+
+<script>
+const WA='5493549528277';
+const $=s=>document.querySelector(s);
+const CATS={portones:'Portones',rejas:'Rejas y cercos',escaleras:'Escaleras y barandas',pergolas:'Pérgolas',muebles:'Muebles',puertas:'Puertas y frentes'};
+const FOTOS=[
+ ['porton-sol','portones','Portón de hierro y madera con diseño de sol'],
+ ['baranda-escalera','escaleras','Baranda de diseño en caño estructural'],
+ ['pergola','pergolas','Pérgola para el jardín'],
+ ['porton-listones','portones','Portón de listones horizontales'],
+ ['rejas-ventanas','rejas','Rejas para puertas ventana'],
+ ['mesa-x','muebles','Mesa estilo industrial con patas en X'],
+ ['escalera-exterior','escaleras','Escalera exterior con baranda'],
+ ['porton-corredizo','portones','Portón corredizo con malla'],
+ ['puerta-doble','puertas','Puerta doble de chapa'],
+ ['sillones','muebles','Sillones de exterior'],
+ ['cerco','rejas','Cerco de hierro sobre muro'],
+ ['porton-negro','portones','Portón ciego en negro'],
+ ['barandas-casa','escaleras','Barandas de balcones'],
+ ['reja-ventana','rejas','Reja para ventana'],
+ ['carro','muebles','Carro de parrilla con ruedas'],
+ ['parrilla','puertas','Puertas de chapa para bajo parrilla'],
+ ['reja-cortina','rejas','Reja con cortina de chapa'],
+ ['banco','muebles','Banco de hierro y madera'],
+ ['puerta-reja','puertas','Puerta reja con metal desplegado'],
+ ['placard-chapa','puertas','Frente de placard en chapa']];
+$('#galeria').innerHTML=FOTOS.map(([f,c,t])=>`<figure data-c="${c}"><img src="${f}.jpg" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`).join('');
+$('#filtros').innerHTML=`<button type="button" aria-pressed="true" data-c="">Todo</button>`+Object.entries(CATS).map(([k,v])=>`<button type="button" aria-pressed="false" data-c="${k}">${v}</button>`).join('');
+document.querySelectorAll('#filtros button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#filtros button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('#galeria figure').forEach(f=>f.hidden=!!b.dataset.c&&f.dataset.c!==b.dataset.c);
+});
+
+let tipo=null,coloc=null;
+$('#tipo').innerHTML=['Portón','Reja','Escalera o baranda','Pérgola','Mueble','Puerta','Otro trabajo'].map(t=>`<button type="button" aria-pressed="false">${t}</button>`).join('');
+$('#coloc').innerHTML=['Sí, colocado','No, solo fabricado','No sé todavía'].map(t=>`<button type="button" aria-pressed="false">${t}</button>`).join('');
+function grupo(id,set){document.querySelectorAll(id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll(id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));set(b.textContent);armar()})}
+grupo('#tipo',v=>tipo=v); grupo('#coloc',v=>coloc=v);
+['#ancho','#alto','#nota'].forEach(s=>$(s).oninput=armar);
+function armar(){
+  const a=$('#ancho').value.trim(),h=$('#alto').value.trim(),n=$('#nota').value.trim();
+  let t='Hola! Quería pedir un presupuesto.';
+  if(tipo)t+=`\nTrabajo: ${tipo}`;
+  if(a||h)t+=`\nMedidas: ${a||'?'} m de ancho × ${h||'?'} m de alto`;
+  if(coloc)t+=`\nColocación: ${coloc}`;
+  if(n)t+=`\n${n}`;
+  $('#msg').textContent=t;
+  $('#enviar').href='https://api.whatsapp.com/send?phone='+WA+'&text='+encodeURIComponent(t);
+}
+armar();
+$('#wa2').href='https://api.whatsapp.com/send?phone='+WA+'&text='+encodeURIComponent('Hola! Les escribo desde la página.');
+</script>
+</body>
+</html>
