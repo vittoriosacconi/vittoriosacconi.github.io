@@ -447,7 +447,7 @@ const AR='<svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/>
 
 const CATS=[{id:'sillones',n:'Sillones y sofás'},{id:'butacas',n:'Butacas'},{id:'sillas',n:'Sillas y banquetas'},{id:'muebles',n:'Muebles'}];
 const P=[
- {id:'luisxv',c:'sillones',n:'Sillón colonial inglés',d:'',ims:['luis-xv','luis-xv-antes'],tg:'Hecho en el taller',f:['Realizado en madera maciza','Lustres a pedido','Tapizados con telas a elección']},
+ {id:'luisxv',ne:1,c:'sillones',n:'Sillón colonial inglés',d:'',ims:['luis-xv','luis-xv-antes'],tg:'Hecho en el taller',f:['Realizado en madera maciza','Lustres a pedido','Tapizados con telas a elección']},
  {id:'sofacama',c:'sillones',n:'Sofá cama',d:'',ims:['sofa-cama'],tg:'Nuevo',f:['Sofá cama: medidas 1,90 x 1,80','Tela y color a elección']},
  {id:'patchwork',c:'sillones',n:'Sillones patchwork',d:'Cada uno es único: lo armamos combinando retazos de distintas telas. A pedido.',ims:['patchwork-tonos-frios','patchwork-giratorio'],tg:'Nuevo',f:['A medida','Distintas telas','Distintos modelos']},
  {id:'sofas',c:'sillones',n:'Sofás capitoné y nórdico',d:'Dos modelos de sofá: capitoné de líneas rectas y nórdico de brazos curvos con patas de madera. En 2, 3 cuerpos o a medida.',ims:['sofa-capitone','sofa-nordico'],filas:1,f:['2, 3 cuerpos o a medida','Pana antimancha y otras telas','Fabricación propia']},
@@ -539,7 +539,7 @@ $$('#mlinks a').forEach(a=>a.addEventListener('click',closeAll));
 function openP(id){const p=byId[id];if(!p)return;
  $('#pmb').innerHTML=`<button class="ib x" data-pclose aria-label="Cerrar"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
  <div>${p.ims.length>1?`<div class="todas${p.ims.length===3?' tres':''}">${p.ims.map((m,n)=>`<img src="${I(m)}" alt="${p.n}, foto ${n+1}">`).join('')}</div>`:`<div class="main" id="pmMain"><img id="pmImg" src="${I(p.ims[0])}"${F(p.ims[0])} alt="${p.n}"></div>`}</div>
- <div class="info"><span class="eb">${catN[p.c]}</span><h3>${p.n}</h3>${p.d?`<p>${p.d}</p>`:''}<ul>${p.f.map(f=>`<li>${CK}${f}</li>`).join('')}</ul>
+ <div class="info">${p.ne?'':`<span class="eb">${catN[p.c]}</span>`}<h3>${p.n}</h3>${p.d?`<p>${p.d}</p>`:''}<ul>${p.f.map(f=>`<li>${CK}${f}</li>`).join('')}</ul>
  <div class="pr">Consultá precio y demora por WhatsApp</div>
  <div class="ac"><a class="btn t" href="${wa('Hola! Vi en la página el producto "'+p.n+'" y quiero consultar precio y demora.')}" target="_blank" rel="noopener">Consultar por WhatsApp</a><button class="btn o" data-add="${p.id}">${inCart(p.id)?'Quitar de mi consulta':'Sumar a mi consulta'}</button><a class="lnk" href="experiencia.html" style="justify-self:start;margin-top:6px">Armar uno a medida ${AR}</a></div></div>`;
  $('#pm').classList.add('open');document.body.style.overflow='hidden';
