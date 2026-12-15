@@ -168,7 +168,7 @@ textarea{width:100%;min-height:64px;margin-top:14px;border-radius:14px;border:1p
   <div class="v" data-v="mueble"><div class="card tall"><img id="mImg" alt=""><span class="lbl" id="mLbl"></span><div class="spec" id="mSpec"></div></div></div>
   <div class="v" data-v="resto"><div class="card tall cmp" id="cmp"><img src="img/luis-xv-antes.jpg" alt="Estructura antes del tapizado"><img class="af" id="cmpA" src="img/luis-xv.jpg" alt="Sillón terminado"><div class="ln" id="cmpL"><i>⇆</i></div><span class="tg l">Antes</span><span class="tg r">Después</span><input type="range" min="0" max="100" value="50" id="cmpR" aria-label="Deslizá para comparar"></div></div>
   <div class="v" data-v="medida"><div class="card tall"><img id="kImg" alt=""><span class="lbl" id="kLbl"></span></div></div>
-  <div class="v" data-v="evento"><div class="card tall"><img src="img/orejeros-2.jpg" alt="Par de sillones Berger rojos"><span class="lbl">Sillones Berger para tu evento</span><div class="spec" id="eSpec"></div></div></div>
+  <div class="v" data-v="evento"><div class="card tall"><img src="img/living-evento-1.jpg" alt="Living blanco armado en un jardín para un evento"><span class="lbl">Living para tu evento</span><div class="spec" id="eSpec"></div></div></div>
   <div class="v" data-v="consulta"><div class="sum"><h3>Tu consulta</h3><p style="font-size:13.5px">Tocá cada ítem para sumarlo o sacarlo.</p><div id="sumList"></div></div></div>
 </div>
 
@@ -219,8 +219,7 @@ textarea{width:100%;min-height:64px;margin-top:14px;border-radius:14px;border:1p
   </div></section>
 
   <section class="ch" data-v="medida" data-name="A medida" data-k="medida"><div class="panel">
-    <div class="tag">05 · Piezas a medida</div>
-    <h2>Hecho en el taller, <em>a tu medida.</em></h2>
+    <h2>Banquetas hechas <em>a tu medida.</em></h2>
     <p>Banquetas, mesas y muebles de madera maciza con las medidas de tu espacio. Mirá la misma banqueta en crudo y terminada.</p>
     <div class="grp"><small>Mirá la terminación</small><div class="acts" id="gKT"></div></div>
     <div class="grp"><small>¿Qué necesitás?</small><div class="acts" id="gKP"></div></div>
@@ -229,8 +228,8 @@ textarea{width:100%;min-height:64px;margin-top:14px;border-radius:14px;border:1p
 
   <section class="ch" data-v="evento" data-name="Eventos" data-k="evento"><div class="panel">
     <div class="tag">06 · Alquiler de livings</div>
-    <h2>Un living <em>para tu evento.</em></h2>
-    <p>Sillones y livings para armar un espacio lindo en casamientos, cumpleaños, eventos de empresa o producciones de fotos.</p>
+    <h2>Livings <em>para tu evento!</em></h2>
+    <p>Sillones con/sin apoyabrazos · Mesas · Banquetas simples · Banquetas dobles</p>
     <div class="grp"><small>Tipo de evento</small><div class="acts" id="gET"></div></div>
     <div class="grp"><small>Fecha</small><input type="date" id="eDate"></div>
     <button class="incl" data-incl="evento"><i>✓</i>Sumar a mi consulta</button>
@@ -310,7 +309,7 @@ function items(){const s=st.sillon,b=st.butaca,m=st.mueble,k=st.medida,ev=st.eve
   {k:'mueble',img:MP[m.p].t[m.t][1],t:MP[m.p].n,d:`${MP[m.p].t[m.t][0]}${MP[m.p].q?' · '+(m.q?'un par':'una'):''}`},
   {k:'resto',img:'luis-xv-antes',t:'Restauración',d:`${RQ[st.resto.q]} · les mando fotos`},
   {k:'medida',img:'banquetas',t:'Pieza a medida',d:`${KP[k.p]} · les paso las medidas`},
-  {k:'evento',img:'orejeros-2',t:'Alquiler para evento',d:`${ET[ev.t]}${ev.d?' · '+fdate(ev.d):''}`}
+  {k:'evento',img:'living-evento-1',t:'Alquiler para evento',d:`${ET[ev.t]}${ev.d?' · '+fdate(ev.d):''}`}
  ]}
 
 function sync(){

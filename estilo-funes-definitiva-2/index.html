@@ -334,8 +334,8 @@ footer .bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;b
 
 <section class="sec"><div class="wrap feat">
   <figure class="big rv" data-open="sommier">
-    <div class="ph"><img src="img/sommier-azul.jpg" alt="Sommier y respaldo de cama capitoné en azul"></div>
-    <figcaption class="cap"><span><b>Sommier y respaldo de cama</b> · capitoné en azul</span><span>Ver detalles →</span></figcaption>
+    <div class="ph"><img src="img/sommier-azul.jpg" alt="Cama completa capitoné en azul"></div>
+    <figcaption class="cap"><span><b>Cama completa</b> · capitoné en azul</span><span>Ver detalles →</span></figcaption>
   </figure>
   <div class="rv">
     <h2>No es solo armar piezas, es dar forma a un espacio donde vas a <em>descansar todos los días.</em></h2>
@@ -352,8 +352,7 @@ footer .bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;b
 
 <section class="sec arma" id="armar"><div class="wrap">
   <div class="rv">
-    <span class="eb">Experiencia interactiva</span>
-    <h2>Armá tu sillón <em>o tu mueble.</em></h2>
+    <h2>Armá tu sillón<em>/mueble.</em></h2>
     <p>Elegí el modelo, el tamaño, la tela y el color. Mirá cómo queda una restauración, sumá una butaca o un mueble de estilo, y mandanos la consulta ya armada por WhatsApp.</p>
     <a class="btn" href="experiencia.html">Probar la experiencia <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
@@ -461,8 +460,8 @@ const P=[
  {id:'bsimples',ne:1,c:'sillas',n:'Banquetas simples',d:'Tapizadas en pana fucsia y en lino estampado.',ims:['puff-cubo','puff-redondo'],f:['Redondas o cuadradas','Tela a elección','Tamaño a pedido']},
  {id:'mesitas',ne:1,c:'muebles',n:'Mesitas de luz de estilo',d:'Mesitas Reina Ana: dos cajones, natural y laqueadas, con herrajes.',ims:['mesitas-blanco','mesitas-natural','mesitas-gris'],tg:'3 terminaciones',f:['Laqueados, lustres, patinas','Dos cajones','Por unidad o en par']},
  {id:'ratonas',ne:1,c:'muebles',n:'Mesas ratonas',d:'Varios modelos: madera de fresno con vidrio, o madera de pinotea.',ims:['mesa-ratona-vidrio','mesa-pino'],f:['Distintos tonos en madera','Medidas a elección','Consultá por más modelos']},
- {id:'consola',c:'muebles',n:'Consolas de estilo',d:'Patas curvas y detalles tallados, laqueadas en blanco o en negro.',ims:['consola','consola-negra'],f:['Laqueado blanco, negro u otro color','Detalles tallados','Medidas a consultar']},
- {id:'sommier',c:'muebles',n:'Sommier y respaldo de cama',d:'Respaldo capitoné con terminación de tachas y sommier tapizado al tono, en la tela que elijas.',ims:['sommier-azul'],tg:'Nuevo',f:['Capitoné con tachas','Tela y color a elección','A medida']}
+ {id:'consola',ne:1,c:'muebles',n:'Dressoire con/sin cajones',d:'Estilo Reina Ana. Laqueados: blanco y negro.',ims:['consola','consola-negra'],f:['Distintos tonos en madera','A medida']},
+ {id:'sommier',ne:1,c:'muebles',n:'Cama completa',d:'Respaldo con capitoné y tachas plateadas. Cama completa con cabecero y piecero con capitoné.',ims:['sommier-azul'],tg:'Nuevo',f:['Capitoné, tachas a elección','Telas a elección','Distintas medidas']}
 ];
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const catN=Object.fromEntries(CATS.map(c=>[c.id,c.n]));
