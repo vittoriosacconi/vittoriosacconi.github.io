@@ -230,7 +230,7 @@ function indice(){
   $('#indice').innerHTML=CARTA[modo].map(s=>`<a href="#${s.id}" data-id="${s.id}">${s.t}</a>`).join('');
   obs.disconnect(); document.querySelectorAll('#'+modo+' section').forEach(s=>obs.observe(s));
 }
-const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('#indice a').forEach(a=>{const on=a.dataset.id===e.target.id;a.classList.toggle('on',on);if(on)a.scrollIntoView({inline:'center',block:'nearest'})})}})},{rootMargin:'-120px 0px -65% 0px'});
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('#indice a').forEach(a=>{const on=a.dataset.id===e.target.id;a.classList.toggle('on',on);if(on){const n=$('#indice');n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}})}})},{rootMargin:'-120px 0px -65% 0px'});
 document.querySelectorAll('.modo button').forEach(b=>b.onclick=()=>{
   modo=b.dataset.v;
   document.querySelectorAll('.modo button').forEach(x=>x.setAttribute('aria-pressed',x===b));
