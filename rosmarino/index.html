@@ -45,6 +45,8 @@ h2{font-family:Petrona,serif;font-weight:700;font-size:40px;color:var(--oliva)}
 .plato h3{font-family:Petrona,serif;font-weight:700;font-size:20px;line-height:1.15}
 .plato p{color:var(--mut);font-size:14.5px;margin-top:3px}
 .plato.grande{grid-template-columns:1fr}
+.plato.sin{grid-template-columns:1fr}
+.plato.sin div{padding:14px 16px}
 .plato.grande img{width:100%;height:auto;aspect-ratio:4/3}
 @media(min-width:620px){.plato{grid-template-columns:160px 1fr}.plato img{width:160px;height:160px}}
 .aviso{margin-top:30px;font-size:14px;color:var(--mut);border-top:1px dashed #d2c4a8;padding-top:14px}
@@ -72,7 +74,7 @@ h2{font-family:Petrona,serif;font-weight:700;font-size:40px;color:var(--oliva)}
 <header class="portada">
   <div class="top"><span>Hipólito Yrigoyen 1857</span><span>Funes</span></div>
   <h1><span>Trattoria</span>Rosmarino</h1>
-  <p>Pastas, salsas caseras y platos al horno de barro.</p>
+  <p>Pastas totalmente caseras y algo más: salsas de la casa y platos al horno de barro.</p>
   <span class="pet">🐾 Pet friendly: tu perro también es parte de la familia</span>
 </header>
 <div class="mantel" aria-hidden="true"></div>
@@ -85,6 +87,8 @@ h2{font-family:Petrona,serif;font-weight:700;font-size:40px;color:var(--oliva)}
     <div class="platos">
       <article class="plato"><img src="vitel-tone.jpg" alt="Vitel toné con alcaparras y huevo rallado" loading="lazy"><div><h3>Vitel toné</h3><p>Con alcaparras y huevo rallado.</p></div></article>
       <article class="plato"><img src="caesar.jpg" alt="Canastita de ensalada caesar con camarones" loading="lazy"><div><h3>Canastita caesar con camarones</h3><p>La caesar servida en una canastita crocante.</p></div></article>
+      <article class="plato sin"><div><h3>Ensalada caprese</h3></div></article>
+      <article class="plato sin"><div><h3>Empanadas de carne</h3><p>Cortada a cuchillo.</p></div></article>
     </div>
   </section>
 
@@ -92,14 +96,19 @@ h2{font-family:Petrona,serif;font-weight:700;font-size:40px;color:var(--oliva)}
     <h2>Pastas</h2>
     <div class="platos">
       <article class="plato grande"><img src="raviolones.jpg" alt="Raviolones de osobuco con salsa Alfredo" loading="lazy"><div><h3>Raviolones de osobuco</h3><p>Con salsa Alfredo.</p></div></article>
-      <article class="plato"><img src="pappardelle.jpg" alt="Pappardelle con salsa de tomate y queso rallado" loading="lazy"><div><h3>Pappardelle al tuco</h3><p>Con queso rallado.</p></div></article>
+      <article class="plato"><img src="pappardelle.jpg" alt="Pappardelle con salsa de tomate y queso rallado" loading="lazy"><div><h3>Pappardelle al funghi</h3><p>Con hongos y queso rallado.</p></div></article>
       <article class="plato"><img src="lasagna.jpg" alt="Lasagna gratinada" loading="lazy"><div><h3>Lasagna</h3><p>Gratinada.</p></div></article>
-      <article class="plato"><img src="pesto.jpg" alt="Tallarines al pesto" loading="lazy"><div><h3>Tallarines al pesto</h3></div></article>
+      <article class="plato"><img src="pesto.jpg" alt="Spaghettis al pesto" loading="lazy"><div><h3>Spaghettis al pesto</h3></div></article>
+      <article class="plato sin"><div><h3>Farfalle con langostinos</h3><p>Con jamón serrano.</p></div></article>
+      <article class="plato sin"><div><h3>Raviolones de espinaca</h3><p>Con tomate y oliva.</p></div></article>
+      <article class="plato sin"><div><h3>Sorrentinos</h3><p>Con crema de verdeo.</p></div></article>
+      <article class="plato sin"><div><h3>Spaghettis carbonara</h3></div></article>
     </div>
   </section>
 
   <section id="principales">
     <h2>Principales</h2>
+    <p style="color:var(--mut);margin-top:4px">Y de lunes a viernes, menú ejecutivo.</p>
     <div class="platos">
       <article class="plato grande"><img src="bondiola.jpg" alt="Bondiola braseada en el horno de barro con vegetales" loading="lazy"><div><h3>Bondiola braseada</h3><p>En el horno de barro, con vegetales asados.</p></div></article>
       <article class="plato"><img src="albondigas-cazuela.jpg" alt="Albóndigas en salsa servidas en cazuela de barro" loading="lazy"><div><h3>Albóndigas a la cazuela</h3><p>En salsa de tomate, en cazuela de barro.</p></div></article>
@@ -114,7 +123,7 @@ h2{font-family:Petrona,serif;font-weight:700;font-size:40px;color:var(--oliva)}
   <div class="campos">
     <div class="dos">
       <label>Día<input type="date" id="dia"></label>
-      <label>Hora<input type="time" id="hora" value="21:30"></label>
+      <label>Hora<input type="time" id="hora" value="13:00"></label>
     </div>
     <div class="dos">
       <label>Personas<select id="pers"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>Más de 6</option></select></label>

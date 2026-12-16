@@ -73,7 +73,7 @@ footer p{margin-top:6px}
 <header class="portada">
   <div class="top"><b>INHALA &amp; Co</b><span>Ruta 9 1342 · Funes</span></div>
   <h1>Comé natural, viví liviano.</h1>
-  <p>Almuerzos, sandwiches en pan integral, jugos naturales y café. Lunes a sábados de 7 a 20.</p>
+  <p>Almuerzos, sandwiches en pan integral, jugos naturales y café. Lunes a sábados de 9 a 20 y domingos de 9 a 13.</p>
   <span class="hoy" id="hoy"></span>
   <div class="fotos"><img src="wrap.jpg" alt="Wrap keto con ensalada fresca"><img src="tostado.jpg" alt="Tostada con huevo y palta y un jugo natural"></div>
 </header>
@@ -87,7 +87,7 @@ footer p{margin-top:6px}
 
 <footer>
   <h2 class="f">¿Pasás o te lo llevamos?</h2>
-  <p>Ruta 9 1342, Funes · Lunes a sábados de 7 a 20</p>
+  <p>Ruta 9 1342, Funes · Lunes a sábados de 9 a 20 · Domingos de 9 a 13</p>
   <div class="btns">
     <a class="lleno" id="wa" href="#">Pedir por WhatsApp</a>
     <a href="https://www.pedidosya.com.ar/restaurantes/funes/inhala-347cb335-b453-4aba-866a-66b47cb3c8de-menu" target="_blank" rel="noopener">Pedir por PedidosYa</a>
@@ -167,7 +167,7 @@ document.querySelectorAll('.filtros button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('main section').forEach(sec=>{const vac=!!f&&!sec.querySelector('.it:not(.oculto)');sec.hidden=vac;const prev=sec.previousElementSibling;if(prev&&prev.classList.contains('foto'))prev.hidden=!!f});
 });
 const d=new Date(),h=d.getHours(),dia=d.getDay();
-$('#hoy').textContent=(dia>=1&&dia<=6&&h>=7&&h<20)?'Abierto ahora':'Abrimos de lunes a sábados de 7 a 20';
+const ab=(dia>=1&&dia<=6&&h>=9&&h<20)||(dia===0&&h>=9&&h<13);$('#hoy').textContent=ab?'Abierto ahora':'Abrimos todos los días desde las 9';
 $('#wa').href='https://api.whatsapp.com/send?phone='+WA+'&text='+encodeURIComponent('Hola INHALA! Quiero hacer un pedido: ');
 </script>
 </body>
