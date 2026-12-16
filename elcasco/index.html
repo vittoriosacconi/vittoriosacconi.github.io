@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El Casco · Carta</title>
+<meta name="description" content="La carta de El Casco Resto &amp; Bar, en Estancia Damfield, Funes: cocina, parrilla, pizzas, menú kids, desayunos, bebidas y vinos.">
+<meta property="og:title" content="El Casco · Carta">
+<meta property="og:description" content="Resto &amp; Bar en Estancia Damfield, Funes. Se disfruta en familia.">
+<meta property="og:image" content="https://vittoriosacconi.github.io/elcasco/lomito.jpg">
+<meta name="theme-color" content="#7d1a28">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bordo:#7d1a28;--bordo2:#5e1220;--crema:#f4ede4;--crema2:#eadfd1;--durazno:#ecc9ad;--tinta:#2a1d1b;--mut:#7a6a63;--linea:#dccfbf}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{background:var(--crema);color:var(--tinta);font:400 15.5px/1.5 Figtree,sans-serif;-webkit-font-smoothing:antialiased}
+
+.portada{background:var(--bordo);color:var(--crema);padding:26px 20px 0}
+.portada .marca{font-family:Marcellus,serif;font-size:clamp(46px,15vw,88px);line-height:.95;letter-spacing:.02em}
+.portada .sub{font-family:Marcellus,serif;letter-spacing:.28em;font-size:13px;margin-top:8px;opacity:.85}
+.portada .lema{margin-top:18px;font-size:17px;max-width:26em}
+.portada .donde{margin-top:4px;font-size:14px;opacity:.75}
+.hoy{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:rgba(255,255,255,.1);border-radius:999px;padding:7px 14px 7px 12px;font-size:14px}
+.hoy i{width:8px;height:8px;border-radius:50%;background:#9fd18a;flex:none}
+.hoy.cerrado i{background:var(--durazno)}
+.tira{display:flex;gap:6px;overflow-x:auto;margin:24px -20px 0;padding:0 20px 0;scrollbar-width:none}
+.tira::-webkit-scrollbar{display:none}
+.tira img{flex:none;width:62%;max-width:300px;aspect-ratio:4/5;object-fit:cover;display:block}
+
+/* momentos */
+.barra{position:sticky;top:0;z-index:5;background:rgba(244,237,228,.97);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+.momentos{display:flex;border-bottom:1px solid var(--linea)}
+.momentos button{flex:1;font:500 14px Figtree,sans-serif;color:var(--mut);background:none;border:0;padding:13px 4px 11px;border-bottom:2.5px solid transparent;cursor:pointer}
+.momentos button[aria-selected=true]{color:var(--bordo);border-bottom-color:var(--bordo);font-weight:700}
+.indice{display:flex;gap:2px;overflow-x:auto;padding:8px 12px;scrollbar-width:none}
+.indice::-webkit-scrollbar{display:none}
+.indice a{flex:none;text-decoration:none;font-size:13.5px;color:var(--mut);padding:5px 11px;border-radius:999px}
+.indice a.on{background:var(--durazno);color:var(--tinta)}
+
+main{max-width:660px;margin:0 auto;padding:0 20px 40px}
+.panel{display:none}.panel.on{display:block}
+section{padding-top:34px}
+h2{font-family:Marcellus,serif;font-weight:400;font-size:27px;color:var(--bordo);letter-spacing:.01em}
+.nota{font-size:13.5px;color:var(--mut);margin-top:3px}
+.aviso{margin-top:10px;background:var(--crema2);border-left:3px solid var(--bordo);padding:9px 12px;font-size:14px}
+.it{display:grid;grid-template-columns:1fr auto;gap:1px 14px;padding:11px 0;border-bottom:1px solid var(--linea)}
+.it h3{font-weight:500;font-size:15.5px;line-height:1.3}
+.it h3 small{font-weight:400;font-size:13.5px;color:var(--mut)}
+.it .p{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.it p{grid-column:1/2;color:var(--mut);font-size:13.5px}
+.it.doble .p{text-align:right}
+.cols{display:grid;grid-template-columns:1fr auto auto;gap:0 14px;font-size:12.5px;color:var(--mut);padding-top:10px;text-align:right}
+.cols span:first-child{text-align:left}
+.tirada .it{grid-template-columns:1fr 58px 58px}
+.tirada .it .p{text-align:right}
+.foto{margin:30px -20px 0}
+.foto img{display:block;width:100%;max-height:380px;object-fit:cover}
+.foto figcaption{font-size:12.5px;color:var(--mut);padding:6px 20px 0}
+
+footer{background:var(--bordo);color:var(--crema);padding:38px 20px calc(40px + env(safe-area-inset-bottom));text-align:center;margin-top:24px}
+footer h2{color:var(--crema);font-size:30px}
+footer p{margin-top:6px;opacity:.85}
+.btns{display:flex;flex-direction:column;gap:10px;max-width:320px;margin:20px auto 0}
+.btns a{display:block;text-decoration:none;font-weight:700;padding:13px;border-radius:999px;border:1.5px solid var(--crema);color:var(--crema)}
+.btns a.lleno{background:var(--crema);color:var(--bordo)}
+:focus-visible{outline:3px solid var(--durazno);outline-offset:2px}
+@media(min-width:760px){.portada{padding:34px 6vw 0}.tira{margin:28px -6vw 0;padding:0 6vw}.tira img{width:280px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="portada">
+  <div class="marca">El Casco</div>
+  <div class="sub">RESTO &amp; BAR</div>
+  <p class="lema">Se disfruta en familia.</p>
+  <p class="donde">Estancia Damfield · Av. Miguel Galindo, Funes</p>
+  <div class="hoy" id="hoy"><i></i><span></span></div>
+  <div class="tira">
+    <img src="lomito.jpg" alt="Lomito Damfield con huevo, panceta y papas fritas">
+    <img src="risotto.jpg" alt="Risotto de hongos con cebolla crispy">
+    <img src="pizza.jpg" alt="Pizza napolitana y una cerveza tirada">
+    <img src="pasta.jpg" alt="Sorrentinos con salsa rosa">
+  </div>
+</header>
+
+<div class="barra">
+  <div class="momentos" role="tablist">
+    <button role="tab" data-m="cocina" aria-selected="true">Cocina</button>
+    <button role="tab" data-m="desayunos" aria-selected="false">Desayunos</button>
+    <button role="tab" data-m="bebidas" aria-selected="false">Bebidas</button>
+  </div>
+  <nav class="indice" id="indice" aria-label="Secciones"></nav>
+</div>
+
+<main id="carta"></main>
+
+<footer>
+  <h2>Te esperamos</h2>
+  <p>Estancia Damfield, Av. Miguel Galindo, Funes</p>
+  <div class="btns">
+    <a class="lleno" id="wa" href="#">Reservar por WhatsApp</a>
+    <a href="https://www.pedidosya.com.ar/restaurantes/funes/el-casco-resto-bar-10620038-88bc-4c77-857c-023e351a74d1-menu" target="_blank" rel="noopener">Pedir a domicilio</a>
+    <a href="https://www.instagram.com/elcascobar/" target="_blank" rel="noopener">@elcascobar</a>
+  </div>
+</footer>
+
+<script>
+const WA='5493417610000';
+const $=s=>document.querySelector(s);
+const fmt=n=>typeof n==='number'?'$'+n.toLocaleString('es-AR'):n;
+const CARTA={
+cocina:[
+ {id:'especiales',t:'Especiales El Casco',i:[
+  ['Wok de vegetales','Berenjenas, zapallitos, zanahoria, pimientos y brotes de soja.',11000],
+  ['Pechuga grillé con vegetales asados','',20000],
+  ['Risotto de hongos','',19000],
+  ['Entrecot grillé','Con papines, cherrys y champiñones salteados.',28000],
+  ['Bondiola de cerdo braseada','A la cerveza, mostaza y miel, con puré de batatas.',22000],
+  ['Lomo bridado con panceta','En su jugo, con guarnición: papas fritas, puré o ensalada de 3 ingredientes.',32500],
+  ['Vacío braseado','Con guarnición: papas fritas, puré o ensalada de 3 ingredientes.',31500]]},
+ {id:'entradas',t:'Entradas',i:[
+  ['Empanada de jamón y queso','',3000],['Empanada de verduras','',3000],['Empanada de carne u osobuco','',3500],
+  ['Rabas <small>para 2</small>','',20000],['Bastoncitos crocantes de pollo','Con salsa barbacoa.',11500],
+  ['Picada clásica <small>pican 3</small>','Jamón cocido, jamón crudo, queso saborizado, aceitunas y salame.',26000],
+  ['Picada completa <small>pican 3</small>','La clásica, con milanesas y pickles.',32000],
+  ['Tabla de rebozados','Triángulos de muzzarella, aros de cebolla, bites de espinaca y queso, bombas de jamón y papas fritas, con salsas.',26000]]},
+ {id:'parrilla',t:'Parrilla',aviso:'La parrilla está de martes a viernes por la noche, sábados al mediodía y a la noche, y domingos al mediodía.',i:[
+  ['Provoleta','',12000],['Provoleta con verduras','',14000],['Chorizo','',5000],['Morcilla','',3500],['Salchicha parrillera','',16000],
+  ['Entraña','',25000],['Ojo de bife','',29500],['Asado de tira','',30500],['Mollejas','',21000],
+  ['Matambre de cerdo <small>para 2</small>','A la napolitana o al roquefort.',33000],
+  ['Parrilla para 2','Chorizo, morcilla, asado de tira y ojo de bife, con papas o ensalada de 3 ingredientes.',66500],
+  ['Brochettes de carne y pollo','',17000]]},
+ {id:'minutas',t:'Minutas',n:'Con papas fritas, puré de papas, puré de calabazas o puré mixto.',i:[
+  ['Milanesa de ternera','',16500],['Milanesa de ternera <small>napolitana</small>','',24000],
+  ['Suprema de pollo','',13500],['Suprema de pollo <small>napolitana</small>','',21000]]},
+ {id:'pastas',t:'Pastas',foto:['pasta.jpg','Sorrentinos con salsa'],i:[
+  ['Tallarines al huevo','',10000],['Ñoquis de papa','',11000],['Ñoquis de espinaca','',11500],
+  ['Sorrentinos de jamón y queso','',14000],['Sorrentinos de calabaza y muzzarella','',14000],
+  ['Ravioles de carne braseada','',16000],['Ravioles de verduras','',15000],['Canelones de pollo y verduras','',16000],
+  ['Tallarines al wok','Con panceta, cherrys y hongos.',17000]]},
+ {id:'salsas',t:'Salsas',i:[
+  ['Crema al natural','',6000],['Salsa mixta','',6000],['Salsa bolognesa','',6500],['Fileto con tomates frescos','',6000],['4 quesos','',6500],['Pesto','',6000]]},
+ {id:'ensaladas',t:'Ensaladas',i:[
+  ['Ensalada de 3 ingredientes','',7000],['Rúcula y parmesano','',9000],['Ensalada de 5 ingredientes','',10500],
+  ['Campestre','Rúcula, queso rallado, cherrys frescos y aceitunas.',12000],
+  ['César con pollo','Hojas verdes, croutones, láminas de pechuga y queso rallado.',15000],
+  ['Oriental','Arroz de sushi, palta, pepino, queso crema y atún.',12000]]},
+ {id:'guarniciones',t:'Guarniciones',i:[
+  ['Puré de papas','',6000],['Puré de calabazas','',7500],['Vegetales asados','',7500],['Papas fritas','',8500],
+  ['Papas gratinadas con crema','',9000],['Papas fritas con cheddar','',11500],['Papines, cherrys y champiñones','',11000]]},
+ {id:'lomitos',t:'Lomitos y hamburguesas',n:'Con papas fritas.',foto:['lomito.jpg','Lomito Damfield'],i:[
+  ['Lomito especial','Lomo, jamón, queso, tomate y lechuga.',22000],
+  ['Doble lomito especial','Doble lomo, jamón, queso, tomate y lechuga.',34000],
+  ['Lomito Damfield','Lomo, cheddar, panceta, cebolla crispy y huevo.',26000],
+  ['Doble lomito Damfield','Doble lomo, cheddar, panceta, cebolla crispy y huevo.',36000],
+  ['Hamburguesa especial','Medallón de carne, jamón, queso, tomate y lechuga.',17000],
+  ['Hamburguesa Damfield','Medallón de carne, cheddar, panceta, cebolla crispy y huevo.',22000],
+  ['Hamburguesa veggie','Medallón de lenteja, verduras asadas, queso y rúcula.',17500]]},
+ {id:'pizzas',t:'Pizzas',i:[
+  ['Muzzarella','Tomate, muzzarella y orégano.',23000],['Fugazzeta','Tomate, muzzarella y cebolla.',22000],
+  ['Napolitana','Tomate, muzzarella, rodajas de tomate y oliva.',24500],['Rúcula','Tomate, muzzarella, parmesano, aceitunas negras y rúcula.',26500],
+  ['Damfield','Tomate, muzzarella, cebolla, panceta y huevo.',29000],['Roquefort','Tomate, muzzarella y queso azul.',24500],
+  ['Especial','Tomate, muzzarella, jamón, aceitunas y morrón.',28500]]},
+ {id:'singluten',t:'Sin gluten',n:'Ante cualquier duda, consultá con el personal.',i:[
+  ['Empanada de jamón y queso','',7000],['Empanada de carne','',8000],['Pizzeta de muzzarella','',16500],['Hamburguesa con queso, rúcula y tomate','',17500]]},
+ {id:'kids',t:'Menú kids',n:'Incluye bebida.',foto:['cajita.jpg','La Cajita Damfield'],i:[
+  ['Milanesa kids','Con papas fritas o puré de papas.',13000],['Hamburguesa kids','Con papas fritas o puré de papas.',15500],
+  ['Nuggets de pollo kids','Con papas fritas o puré de papas.',15000],['Tallarines con crema o fileto kids','',16000],['Ñoquis con crema o fileto kids','',9500],
+  ['Cajita Damfield <small>nuggets con papas fritas</small>','Con bebida, helado de palito y juguete a elección.',19500],
+  ['Cajita Damfield <small>hamburguesa con papas fritas</small>','Con bebida, helado de palito y juguete a elección.',20000]]},
+ {id:'postres',t:'Postres',foto:['cheesecake.jpg','Cheesecake con frutos rojos'],i:[
+  ['Don Pedro','Helado, whisky, nueces y un toque de Borghetti.',9000],['Flan al huevo <small>con dulce de leche o crema</small>','',6500],
+  ['Budín de pan <small>con dulce de leche o crema</small>','',5500],['Brownie con helado','',12000],['Crumble de manzana con helado','',8000],
+  ['Panqueques con dulce de leche','',7500],['Cheesecake con frutos rojos','',13000],['Ensalada de frutas','',6000],['Vigilante <small>queso y dulce</small>','',7500],
+  ['Helado <small>1 bocha</small>','',5500],['Helado <small>2 bochas</small>','',10000],
+  ['Copa El Casco','Base de brownie, dulce de leche, crema montada, frutas, helado de frutilla a la crema, salsa y obleas.',15000]]}
+],
+desayunos:[
+ {id:'cafeteria',t:'Cafetería',i:[
+  ['Café chico','',3000],['Café en jarra','',3500],['Café con leche o infusión','',4000],['Submarino','',4000],['Capuchino','',4000],
+  ['Jugo de naranja','',3500],['Yogurt','',5500],['Licuado de frutas de estación','Con agua o con leche.',5000]]},
+ {id:'acompanar',t:'Para acompañar',i:[
+  ['Medialunas dulces o saladas','',1000],['Medialunas con jamón y queso','',4000],
+  ['Porción de tostadas','2 tostadas de pan blanco o integral y 2 untables: queso, manteca o mermelada.',3500],
+  ['Alfajor <small>maicena o chocolate</small>','',4000],['Porción de budín casero','',3000],['Porción de pastafrola','',3500],['Porción de tarta de coco','',3500]]},
+ {id:'combos',t:'Desayunos',i:[
+  ['Desayuno tradicional','Café con leche o infusión, 2 medialunas y exprimido.',7500],
+  ['Desayuno Copa Pymes','Tostón de palta, huevos y semillas, con yogurt e infusión.',13000],
+  ['Desayuno de campo','Café con leche o infusión, 2 tostadas de campo con mermelada y queso untable, y exprimido.',12500],
+  ['Yogurt artesanal, frutas de estación y granola','',7000]]},
+ {id:'sandwiches',t:'Sándwiches',i:[
+  ['Tostón de palta, huevos y semillas','',7500],['Simple','Jamón y queso.',9000],['Tostado clásico','Jamón, queso y manteca.',9500],
+  ['Carlitos clásico','Jamón, queso y kétchup.',10500],['Carlitos de pollo','Pollo, jamón, queso, huevo y aceitunas.',17000]]}
+],
+bebidas:[
+ {id:'sinalcohol',t:'Sin alcohol',i:[
+  ['Gaseosas línea Pepsi','',4000],['Aguas saborizadas <small>500 ml</small>','',4000],['Agua con o sin gas <small>500 ml</small>','',3500],
+  ['Jarra de limonada <small>con menta y jengibre</small>','',10500],['Jarra de limonada <small>con frutos rojos</small>','',12000]]},
+ {id:'cervezas',t:'Cervezas',tirada:[['Quilmes Clásica',5000,7500],['Patagonia Amber Lager',5000,7500],['Patagonia IPA',5000,7500],['Stella Artois',5000,7500]],i:[
+  ['Stella Artois <small>1 litro</small>','',10500],['Corona <small>710 cc</small>','',12000],['Corona <small>330 cc</small>','',7500],['Balde Corona <small>x4</small>','',27000]]},
+ {id:'tragos',t:'Tragos',i:[
+  ['Fernet Branca','Con Coca-Cola.',7000],['Campari','Con exprimido de naranjas.',7000],['Gancia','Con Sprite y limón.',7000],['Aperol Spritz','',8000],
+  ['Pem tonic','Punt e Mes, tónica y piel de naranja.',6500],['Carpano pomelo / orange','Carpano Rosso, gaseosa de pomelo y rodaja de pomelo o naranja.',7000],
+  ['Carpano originale','Carpano Rosso, soda y aceituna.',7000],['Mojito','Variedad de sabores.',7000],['Negroni','Gin, Carpano Rosso, Campari y jugo de naranja.',7500],
+  ['Caipiroska Sernova','Vodka Sernova, rodajas de lima y almíbar.',6500],['Sernova tropical lima','Sernova Tropical Passion, Sprite y lima.',6500],
+  ['Borghetti frozen','Licor de café Borghetti y helado de americana.',6500],
+  ['Gin tonic clásico','Gin La Salvaje, tónica y rodaja de limón.',7000],
+  ['Aguará Guazú','Gin La Salvaje Criolla, menta fresca, jugo de lima, almíbar de maracuyá, jugo de mandarina y espumante.',7000],
+  ['Delta del Paraná','Gin La Salvaje Hibiscus, almíbar de frutilla y cáscaras de limón, jugo de lima, bitter y soda.',7000],
+  ['Red Bull Energy Drink + vodka','',7500],['Red Bull Pomelo Edition + vodka o gin','',7500],['Red Bull Green Edition + Dragon Gin','',7500]]},
+ {id:'espumantes',t:'Espumantes',i:[
+  ['Las Perdices Extra Brut','',27500],['Copa de Las Perdices Extra Brut','',8000],['Chandon Extra Brut','',28500],['Trumpeter Extra Brut','',27500],['Baron B Brut Nature','',40000]]},
+ {id:'tintos',t:'Vinos tintos',i:[
+  ['Copa de Malbec reserva','',7000],
+  ['Escorihuela Gascón <small>Malbec reserva</small>','',22500],['Escorihuela Gascón <small>Cabernet Franc</small>','',21500],['Escorihuela Gascón <small>Gran reserva Malbec</small>','',29000],
+  ['Sottano Malbec','',17000],['Indomable Blend Malbec','',18500],['Indomable Blanc Malbec','',15500],['Colosso Malbec','',39000],['Sottano Fioravante Malbec','',22500],
+  ['Fabre Montmayou <small>Reserva Malbec</small>','',20000],['Fabre Montmayou <small>Reserva Cabernet Franc</small>','',20000],['H.J. Fabre Malbec','',17000],
+  ['Trumpeter Malbec','',25000],['Trumpeter Cabernet','',25000],['Trumpeter Reserva Malbec','',27500],
+  ['Fond de Cave Malbec','',20500],['Trapiche Reserva Malbec','',20500],['Fond de Cave Reserva Malbec','',25300],['Medalla Malbec','',32000],
+  ['Nieto Senetiner Malbec','',25000],['Nieto Senetiner Cabernet Sauvignon','',25000],
+  ['Las Perdices Malbec','',18500],['Las Perdices Cabernet Sauvignon','',18500],['Ala Colorada Petit Verdot','',29000],['Las Perdices Línea Exploración Malbec','',32000],['Las Perdices Reserva Malbec','',23000],
+  ['Gardel Malbec','',18000],['Kempes Malbec','',36000],
+  ['D.H. Origen Tinto Regional','',18000],['Expresión Tinto de Altura','',22500]]},
+ {id:'blancos',t:'Blancos y rosados',i:[
+  ['Copa de Las Perdices Chardonnay','',7000],
+  ['Trumpeter Torrontés','',27000],['Trumpeter Doux','',29000],['Fabre Reserva Chardonnay','',27500],
+  ['Luigi Bosca Sauvignon Blanc','',30000],['La Linda Sweet Viognier','',23000],['Luigi Bosca Chardonnay','',27500],
+  ['Nieto Senetiner Chardonnay','',26000],['Nieto Senetiner Rosé','',22000],
+  ['Emilia Cocktail Rosé','',12000],['Emilia Cocktail Clarea','',12000],['Emilia Cocktail Spritz','',12000],
+  ['Las Perdices Sauvignon Blanc','',16000],['Las Perdices Reserva Chardonnay','',24000],['D.H. Origen Dulce Torrontés','',18500]]}
+]};
+const it=([a,b,c])=>`<div class="it"><h3>${a}</h3><span class="p">${fmt(c)}</span>${b?`<p>${b}</p>`:''}</div>`;
+const sec=s=>`${s.foto?`<figure class="foto"><img src="${s.foto[0]}" alt="${s.foto[1]}" loading="lazy"><figcaption>${s.foto[1]}</figcaption></figure>`:''}
+ <section id="${s.id}"><h2>${s.t}</h2>${s.n?`<p class="nota">${s.n}</p>`:''}${s.aviso?`<p class="aviso">${s.aviso}</p>`:''}
+ ${s.tirada?`<div class="tirada"><div class="cols" style="grid-template-columns:1fr 58px 58px"><span>Tirada</span><span>300 cc</span><span>500 cc</span></div>${s.tirada.map(([a,b,c])=>`<div class="it"><h3>${a}</h3><span class="p">${fmt(b)}</span><span class="p">${fmt(c)}</span></div>`).join('')}</div><p class="nota" style="margin-top:16px">En botella</p>`:''}
+ ${s.i.map(it).join('')}</section>`;
+$('#carta').innerHTML=Object.entries(CARTA).map(([m,ss])=>`<div class="panel" data-m="${m}">${ss.map(sec).join('')}</div>`).join('');
+
+let io;
+function momento(m,scroll){
+  document.querySelectorAll('.momentos button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.dataset.m===m));
+  $('#indice').innerHTML=CARTA[m].map(s=>`<a href="#${s.id}" data-id="${s.id}">${s.t}</a>`).join('');
+  $('#indice').scrollLeft=0;
+  const links=[...document.querySelectorAll('#indice a')];
+  if(io)io.disconnect();
+  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>{const on=a.dataset.id===e.target.id;a.classList.toggle('on',on);if(on){const n=$('#indice');n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}})}),{rootMargin:'-130px 0px -60% 0px'});
+  document.querySelectorAll(`.panel[data-m="${m}"] section`).forEach(s=>io.observe(s));
+  if(scroll){const b=$('.barra');const y=b.getBoundingClientRect().top+scrollY;if(scrollY>y)scrollTo({top:y,behavior:'auto'})}
+}
+document.querySelectorAll('.momentos button').forEach(b=>b.onclick=()=>momento(b.dataset.m,true));
+
+/* horarios (Instagram): lun 8-16, mar-vie 8-24, sáb 9-1, dom 11-24 */
+const HOR={1:[8,16],2:[8,24],3:[8,24],4:[8,24],5:[8,24],6:[9,25],0:[11,24]};
+const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const hh=x=>{x=x%24;return x===0?'la medianoche':(x===1?'la 1 hs':'las '+x+' hs')};
+const d=new Date(),dia=d.getDay(),h=d.getHours()+d.getMinutes()/60;
+const ayer=(dia+6)%7;
+let abierto=false,hasta;
+if(h>=HOR[dia][0]&&h<HOR[dia][1]){abierto=true;hasta=HOR[dia][1]}
+else if(HOR[ayer][1]>24&&h<HOR[ayer][1]-24){abierto=true;hasta=HOR[ayer][1]}
+const hoy=$('#hoy');
+if(abierto)hoy.querySelector('span').textContent=`Abierto ahora · hasta ${hh(hasta)}`;
+else{hoy.classList.add('cerrado');const prox=h<HOR[dia][0]?`hoy a las ${HOR[dia][0]} hs`:`el ${DIAS[(dia+1)%7]} a las ${HOR[(dia+1)%7][0]} hs`;hoy.querySelector('span').textContent=`Cerrado · abre ${prox}`}
+/* mañana y merienda: arranca en desayunos */
+momento((h<11.5||(h>=16&&h<19.5))?'desayunos':'cocina',false);
+
+$('#wa').href='https://api.whatsapp.com/send?phone='+WA+'&text='+encodeURIComponent('Hola El Casco! Quería reservar una mesa.');
+</script>
+</body>
+</html>
