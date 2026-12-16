@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Piletas E.C. · Piletas de fibra de vidrio en Funes</title>
+<meta name="description" content="Venta, traslado y colocación de piletas de fibra de vidrio reforzadas en Funes. Reparación, pintura y trabajos en fibra de vidrio.">
+<meta property="og:title" content="Piletas E.C. · Fibra de vidrio, Funes">
+<meta property="og:description" content="Venta, traslado y colocación de piletas. Reparación y pintura.">
+<meta property="og:image" content="https://vittoriosacconi.github.io/piletas-ec/colocada.jpg">
+<meta name="theme-color" content="#0b2f4f">
+<link rel="icon" href="marca.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--marino:#0b2f4f;--azul:#0b4f8a;--celeste:#7fd3e8;--agua:#d8f1f7;--arena:#f4f1ea;--tinta:#13222f;--mut:#5b6b78}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--arena);color:var(--tinta);font:400 16px/1.55 Outfit,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.cont{max-width:1120px;margin:0 auto;padding:0 20px}
+.btn{display:inline-block;background:var(--azul);color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:13px 20px;border-radius:12px;border:0;cursor:pointer}
+.btn.claro{background:var(--celeste);color:var(--marino)}
+
+header.top{position:sticky;top:0;z-index:10;background:rgba(244,241,234,.95);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid #e3ddd0}
+header.top .cont{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:44px;height:32px}
+.logo b{font-weight:700;font-size:20px;letter-spacing:-.02em;color:var(--marino);line-height:1}
+.logo small{display:block;font-size:9.5px;letter-spacing:.2em;color:var(--mut);font-weight:500;margin-top:3px}
+header.top .btn{padding:9px 14px;font-size:14px}
+
+.hero{background:var(--marino);color:var(--arena);overflow:hidden}
+.hero .cont{display:grid;gap:26px;padding-top:36px}
+.hero h1{font-weight:800;font-size:clamp(42px,11vw,80px);line-height:.96;letter-spacing:-.035em}
+.hero p{font-size:18px;color:#c6dbea;margin-top:14px;max-width:30em}
+.hero .acc{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.hero .foto{position:relative;margin:0 -20px}
+.hero .foto img{width:100%;aspect-ratio:4/3;object-fit:cover}
+/* línea de agua: el borde de la pileta como marca de la página */
+.borde{height:16px;background:var(--celeste);position:relative}
+.borde:after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;background:radial-gradient(14px 8px at 14px 0,var(--celeste) 98%,transparent) 0 0/28px 14px repeat-x}
+@media(min-width:900px){.hero .cont{grid-template-columns:1fr 1fr;align-items:end;padding-top:70px}.hero .txt{padding-bottom:70px}.hero .foto{margin:0;border-radius:16px 16px 0 0;overflow:hidden}.hero .foto img{aspect-ratio:4/4.2}}
+
+section{padding:70px 0}
+h2{font-weight:800;font-size:clamp(32px,7.5vw,52px);line-height:1;letter-spacing:-.03em;color:var(--marino)}
+.intro{color:var(--mut);font-size:17px;max-width:34em;margin-top:10px}
+
+/* modelos */
+.modelos{display:grid;gap:14px;margin-top:30px}
+.modelo{background:#fff;border-radius:16px;padding:18px;display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center;border:2px solid transparent;transition:border-color .15s,opacity .15s}
+.modelo svg{width:110px;height:auto}
+.modelo h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.modelo .med{font-size:15px;color:var(--mut);margin-top:2px;font-variant-numeric:tabular-nums}
+.modelo .tag{display:inline-block;margin-top:8px;font-size:12px;font-weight:600;color:var(--azul);background:var(--agua);border-radius:6px;padding:3px 8px}
+.modelo.entra{border-color:var(--azul)}
+.modelo.no{opacity:.35}
+@media(min-width:760px){.modelos{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1040px){.modelos{grid-template-columns:repeat(3,1fr)}}
+
+.patio{margin-top:28px;background:var(--agua);border-radius:16px;padding:20px}
+.patio h3{font-size:20px;font-weight:700;color:var(--marino)}
+.patio p{color:var(--mut);font-size:15px;margin-top:4px}
+.patio .campos{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;align-items:end}
+.patio label{flex:1;min-width:120px;font-size:14px;color:var(--mut)}
+.patio input{display:block;width:100%;margin-top:6px;font:600 18px Outfit,sans-serif;color:var(--tinta);background:#fff;border:1.5px solid #b9dbe6;border-radius:10px;padding:11px 12px}
+.patio .res{margin-top:14px;font-weight:600;color:var(--marino);min-height:24px}
+
+.servicios{display:grid;gap:16px;margin-top:30px}
+.serv{background:#fff;border-radius:16px;overflow:hidden}
+.serv img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.serv div{padding:16px 18px 20px}
+.serv h3{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.serv p{color:var(--mut);font-size:15px;margin-top:4px}
+@media(min-width:760px){.servicios{grid-template-columns:repeat(3,1fr)}}
+
+.pasos{background:var(--marino);color:var(--arena)}
+.pasos h2{color:var(--arena)}
+.pasos ol{list-style:none;counter-reset:p;display:grid;gap:22px;margin-top:30px}
+.pasos li{counter-increment:p;display:grid;grid-template-columns:46px 1fr;gap:14px}
+.pasos li:before{content:counter(p);width:46px;height:46px;border-radius:50%;background:var(--celeste);color:var(--marino);display:grid;place-items:center;font-weight:800;font-size:20px}
+.pasos b{display:block;font-size:19px}
+.pasos span{color:#c6dbea;font-size:15.5px}
+@media(min-width:900px){.pasos ol{grid-template-columns:repeat(4,1fr)}.pasos li{grid-template-columns:1fr}}
+
+.contacto .cont{display:grid;gap:22px}
+.dato{border-top:2px solid var(--marino);padding-top:12px}
+.dato span{display:block;font-size:13px;color:var(--mut)}
+.dato a{font-weight:700;font-size:21px;text-decoration:none;color:var(--marino)}
+@media(min-width:800px){.contacto .cont{grid-template-columns:1.3fr 1fr 1fr 1fr;align-items:end}}
+footer{background:var(--marino);color:#9fc3dc;font-size:13px;padding:22px 0 calc(22px + env(safe-area-inset-bottom))}
+:focus-visible{outline:3px solid var(--celeste);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.modelo{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="cont">
+  <a class="logo" href="#" aria-label="Piletas E.C.">
+    <svg viewBox="0 0 126 90" aria-hidden="true"><rect x="6" y="14" width="108" height="64" rx="16" fill="#7fd3e8" stroke="#0b4f8a" stroke-width="7"/><path d="M9.5 40 H26 V57 H43 V74.5" fill="none" stroke="#0b4f8a" stroke-width="5" stroke-linejoin="round"/><path d="M62 40 q8 -6 16 0 t16 0 t16 0" fill="none" stroke="#0b4f8a" stroke-width="4" stroke-linecap="round"/></svg>
+    <span><b>Piletas E.C.</b><small>FIBRA DE VIDRIO · FUNES</small></span>
+  </a>
+  <a class="btn" href="#contacto">Consultar</a>
+</div></header>
+
+<div class="hero">
+  <div class="cont">
+    <div class="txt">
+      <h1>Tu pileta de fibra, colocada en tu patio.</h1>
+      <p>Vendemos, trasladamos y colocamos piletas de fibra de vidrio reforzadas, con el equipo de filtrado. También reparamos y pintamos la que ya tenés.</p>
+      <div class="acc"><a class="btn claro" href="#modelos">Ver medidas</a><a class="btn" href="#contacto" style="background:transparent;border:1.5px solid #4b7aa3">Pedir presupuesto</a></div>
+    </div>
+    <div class="foto"><img src="colocada.jpg" alt="Pileta de fibra blanca recién colocada y llena de agua"></div>
+  </div>
+</div>
+<div class="borde" aria-hidden="true"></div>
+
+<section id="modelos"><div class="cont">
+  <h2>Medidas</h2>
+  <p class="intro">Piletas de fibra de vidrio reforzada, en el color que elijas. Estas son las medidas que hacemos; consultá cuáles hay disponibles ahora.</p>
+
+  <div class="patio">
+    <h3>¿Cuál entra en tu patio?</h3>
+    <p>Poné el espacio que tenés libre y te marcamos las que entran, dejando un metro alrededor para la vereda.</p>
+    <div class="campos">
+      <label>Ancho del espacio (m)<input id="pw" inputmode="decimal" placeholder="Ej: 6"></label>
+      <label>Largo del espacio (m)<input id="pl" inputmode="decimal" placeholder="Ej: 9"></label>
+    </div>
+    <p class="res" id="res" aria-live="polite"></p>
+  </div>
+
+  <div class="modelos" id="lista"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="cont">
+  <h2>Qué hacemos</h2>
+  <div class="servicios">
+    <article class="serv"><img src="instalacion.jpg" alt="Pileta de fibra celeste colocada en un patio con césped" loading="lazy"><div><h3>Venta y colocación</h3><p>Llevamos la pileta hasta tu casa y la colocamos con bomba, filtro y gabinete.</p></div></article>
+    <article class="serv"><img src="restauracion.jpg" alt="Pileta de fibra restaurada con accesorios nuevos" loading="lazy"><div><h3>Reparación y pintura</h3><p>Restauramos piletas de fibra, cambiamos el color y reparamos fisuras.</p></div></article>
+    <article class="serv"><img src="reposeras.jpg" alt="Reposeras de fibra de vidrio al borde de una pileta" loading="lazy"><div><h3>Trabajos en fibra</h3><p>Reposeras, estanques, cambios de escalera a solárium y reparaciones de todo tipo en fibra de vidrio.</p></div></article>
+  </div>
+</div></section>
+
+<section class="pasos"><div class="cont">
+  <h2>Cómo trabajamos</h2>
+  <ol>
+    <li><div><b>Elegís la medida</b><span>Y el color que querés para la pileta.</span></div></li>
+    <li><div><b>Se prepara el lugar</b><span>Se cava y se nivela donde va la pileta.</span></div></li>
+    <li><div><b>La trasladamos</b><span>Llevamos la pileta hasta tu casa.</span></div></li>
+    <li><div><b>La colocamos</b><span>Con el equipo de filtrado listo para usar.</span></div></li>
+  </ol>
+</div></section>
+
+<section class="contacto" id="contacto"><div class="cont">
+  <h2>Consultá por WhatsApp</h2>
+  <div class="dato"><span>Ezequiel Centurión</span><a id="wa" href="#">341 681-9147</a></div>
+  <div class="dato"><span>Dónde estamos</span><a href="https://www.google.com/maps/search/?api=1&query=Piletas+de+fibra+de+vidrio+Funes+Av+Santa+Fe+1292" target="_blank" rel="noopener">Av. Santa Fe y Tucumán</a></div>
+  <div class="dato"><span>Instagram</span><a href="https://www.instagram.com/piletasdefibradevidriofunes/" target="_blank" rel="noopener">Ver trabajos</a></div>
+</div></section>
+
+<footer><div class="cont">Piletas E.C. · Fibra de vidrio · Funes, Santa Fe</div></footer>
+
+<script>
+const WA='5493416819147';
+const wa=t=>'https://api.whatsapp.com/send?phone='+WA+'&text='+encodeURIComponent(t);
+const M=[
+ {n:'Solárium',l:5,a:2.7,p:'1,30 m',tag:'Con solárium'},
+ {n:'Solárium',l:5.4,a:2.4,p:'1,10 a 1,25 m',tag:'Con solárium'},
+ {n:'Minimalista',l:5,a:2.7,p:'1,30 m',tag:'Escalera en todo el ancho'},
+ {n:'',l:5.8,a:3,p:'1,30 m',tag:'La más grande'},
+ {n:'',l:4.5,a:2.3,p:'1,25 m',tag:'Escalera redondeada'},
+ {n:'',l:4.3,a:2.3,p:'1 m',tag:'Para patios chicos'}];
+const f=n=>n.toLocaleString('es-AR',{minimumFractionDigits:n%1?1:0,maximumFractionDigits:2});
+function dibujo(m){const s=26,w=m.l*s,h=m.a*s;return `<svg viewBox="-4 -4 ${w+8} ${h+8}" aria-hidden="true"><rect width="${w}" height="${h}" rx="9" fill="#7fd3e8" stroke="#0b4f8a" stroke-width="4"/><path d="M0 ${h*.45} H${s*.7} V${h*.72} H${s*1.4} V${h}" fill="none" stroke="#0b4f8a" stroke-width="3"/></svg>`}
+const lista=document.getElementById('lista');
+lista.innerHTML=M.map((m,i)=>`<article class="modelo" data-i="${i}">${dibujo(m)}<div><h3>${m.n?'Línea '+m.n:f(m.l)+' × '+f(m.a)+' m'}</h3><p class="med">${m.n?f(m.l)+' × '+f(m.a)+' m · ':''}${m.p} de profundidad</p><span class="tag">${m.tag}</span></div></article>`).join('');
+const num=v=>parseFloat(String(v).replace(',','.'));
+function patio(){
+  const w=num(document.getElementById('pw').value),l=num(document.getElementById('pl').value);
+  const cards=[...document.querySelectorAll('.modelo')];
+  const res=document.getElementById('res');
+  if(!(w>0&&l>0)){cards.forEach(c=>c.classList.remove('entra','no'));res.textContent='';document.getElementById('wa').href=wa('Hola Ezequiel! Quería consultar por una pileta de fibra.');return}
+  const A=Math.min(w,l),L=Math.max(w,l);let ok=0;
+  cards.forEach((c,i)=>{const m=M[i];const e=m.a+2<=A&&m.l+2<=L;c.classList.toggle('entra',e);c.classList.toggle('no',!e);if(e)ok++});
+  res.textContent=ok?`Entran ${ok} de las ${M.length} medidas. Es orientativo: se confirma viendo el lugar.`:'Con ese espacio no entra ninguna dejando un metro alrededor. Escribinos y lo vemos.';
+  document.getElementById('wa').href=wa(`Hola Ezequiel! Quería consultar por una pileta de fibra. Tengo un espacio de ${f(w)} × ${f(l)} m.`);
+}
+['pw','pl'].forEach(id=>document.getElementById(id).oninput=patio);
+patio();
+</script>
+</body>
+</html>

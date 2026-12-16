@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rosmarino Trattoria · Carta</title>
+<meta name="description" content="Rosmarino Trattoria, Funes: pastas, entradas y platos al horno de barro. Pet friendly. Reservas por WhatsApp.">
+<meta property="og:title" content="Rosmarino Trattoria · Carta">
+<meta property="og:description" content="Pastas y platos de trattoria en Hipólito Yrigoyen 1857, Funes.">
+<meta property="og:image" content="https://vittoriosacconi.github.io/rosmarino/raviolones.jpg">
+<meta name="theme-color" content="#3f4a24">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Petrona:ital,wght@0,500;0,700;1,500&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--oliva:#3f4a24;--oliva2:#56633a;--tomate:#b3422b;--crema:#f4ecdc;--papel:#fbf7ee;--tinta:#2a2218;--mut:#76695a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--crema);color:var(--tinta);font:400 16px/1.5 Karla,sans-serif;-webkit-font-smoothing:antialiased}
+.p{font-family:Petrona,serif}
+
+/* mantel a cuadros: el detalle de la trattoria */
+.mantel{height:18px;background:
+ repeating-linear-gradient(90deg,rgba(179,66,43,.55) 0 9px,transparent 9px 18px),
+ repeating-linear-gradient(0deg,rgba(179,66,43,.55) 0 9px,transparent 9px 18px),var(--papel)}
+
+.portada{background:var(--oliva);color:var(--crema);padding:26px 22px 30px}
+.portada .top{display:flex;justify-content:space-between;font-size:13.5px;color:#cfd3b8}
+.portada h1{font-family:Petrona,serif;font-weight:700;font-size:clamp(50px,15vw,96px);line-height:.95;margin-top:28px}
+.portada h1 span{display:block;font-weight:500;font-style:italic;font-size:.36em;color:#e3d9b8;margin-bottom:6px}
+.portada p{margin-top:14px;color:#dfe1cc;max-width:28em}
+.pet{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:var(--crema);color:var(--oliva);font-weight:700;font-size:14px;border-radius:999px;padding:6px 13px}
+
+nav{position:sticky;top:0;z-index:5;background:var(--crema);display:flex;gap:6px;padding:12px 16px;border-bottom:1px solid #e3d8c0;overflow-x:auto}
+nav a{flex:none;text-decoration:none;font-weight:700;font-size:14.5px;color:var(--oliva2);padding:7px 14px;border-radius:999px}
+nav a.on{background:var(--oliva);color:var(--crema)}
+
+main{max-width:700px;margin:0 auto;padding:0 20px 30px}
+section{padding-top:38px}
+h2{font-family:Petrona,serif;font-weight:700;font-size:40px;color:var(--oliva)}
+.platos{display:grid;gap:16px;margin-top:16px}
+.plato{background:var(--papel);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:120px 1fr;align-items:center}
+.plato img{width:120px;height:120px;object-fit:cover}
+.plato div{padding:12px 16px}
+.plato h3{font-family:Petrona,serif;font-weight:700;font-size:20px;line-height:1.15}
+.plato p{color:var(--mut);font-size:14.5px;margin-top:3px}
+.plato.grande{grid-template-columns:1fr}
+.plato.grande img{width:100%;height:auto;aspect-ratio:4/3}
+@media(min-width:620px){.plato{grid-template-columns:160px 1fr}.plato img{width:160px;height:160px}}
+.aviso{margin-top:30px;font-size:14px;color:var(--mut);border-top:1px dashed #d2c4a8;padding-top:14px}
+
+.reserva{background:var(--oliva);color:var(--crema);padding:40px 20px calc(44px + env(safe-area-inset-bottom));margin-top:34px}
+.reserva .in{max-width:620px;margin:0 auto}
+.reserva h2{color:var(--crema)}
+.reserva .sub{color:#dfe1cc;margin-top:6px}
+.campos{display:grid;gap:16px;margin-top:22px}
+.campos label{font-size:14px;color:#cfd3b8}
+.campos input,.campos select{display:block;width:100%;margin-top:6px;font:500 17px Karla,sans-serif;color:var(--tinta);background:var(--crema);border:0;border-radius:10px;padding:12px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.perro{display:flex;gap:8px}
+.perro button{flex:1;font:700 15px Karla,sans-serif;color:var(--crema);background:none;border:1.5px solid #8b9467;border-radius:10px;padding:11px;cursor:pointer}
+.perro button[aria-pressed=true]{background:var(--crema);color:var(--oliva);border-color:var(--crema)}
+.enviar{display:block;text-align:center;margin-top:20px;background:var(--tomate);color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:15px;border-radius:12px}
+.datos{margin-top:22px;font-size:14.5px;color:#cfd3b8;text-align:center}
+.datos a{color:inherit}
+:focus-visible{outline:3px solid #e9b44c;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="portada">
+  <div class="top"><span>Hipólito Yrigoyen 1857</span><span>Funes</span></div>
+  <h1><span>Trattoria</span>Rosmarino</h1>
+  <p>Pastas, salsas caseras y platos al horno de barro.</p>
+  <span class="pet">🐾 Pet friendly: tu perro también es parte de la familia</span>
+</header>
+<div class="mantel" aria-hidden="true"></div>
+
+<nav id="nav"><a href="#entradas">Entradas</a><a href="#pastas">Pastas</a><a href="#principales">Principales</a><a href="#reservar">Reservar</a></nav>
+
+<main>
+  <section id="entradas">
+    <h2>Entradas</h2>
+    <div class="platos">
+      <article class="plato"><img src="vitel-tone.jpg" alt="Vitel toné con alcaparras y huevo rallado" loading="lazy"><div><h3>Vitel toné</h3><p>Con alcaparras y huevo rallado.</p></div></article>
+      <article class="plato"><img src="caesar.jpg" alt="Canastita de ensalada caesar con camarones" loading="lazy"><div><h3>Canastita caesar con camarones</h3><p>La caesar servida en una canastita crocante.</p></div></article>
+    </div>
+  </section>
+
+  <section id="pastas">
+    <h2>Pastas</h2>
+    <div class="platos">
+      <article class="plato grande"><img src="raviolones.jpg" alt="Raviolones de osobuco con salsa Alfredo" loading="lazy"><div><h3>Raviolones de osobuco</h3><p>Con salsa Alfredo.</p></div></article>
+      <article class="plato"><img src="pappardelle.jpg" alt="Pappardelle con salsa de tomate y queso rallado" loading="lazy"><div><h3>Pappardelle al tuco</h3><p>Con queso rallado.</p></div></article>
+      <article class="plato"><img src="lasagna.jpg" alt="Lasagna gratinada" loading="lazy"><div><h3>Lasagna</h3><p>Gratinada.</p></div></article>
+      <article class="plato"><img src="pesto.jpg" alt="Tallarines al pesto" loading="lazy"><div><h3>Tallarines al pesto</h3></div></article>
+    </div>
+  </section>
+
+  <section id="principales">
+    <h2>Principales</h2>
+    <div class="platos">
+      <article class="plato grande"><img src="bondiola.jpg" alt="Bondiola braseada en el horno de barro con vegetales" loading="lazy"><div><h3>Bondiola braseada</h3><p>En el horno de barro, con vegetales asados.</p></div></article>
+      <article class="plato"><img src="albondigas-cazuela.jpg" alt="Albóndigas en salsa servidas en cazuela de barro" loading="lazy"><div><h3>Albóndigas a la cazuela</h3><p>En salsa de tomate, en cazuela de barro.</p></div></article>
+      <article class="plato"><img src="albondigas-pure.jpg" alt="Albóndigas con salsa sobre puré" loading="lazy"><div><h3>Albóndigas con puré</h3><p>Con salsa de tomate y queso rallado.</p></div></article>
+    </div>
+  </section>
+</main>
+
+<section class="reserva" id="reservar"><div class="in">
+  <h2>Reservá tu mesa</h2>
+  <p class="sub">Elegí el día y cuántos son; te confirmamos por WhatsApp.</p>
+  <div class="campos">
+    <div class="dos">
+      <label>Día<input type="date" id="dia"></label>
+      <label>Hora<input type="time" id="hora" value="21:30"></label>
+    </div>
+    <div class="dos">
+      <label>Personas<select id="pers"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>Más de 6</option></select></label>
+      <label>Nombre<input id="nom" placeholder="Tu nombre"></label>
+    </div>
+    <div><label>¿Venís con tu perro?</label><div class="perro" style="margin-top:6px"><button type="button" data-v="Sí" aria-pressed="false">Sí 🐾</button><button type="button" data-v="No" aria-pressed="true">No</button></div></div>
+  </div>
+  <a class="enviar" id="enviar" href="#">Pedir la reserva por WhatsApp</a>
+  <p class="datos">Hipólito Yrigoyen 1857, Funes · 341 682-3981 · <a href="https://www.instagram.com/rosmarino.funes/" target="_blank" rel="noopener">@rosmarino.funes</a></p>
+</div></section>
+
+<script>
+const WA='5493416823981';
+const $=s=>document.querySelector(s);
+let perro='No';
+const hoy=new Date(); $('#dia').min=hoy.toISOString().slice(0,10);
+document.querySelectorAll('.perro button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.perro button').forEach(x=>x.setAttribute('aria-pressed',x===b));perro=b.dataset.v;armar()});
+['#dia','#hora','#pers','#nom'].forEach(s=>$(s).oninput=$(s).onchange=armar);
+function armar(){
+  const d=$('#dia').value?new Date($('#dia').value+'T12:00').toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'numeric'}):'(día a confirmar)';
+  const t=`Hola Rosmarino! Quiero reservar una mesa.\nDía: ${d}\nHora: ${$('#hora').value}\nPersonas: ${$('#pers').value}\nNombre: ${$('#nom').value||''}\nVengo con mi perro: ${perro}`;
+  $('#enviar').href='https://api.whatsapp.com/send?phone='+WA+'&text='+encodeURIComponent(t);
+}
+armar();
+const links=[...document.querySelectorAll('nav a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-70px 0px -60% 0px'});
+document.querySelectorAll('main section,.reserva').forEach(s=>io.observe(s));
+</script>
+</body>
+</html>

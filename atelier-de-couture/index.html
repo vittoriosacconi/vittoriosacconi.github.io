@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atelier de Couture · Cortinas a medida en Funes</title>
+<meta name="description" content="Cortinados a medida y asesoría para obras y proyectos. Atelier de Couture, Patricia Clamer, Funes. Atención con cita previa.">
+<meta property="og:title" content="Atelier de Couture · Cortinas a medida">
+<meta property="og:description" content="Cortinados a medida y asesoría para obras y proyectos, en Funes.">
+<meta property="og:image" content="https://vittoriosacconi.github.io/atelier-de-couture/comedor.jpg">
+<meta name="theme-color" content="#ece6dc">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--lino:#ece6dc;--lino2:#e2dacd;--tinta:#26211d;--mut:#6f665c;--taupe:#8b7d6d;--blanco:#f8f5f0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--lino);color:var(--tinta);font:300 17px/1.65 Jost,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.serif{font-family:'Bodoni Moda',serif;font-weight:400}
+.cont{max-width:1160px;margin:0 auto;padding:0 22px}
+
+header.top{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;max-width:1160px;margin:0 auto}
+.firma{text-decoration:none;line-height:1.1}
+.firma b{display:block;font-family:'Bodoni Moda',serif;font-weight:400;font-size:22px}
+.firma span{font-size:12.5px;color:var(--mut);letter-spacing:.02em}
+.cita{font:500 14px Jost,sans-serif;text-decoration:none;border:1px solid var(--tinta);padding:9px 16px;border-radius:999px}
+
+/* portada: tres paños como cortinas */
+.portada{padding:10px 22px 0;max-width:1160px;margin:0 auto}
+.portada h1{font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(40px,10.5vw,92px);line-height:1;letter-spacing:-.01em;max-width:11em}
+.portada p{max-width:30em;color:var(--mut);margin-top:16px;font-size:18px}
+.panos{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px;margin-top:30px;height:min(118vw,620px)}
+.panos img{width:100%;height:100%;object-fit:cover}
+.panos img:nth-child(2){margin-top:46px;height:calc(100% - 46px)}
+.panos img:nth-child(3){margin-top:92px;height:calc(100% - 92px)}
+
+section{padding:80px 0}
+h2{font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(32px,7.5vw,56px);line-height:1.05}
+.bajada{color:var(--mut);max-width:32em;margin-top:12px}
+
+.servicios{display:grid;gap:42px;margin-top:40px}
+.serv{display:grid;gap:18px}
+.serv img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.serv h3{font-family:'Bodoni Moda',serif;font-weight:400;font-size:28px}
+.serv p{color:var(--mut)}
+@media(min-width:800px){.servicios{grid-template-columns:1fr 1fr 1fr}}
+
+.oficio{background:var(--tinta);color:var(--lino)}
+.oficio .cont{display:grid;gap:34px}
+.oficio h2{color:var(--blanco)}
+.oficio p{color:#cbc2b6}
+.oficio .fotos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.oficio .fotos img{width:100%;aspect-ratio:9/14;object-fit:cover}
+.oficio blockquote{font-family:'Bodoni Moda',serif;font-size:24px;line-height:1.35;color:var(--blanco);border-left:1px solid #6f665c;padding-left:18px;margin-top:22px}
+.oficio .prensa{margin-top:22px;font-size:15px;color:#a99d8f}
+@media(min-width:900px){.oficio .cont{grid-template-columns:1fr 1fr;align-items:center}}
+
+.obras{display:flex;gap:8px;overflow-x:auto;margin:36px -22px 0;padding:0 22px 8px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.obras figure{flex:0 0 62%;max-width:300px;scroll-snap-align:start}
+.obras img{width:100%;aspect-ratio:9/15;object-fit:cover}
+.obras figcaption{font-size:14px;color:var(--mut);margin-top:8px}
+
+.form{background:var(--blanco);padding:28px 22px;margin-top:36px;display:grid;gap:24px;max-width:760px}
+.paso h3{font:500 15px Jost,sans-serif;color:var(--mut);margin-bottom:10px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops button{font:400 15px Jost,sans-serif;color:var(--tinta);background:none;border:1px solid #cfc6b9;border-radius:999px;padding:8px 15px;cursor:pointer}
+.ops button[aria-pressed=true]{background:var(--tinta);color:var(--blanco);border-color:var(--tinta)}
+.form input,.form textarea{display:block;width:100%;font:400 17px Jost,sans-serif;color:var(--tinta);background:var(--lino);border:1px solid #d8cfc2;padding:12px}
+.form textarea{min-height:80px;resize:vertical}
+.msg{font-size:15px;color:var(--mut);white-space:pre-line;border-left:2px solid var(--taupe);padding-left:14px}
+.enviar{justify-self:start;background:var(--tinta);color:var(--blanco);text-decoration:none;font:500 16px Jost,sans-serif;padding:14px 24px;border-radius:999px}
+
+footer{border-top:1px solid #d3cabd;padding:34px 0 calc(34px + env(safe-area-inset-bottom))}
+footer .cont{display:grid;gap:18px}
+footer .d span{display:block;font-size:13px;color:var(--mut)}
+footer .d a,footer .d b{font-family:'Bodoni Moda',serif;font-weight:400;font-size:21px;text-decoration:none}
+@media(min-width:800px){footer .cont{grid-template-columns:repeat(4,1fr)}}
+:focus-visible{outline:2px solid var(--taupe);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="firma" href="#"><b>Atelier de Couture</b><span>Patricia Clamer · Funes</span></a>
+  <a class="cita" href="#cita">Pedir una cita</a>
+</header>
+
+<div class="portada">
+  <h1>Cortinas hechas a medida, una por una.</h1>
+  <p>Confección de cortinados auténticos y asesoría personalizada para casas, obras y proyectos. Atendemos con cita previa.</p>
+  <div class="panos">
+    <img src="comedor.jpg" alt="Cortinas de voile blanco y paños grises en un comedor con ventanal">
+    <img src="voile.jpg" alt="Patricia acomodando un cortinado de voile blanco">
+    <img src="lino.jpg" alt="Cortinado de lino color arena en un living con vigas de madera">
+  </div>
+</div>
+
+<section id="servicios"><div class="cont">
+  <h2>Qué hacemos</h2>
+  <div class="servicios">
+    <article class="serv"><img src="living.jpg" alt="Cortinas a medida en un living con revestimiento de madera" loading="lazy"><div><h3>Cortinados a medida</h3><p>Cada cortina se diseña para su ventana: la caída, la tela y la textura se eligen según el ambiente y la luz.</p></div></article>
+    <article class="serv"><img src="doble-altura.jpg" alt="Patricia midiendo un ventanal de doble altura en una obra" loading="lazy"><div><h3>Obras y proyectos</h3><p>Asesoría para arquitectos, constructoras y casas en obra: medimos, planificamos y definimos cada detalle con tiempo.</p></div></article>
+    <article class="serv"><img src="altillo.jpg" alt="Voile blanco en una ventana triangular de un altillo" loading="lazy"><div><h3>Ventanas difíciles</h3><p>Dobles alturas, ventanas en ángulo y ambientes amplios: piezas únicas para espacios que no admiten una cortina estándar.</p></div></article>
+  </div>
+</div></section>
+
+<section class="oficio"><div class="cont">
+  <div>
+    <h2>El oficio, en el taller</h2>
+    <p class="bajada" style="color:#cbc2b6">Cada etapa se hace a medida: la toma de medidas, el corte, la confección y la colocación.</p>
+    <blockquote>Diseñar cortinas es mucho más que una cuestión estética.</blockquote>
+    <p class="prensa">Su trabajo apareció en Caras y en Marie Claire.</p>
+  </div>
+  <div class="fotos">
+    <img src="corte.jpg" alt="Patricia cortando una tela blanca en la mesa del taller" loading="lazy">
+    <img src="tela-gris.jpg" alt="Patricia desplegando una tela gris en el taller" loading="lazy">
+  </div>
+</div></section>
+
+<section id="obras"><div class="cont">
+  <h2>Obras recientes</h2>
+  <div class="obras">
+    <figure><img src="grises.jpg" alt="Cortinados grises de piso a techo" loading="lazy"><figcaption>Paños grises de piso a techo</figcaption></figure>
+    <figure><img src="balcon.jpg" alt="Voile blanco en un ventanal de un departamento" loading="lazy"><figcaption>Voile en un ventanal</figcaption></figure>
+    <figure><img src="ventanal.jpg" alt="Cortinas de color piedra en un ventanal con árboles" loading="lazy"><figcaption>Ventanal al jardín</figcaption></figure>
+    <figure><img src="taller-voile.jpg" alt="Prueba de un cortinado de voile en el taller" loading="lazy"><figcaption>Prueba en el taller</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="cita" style="padding-top:20px"><div class="cont">
+  <h2>Pedí una cita</h2>
+  <p class="bajada">Contanos un poco sobre tu proyecto y coordinamos un día para verlo.</p>
+  <div class="form">
+    <div class="paso"><h3>¿Para qué ambiente?</h3><div class="ops" id="amb"></div></div>
+    <div class="paso"><h3>¿Qué estás buscando?</h3><div class="ops" id="tipo"></div></div>
+    <div class="paso"><h3>¿Es una casa habitada o una obra?</h3><div class="ops" id="etapa"></div></div>
+    <div class="paso"><h3>¿Algo más? (medidas aproximadas, barrio, fecha de entrega de la obra)</h3><textarea id="nota" placeholder="Ej: ventanal de 4 m en el living, Kentucky"></textarea></div>
+    <div class="msg" id="msg" aria-live="polite"></div>
+    <a class="enviar" id="enviar" href="#">Enviar por WhatsApp</a>
+  </div>
+</div></section>
+
+<footer><div class="cont">
+  <div class="d"><span>Atelier</span><a href="https://www.google.com/maps/search/?api=1&query=General+L%C3%B3pez+2179+Funes" target="_blank" rel="noopener">Gral. López 2179, P1 Of. 4</a></div>
+  <div class="d"><span>Atención</span><b>Con cita previa</b></div>
+  <div class="d"><span>WhatsApp</span><a id="wa2" href="#">341 349-7534</a></div>
+  <div class="d"><span>Instagram</span><a href="https://www.instagram.com/patriciaclamer/" target="_blank" rel="noopener">@patriciaclamer</a></div>
+</div></footer>
+
+<script>
+const WA='5493413497534';
+const $=s=>document.querySelector(s);
+const sel={};
+const G={amb:['Living','Comedor','Dormitorio','Doble altura','Toda la casa','Oficina o local'],tipo:['Voile o tela liviana','Blackout','Las dos combinadas','Quiero asesoramiento'],etapa:['Casa habitada','Obra en construcción','Proyecto de arquitecto']};
+for(const [id,ops] of Object.entries(G)){
+  $('#'+id).innerHTML=ops.map(o=>`<button type="button" aria-pressed="false">${o}</button>`).join('');
+  document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));sel[id]=b.textContent;armar()});
+}
+$('#nota').oninput=armar;
+function armar(){
+  let t='Hola Patricia! Quería pedir una cita para unas cortinas.';
+  if(sel.amb)t+=`\nAmbiente: ${sel.amb}`;
+  if(sel.tipo)t+=`\nBusco: ${sel.tipo}`;
+  if(sel.etapa)t+=`\nEs: ${sel.etapa}`;
+  const n=$('#nota').value.trim(); if(n)t+=`\n${n}`;
+  $('#msg').textContent=t;
+  $('#enviar').href='https://api.whatsapp.com/send?phone='+WA+'&text='+encodeURIComponent(t);
+}
+armar();
+$('#wa2').href='https://api.whatsapp.com/send?phone='+WA+'&text='+encodeURIComponent('Hola Patricia! Te escribo desde la página.');
+</script>
+</body>
+</html>
