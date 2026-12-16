@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gialo Café · Carta</title>
+<meta name="description" content="La carta de Gialo Café, Funes: desayunos, meriendas, panadería, brunch, sandwiches, ensaladas, picadas y café.">
+<meta property="og:title" content="Gialo Café · Carta">
+<meta property="og:description" content="Café, brunch y amigos. Av. Arturo Illia 1348, Funes.">
+<meta property="og:image" content="https://vittoriosacconi.github.io/gialo/cafe.jpg">
+<meta name="theme-color" content="#f6c90e">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--amarillo:#f6c90e;--papel:#f3eee2;--papel2:#e9e2d0;--tinta:#1f1c17;--mut:#6d665a;--linea:#d6ccb6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:112px}
+body{background:var(--papel);color:var(--tinta);font:400 15.5px/1.5 Lato,sans-serif;-webkit-font-smoothing:antialiased}
+.mono{font-family:'DM Mono',monospace;font-weight:400}
+
+.portada{position:relative;padding:22px 20px 26px;overflow:hidden}
+.sol{position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;background:var(--amarillo)}
+.portada .top{position:relative;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut)}
+.portada .top b{font-family:'DM Mono',monospace;font-weight:500;font-size:22px;color:var(--tinta);letter-spacing:.06em}
+.portada h1{position:relative;font-family:'DM Mono',monospace;font-weight:400;font-size:clamp(34px,10vw,64px);line-height:1.05;margin-top:44px;letter-spacing:-.02em}
+.portada .ahora{position:relative;margin-top:16px;font-size:16px;color:var(--tinta);max-width:28em}
+.portada .ahora a{font-weight:900;color:var(--tinta);text-decoration-color:var(--amarillo);text-decoration-thickness:3px;text-underline-offset:3px}
+.portada .hor{position:relative;margin-top:10px;font-size:13.5px;color:var(--mut)}
+.fotos{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:6px;margin-top:22px}
+.fotos img{width:100%;height:100%;object-fit:cover;display:block}
+.fotos .alta{grid-row:1/3;aspect-ratio:3/4.2}
+
+.barra{position:sticky;top:0;z-index:5;background:rgba(243,238,226,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.indice{display:flex;gap:4px;overflow-x:auto;padding:10px 12px;scrollbar-width:none}
+.indice::-webkit-scrollbar{display:none}
+.indice a{flex:none;text-decoration:none;font-family:'DM Mono',monospace;font-size:13.5px;color:var(--mut);padding:6px 10px;border-radius:999px}
+.indice a.on{background:var(--amarillo);color:var(--tinta)}
+
+main{max-width:660px;margin:0 auto;padding:0 20px 40px}
+section{padding-top:36px}
+h2{font-family:'DM Mono',monospace;font-weight:500;font-size:24px;letter-spacing:-.01em;text-transform:uppercase}
+h2:before{content:"["}
+h2:after{content:"]"}
+.nota{font-size:13.5px;color:var(--mut);margin-top:4px}
+.it{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--linea)}
+.it h3{font-weight:900;font-size:15.5px;line-height:1.3}
+.it h3 small{font-weight:400;font-size:14px;color:var(--mut)}
+.it .p{font-family:'DM Mono',monospace;font-size:14.5px;white-space:nowrap}
+.it p{grid-column:1/2;color:var(--mut);font-size:14px}
+.foto{margin:30px -20px 0}
+.foto img{display:block;width:100%;max-height:360px;object-fit:cover}
+
+/* café por tamaño */
+.tam{display:flex;gap:6px;margin:14px 0 4px}
+.tam button{flex:1;font:500 14px 'DM Mono',monospace;color:var(--tinta);background:none;border:1.5px solid var(--tinta);border-radius:999px;padding:9px 0;cursor:pointer}
+.tam button[aria-pressed=true]{background:var(--tinta);color:var(--amarillo)}
+.tazas{display:none}
+.tazas.on{display:block}
+
+footer{background:var(--amarillo);padding:36px 20px calc(40px + env(safe-area-inset-bottom));text-align:center;margin-top:20px}
+footer h2{font-size:26px}
+footer h2:before,footer h2:after{content:""}
+footer p{margin-top:6px}
+.btns{display:flex;flex-direction:column;gap:10px;max-width:320px;margin:18px auto 0}
+.btns a{display:block;text-decoration:none;font-weight:900;padding:13px;border-radius:999px;border:2px solid var(--tinta);color:var(--tinta)}
+.btns a.lleno{background:var(--tinta);color:var(--amarillo)}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
+@media(min-width:760px){.portada{padding:30px 6vw 30px}.fotos{grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto;max-width:900px}.fotos .alta{grid-row:auto;aspect-ratio:auto}.fotos img{aspect-ratio:1/1}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="portada">
+  <div class="sol" aria-hidden="true"></div>
+  <div class="top"><b>GIALO</b><span>Av. Arturo Illia 1348</span></div>
+  <h1>Café, brunch y amigos.</h1>
+  <p class="ahora" id="ahora"></p>
+  <p class="hor">Lunes a sábados de 7:30 a 13 y de 16 a 20 · Domingos de 9 a 13 y de 16 a 20</p>
+  <div class="fotos">
+    <img class="alta" src="frente.jpg" alt="El frente amarillo de Gialo, con mesas en la vereda">
+    <img src="cafe.jpg" alt="Café con leche en taza amarilla y una cookie">
+    <img src="chipa.jpg" alt="Sandwich de chipá con jamón y queso">
+  </div>
+</header>
+
+<div class="barra"><nav class="indice" id="indice" aria-label="Secciones"></nav></div>
+
+<main id="carta"></main>
+
+<footer>
+  <h2 class="mono">Te esperamos</h2>
+  <p>Av. Arturo Illia 1348, Funes</p>
+  <div class="btns">
+    <a class="lleno" id="wa" href="#">Escribinos por WhatsApp</a>
+    <a href="https://www.instagram.com/gialocafe_/" target="_blank" rel="noopener">@gialocafe_</a>
+    <a href="https://g.page/r/Cbm_G88HLkZYEAE/review" target="_blank" rel="noopener">Calificá tu experiencia</a>
+  </div>
+</footer>
+
+<script>
+const WA='5493415945053';
+const $=s=>document.querySelector(s);
+const fmt=n=>typeof n==='number'?'$'+n.toLocaleString('es-AR'):n;
+const CARTA=[
+ {id:'desayunos',t:'Desayunos & meriendas',i:[
+  ['De campo','Tostada de pan de molde blanco o multisemillas, dip de queso untable, fetas de jamón y queso, y jugo de naranja.',18000],
+  ['Tradicional','Tostada de pan de molde blanco o multisemillas, dip de queso untable, dip de mermelada casera de estación y jugo de naranja. Con tostada de masa madre, +$1.000.',13500],
+  ['Clásico','Con 2 medialunas o 2 chipás.',9000],
+  ['Sport','Omelette relleno de queso, frutos secos y jugo de naranja.',15500],
+  ['Poderoso','Bowl de yogurt natural, frutas de estación y granola. Miel opcional.',18500],
+  ['Avocado','Avocado toast: tostada de pan de masa madre con palta con limón, huevo 6 minutos y tomates cherry, y jugo de naranja.',16500]]},
+ {id:'cafe',t:'Café',cafe:true,n:'Leche de almendras o descremada: +$1.100.'},
+ {id:'panaderia',t:'Panadería',foto:'medialunas.jpg',i:[
+  ['Medialunas','',2200],['Medialunas <small>con jamón y queso</small>','',6400],['Medialuna <small>con pastelera</small>','',4000],
+  ['Croissant','',8100],['Croissant <small>con dulce de leche</small>','',10700],['Croissant <small>con pastelera</small>','',9000],
+  ['Croissant <small>de pastelera de chocolate y ganache de pistachos</small>','',14000],['Croissant <small>con jamón y queso</small>','',13500],
+  ['Danesa <small>con pastelera</small>','',10600],['Alfajor sablée <small>de dulce de leche</small>','',1400],['Alfajor sablée <small>de chocolate</small>','',1600],
+  ['Cookie kids','',4200],['Cookie New York <small>con chips de chocolate</small>','',5000],['Cookie <small>de manzana y canela</small>','',6000],['Cookie pistacho','',8500],
+  ['Chipá','',1500],['Scon de queso','',4200]]},
+ {id:'brunch',t:'Brunch & salados',i:[
+  ['Bowl yogur','Frutas de estación, granola y miel.',14000],
+  ['Avocado toast','Tostada de pan de masa madre con palta con limón, huevo 6 minutos y tomates cherry.',10400],
+  ['Sandwich de chipá','',9000],['Omelette','',6000],['Huevos revueltos','Con una tostada de pan multisemilla.',5000],
+  ['Feta de jamón','',2000],['Feta de queso','',1200]]},
+ {id:'sandwiches',t:'Sandwiches',i:[
+  ['Tostado Luis Carlos','Jamón y queso con manteca especiada de la casa.',17500],
+  ['Tostado Luis Carlitos','Jamón y queso con kétchup.',17500],
+  ['Focaccia de crudo y rúcula','',18500],
+  ['Focaccia de mortadela y pesto','',12000]]},
+ {id:'ensaladas',t:'Ensaladas',i:[
+  ['Gialo','Rúcula, zanahoria, choclo, fideos, pollo salteado y vinagreta Gialo.','Consultar'],
+  ['Elisa','Tomate, albahaca, cubos de queso y aceitunas.','Consultar'],
+  ['Ernestina','Queso azul, peras, rúcula y nueces.','Consultar']]},
+ {id:'picadas',t:'Picadas',i:[
+  ['Tabla de fiambres','Mortadela, jamón cocido, jamón crudo, salame, queso reggianito, queso tybo, aceitunas, maní, zanahoria, hummus de garbanzo y pan baguette.','Consultar'],
+  ['Tabla de quesos','Gouda, goya, azul, tybo, maní, tomates cherry, uvas, nueces, almendras y pan baguette.','Consultar']]},
+ {id:'bebidas',t:'Infusiones & bebidas',i:[
+  ['Submarino','',6600],['Té negro','',3000],['Té negro con leche','',3300],['Mate cocido','',3000],['Mate cocido con leche','',3300],
+  ['Ice latte','',5800],['Ice moka','',5800],
+  ['Limonada con jengibre <small>1 litro</small>','',8000],['Exprimido de naranja','',6000],['Frutos rojos y naranja <small>1 litro</small>','',12000],
+  ['Licuado de banana <small>con agua o leche</small>','',5500],['Licuado de frutilla <small>con agua o leche</small>','',5500],
+  ['Jugo detox naranja','Zanahoria, manzana verde y ananá.','Consultar'],
+  ['Jugo detox verde','Espinaca, pepino, manzana verde, limón y jengibre.','Consultar'],
+  ['Jugo detox rojo','Remolacha, manzana verde, limón y jengibre.','Consultar']]}
+];
+const CAFE={
+ chico:[['Espresso','1 shot de café.',3200],['Cortado','1 shot de café y leche.',3400],['Lágrima','½ shot de café y leche.',2700],['Café chico','1 shot de café y agua.',3200]],
+ mediano:[['Americano','2 shots de café y agua.',5200],['Cortado doble','2 shots de café y leche.',6200],['Café con leche','1 shot de café y leche.',5000],['Lágrima','½ shot de café y leche.',4400],['Espresso doble','2 shots de café.',5200],['Moka','Café, chocolate y leche.',5500],['Capuchino','Café, leche y cacao o canela.',5200]],
+ grande:[['Lágrima','1 shot de café y leche.',4800],['Café con leche','2 shots de café y leche.',5500],['Americano','2 shots de café y agua.',5400],['Cortado','2 shots de café y leche.',6800],['Moka','2 shots de café, chocolate y leche.',6800],['Capuchino','2 shots de café, leche y cacao o canela.',6600]]};
+const it=([a,b,c])=>`<div class="it"><h3>${a}</h3><span class="p">${fmt(c)}</span>${b?`<p>${b}</p>`:''}</div>`;
+$('#carta').innerHTML=CARTA.map(s=>`
+ ${s.foto?`<div class="foto"><img src="${s.foto}" alt="Croissants recién horneados en la bandeja" loading="lazy"></div>`:''}
+ <section id="${s.id}"><h2>${s.t}</h2>${s.n?`<p class="nota">${s.n}</p>`:''}
+ ${s.cafe?`<div class="tam" role="group" aria-label="Tamaño">${['chico','mediano','grande'].map((k,i)=>`<button type="button" data-k="${k}" aria-pressed="${i===1}">${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</div>${Object.entries(CAFE).map(([k,v])=>`<div class="tazas${k==='mediano'?' on':''}" data-k="${k}">${v.map(it).join('')}</div>`).join('')}`:(s.i||[]).map(it).join('')}
+ </section>`).join('');
+document.querySelectorAll('.tam button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tam button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('.tazas').forEach(t=>t.classList.toggle('on',t.dataset.k===b.dataset.k));
+});
+$('#indice').innerHTML=CARTA.map(s=>`<a href="#${s.id}" data-id="${s.id}">${s.t}</a>`).join('');
+const links=[...document.querySelectorAll('#indice a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>{const on=a.dataset.id===e.target.id;a.classList.toggle('on',on);if(on){const n=$('#indice');n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}})}),{rootMargin:'-120px 0px -60% 0px'});
+document.querySelectorAll('main section').forEach(s=>io.observe(s));
+/* según la hora, a qué sección ir */
+const h=new Date().getHours()+new Date().getMinutes()/60;
+let txt;
+if(h<11.5)txt='Es hora de <a href="#desayunos">desayunar</a>.';
+else if(h<13)txt='Para el mediodía: <a href="#brunch">brunch</a>, <a href="#sandwiches">sandwiches</a> o <a href="#ensaladas">ensaladas</a>.';
+else if(h<16)txt='Abrimos de nuevo a las 16. Mirá la <a href="#desayunos">merienda</a>.';
+else if(h<20)txt='Es hora de <a href="#desayunos">merendar</a>.';
+else txt='Mañana abrimos temprano. Mirá los <a href="#desayunos">desayunos</a>.';
+$('#ahora').innerHTML=txt;
+$('#wa').href='https://api.whatsapp.com/send?phone='+WA+'&text='+encodeURIComponent('Hola Gialo! ');
+</script>
+</body>
+</html>
