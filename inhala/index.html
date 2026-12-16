@@ -24,9 +24,10 @@ body{background:var(--crudo);color:var(--tinta);font:400 15.5px/1.5 'Nunito Sans
 .portada .top b{font-family:Fraunces,serif;font-size:22px;color:var(--crudo);letter-spacing:-.01em}
 .portada h1{font-family:Fraunces,serif;font-weight:500;font-size:clamp(42px,12vw,76px);line-height:.98;margin-top:34px;letter-spacing:-.02em}
 .portada p{color:#c8d6c4;margin-top:12px;max-width:28em;font-size:16px}
-.portada .hoy{display:inline-block;margin-top:16px;background:var(--brote);color:var(--monte);font-weight:700;font-size:13.5px;border-radius:999px;padding:5px 12px}
-.portada .fotos{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;margin:26px -20px 0;height:min(70vw,380px)}
-.portada .fotos img{width:100%;height:100%;object-fit:cover}
+.portada .hoy{display:inline-block;justify-self:start;margin-top:16px;background:var(--brote);color:var(--monte);font-weight:700;font-size:13.5px;border-radius:999px;padding:5px 12px}
+.portada .fotos{margin:26px -20px 0}
+.portada .fotos img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 50%}
+@media(min-width:760px){.portada{display:grid;grid-template-columns:1fr 440px;gap:0 40px;padding:28px 6vw 0}.portada .top{grid-column:1/-1}.portada .fotos{grid-column:2;grid-row:2/6;margin:26px 0 0;align-self:end}.portada .fotos img{border-radius:14px 14px 0 0}}
 
 .barra{position:sticky;top:0;z-index:5;background:rgba(245,241,230,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--crudo2)}
 .indice{display:flex;gap:6px;overflow-x:auto;padding:12px 16px 8px;scrollbar-width:none}
@@ -75,7 +76,7 @@ footer p{margin-top:6px}
   <h1>Comé natural, viví liviano.</h1>
   <p>Almuerzos, sandwiches en pan integral, jugos naturales y café. Lunes a sábados de 9 a 20 y domingos de 9 a 13.</p>
   <span class="hoy" id="hoy"></span>
-  <div class="fotos"><img src="wrap.jpg" alt="Wrap keto con ensalada fresca"><img src="tostado.jpg" alt="Tostada con huevo y palta y un jugo natural"></div>
+  <div class="fotos"><img src="wrap.jpg" alt="Wrap con ensalada fresca"></div>
 </header>
 
 <div class="barra">
