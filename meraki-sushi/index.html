@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meraki Sushi · Carta</title>
+<meta name="description" content="La carta de Meraki Sushi, take away en Funes: rolls, veggie rolls, combinados, barcos y puentes, ensaladas y extras.">
+<meta property="og:title" content="Meraki Sushi · Carta">
+<meta property="og:description" content="Sushi take away en Funes. Delivery a Funes, Fisherton y Rosario.">
+<meta property="og:image" content="https://vittoriosacconi.github.io/meraki-sushi/mesa.jpg">
+<meta name="theme-color" content="#f3ebe0">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--papel:#f3ebe0;--papel2:#e9dccb;--teja:#c0582a;--teja2:#9c4320;--tinta:#2b211b;--mut:#7c6b5e;--linea:#ddcdb9}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--papel);color:var(--tinta);font:400 15.5px/1.5 Figtree,sans-serif;-webkit-font-smoothing:antialiased}
+.portada{display:grid;gap:22px;padding:24px 20px 0}
+.top{display:flex;justify-content:space-between;align-items:baseline;font-size:13.5px;color:var(--mut)}
+.top b{font-family:'Young Serif',serif;font-weight:400;font-size:24px;color:var(--tinta);letter-spacing:.04em}
+h1{font-family:'Young Serif',serif;font-weight:400;font-size:clamp(34px,10vw,62px);line-height:1.04;max-width:12em}
+.info{font-size:14.5px;color:var(--mut)}
+.info strong{color:var(--tinta);font-weight:700}
+.promo{background:var(--teja);color:#fff7ee;border-radius:4px;padding:10px 14px;font-weight:500;font-size:14.5px}
+.fotos{display:grid;grid-template-columns:2fr 1fr;gap:6px;margin:0 -20px}
+.fotos img{width:100%;height:100%;object-fit:cover;display:block}
+.fotos .grande{grid-row:1/3;aspect-ratio:1/1}
+.fotos img:not(.grande){aspect-ratio:auto}
+
+/* cuántos son */
+.cuantos{background:var(--tinta);color:var(--papel);margin:30px -20px 0;padding:26px 20px}
+.cuantos h2{color:var(--papel)}
+.cuantos p{color:#cdbfae;font-size:14.5px;margin-top:4px}
+.stepper{display:flex;align-items:center;gap:16px;margin-top:18px}
+.stepper button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--papel);background:none;color:var(--papel);font-size:22px;cursor:pointer}
+.stepper output{font-family:'Young Serif',serif;font-size:40px;min-width:2ch;text-align:center}
+.stepper span{color:#cdbfae}
+.reco{margin-top:16px;border-top:1px solid #4a3c33;padding-top:14px}
+.reco b{font-family:'Young Serif',serif;font-weight:400;font-size:24px;display:block}
+.reco .pr{color:#f0a479;font-weight:700}
+.reco small{display:block;color:#cdbfae;margin-top:4px}
+
+.barra{position:sticky;top:0;z-index:5;background:rgba(243,235,224,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+.indice{display:flex;gap:2px;overflow-x:auto;padding:10px 12px;scrollbar-width:none}
+.indice::-webkit-scrollbar{display:none}
+.indice a{flex:none;text-decoration:none;font-size:13.5px;color:var(--mut);padding:5px 11px;border-radius:999px}
+.indice a.on{background:var(--teja);color:#fff7ee}
+
+main{max-width:680px;margin:0 auto;padding:0 20px 40px}
+section{padding-top:34px}
+h2{font-family:'Young Serif',serif;font-weight:400;font-size:27px}
+.nota{font-size:13.5px;color:var(--mut);margin-top:3px}
+.it{display:grid;grid-template-columns:1fr auto;gap:1px 14px;padding:12px 0;border-bottom:1px solid var(--linea)}
+.it h3{font-weight:700;font-size:15.5px}
+.it h3 small{font-weight:400;color:var(--mut);font-size:13.5px}
+.it h3 .new{font-size:11px;font-weight:700;color:var(--teja);margin-left:6px;letter-spacing:.04em}
+.it .p{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.it p{grid-column:1/2;color:var(--mut);font-size:14px}
+.foto{margin:30px -20px 0}
+.foto img{width:100%;max-height:380px;object-fit:cover;display:block}
+footer{background:var(--teja);color:#fff7ee;padding:36px 20px calc(40px + env(safe-area-inset-bottom));text-align:center;margin-top:24px}
+footer h2{font-size:30px}
+footer p{margin-top:6px;opacity:.9}
+.btns{display:flex;flex-direction:column;gap:10px;max-width:320px;margin:20px auto 0}
+.btns a{display:block;text-decoration:none;font-weight:700;padding:13px;border-radius:999px;border:1.5px solid #fff7ee;color:#fff7ee}
+.btns a.lleno{background:#fff7ee;color:var(--teja2)}
+:focus-visible{outline:3px solid var(--teja);outline-offset:2px}
+@media(min-width:760px){.portada{padding:32px 6vw 0;grid-template-columns:1fr 1fr;align-items:end}.portada .fotos{grid-column:1/3;margin:0}.cuantos{margin:30px 0 0;border-radius:6px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="portada">
+  <div>
+    <div class="top"><b>MERAKI</b><span>Sushi · take away</span></div>
+    <h1 style="margin-top:26px">Sushi take away en Funes.</h1>
+  </div>
+  <div>
+    <p class="info"><strong>Martes a sábados, de 14 a 21:30.</strong> Pedidos con anticipación. Delivery a Funes, Fisherton y Rosario. Ruta 9 972, Funes.</p>
+    <p class="promo" style="margin-top:14px">Todos los días, 10% OFF en efectivo para take away.</p>
+  </div>
+  <div class="fotos">
+    <img class="grande" src="mesa.jpg" alt="Bandeja con niguiris y rolls sobre la mesa">
+    <img src="combinado.jpg" alt="Combinado de rolls en su caja">
+    <img src="salmon.jpg" alt="Wok de vegetales con láminas de salmón">
+  </div>
+</header>
+
+<div class="barra"><nav class="indice" id="indice" aria-label="Secciones"></nav></div>
+
+<main>
+  <div class="cuantos" id="cuantos">
+    <h2>¿Cuántos son?</h2>
+    <p>Te decimos qué combinado, barco o puente pedir.</p>
+    <div class="stepper"><button type="button" id="menos" aria-label="Uno menos">−</button><output id="n" aria-live="polite">2</output><button type="button" id="mas" aria-label="Uno más">+</button><span id="np">personas</span></div>
+    <div class="reco" id="reco"></div>
+  </div>
+  <div id="carta"></div>
+</main>
+
+<footer>
+  <h2>Hacé tu pedido</h2>
+  <p>Martes a sábados de 14 a 21:30 · Ruta 9 972, Funes</p>
+  <div class="btns">
+    <a class="lleno" id="wa" href="#">Pedir por WhatsApp</a>
+    <a href="https://www.instagram.com/meraki.takeaway/" target="_blank" rel="noopener">@meraki.takeaway</a>
+  </div>
+</footer>
+
+<script>
+const WA='5493413736589';
+const $=s=>document.querySelector(s);
+const fmt=n=>'$'+n.toLocaleString('es-AR');
+const NEW=' <span class="new">NUEVO</span>';
+const CARTA=[
+ {id:'rolls',t:'Rolls',n:'Armá tu combinado eligiendo roll entero (8 piezas) o medio roll (4 piezas). Precio por roll entero.',i:[
+  ['Hot Roll Salmón','Arroz blanco relleno de salmón, palta o zanahoria y queso crema, rebozado en panko.',20900],
+  ['Hot Roll Langostino','Arroz blanco relleno de langostino, palta o zanahoria y queso crema, rebozado en panko.',20900],
+  ['Phila Roll Palta o Mango','Arroz blanco relleno de salmón, palta y queso crema, cubierto de palta o mango.',20900],
+  ['Phila Roll Sésamo','Arroz blanco relleno de salmón, palta y queso crema, cubierto de semillas de sésamo.',20500],
+  ['Crazy Roll','Arroz blanco relleno de langostino, palta y queso crema, con cubierta de salmón y caviar negro.',20900],
+  ['Crazy Roll Ahumado','Arroz blanco relleno de langostino, palta y queso crema, con cubierta de salmón ahumado.',21500],
+  ['Crazy Roll Sésamo','Arroz blanco relleno de langostino, palta y queso crema, cubierto de semillas de sésamo.',20500],
+  ['California Roll','Arroz blanco relleno de kani kama, palta y queso crema, cubierto con semillas de sésamo.',19900],
+  ['Cover Red Tuna','Arroz blanco relleno de cebolla caramelizada, queso crema y mango, con cubierta de atún rojo.',21500],
+  ['Meraki','Arroz negro relleno de langostino panizado, guacamole y queso crema, cubierto con batatas fritas.',20900],
+  ['Meraki Salmón','Arroz blanco relleno de salmón, zanahoria cocida en teriyaki y queso crema, con batatas fritas y salsa fuji.',20900],
+  ['Meraki Spring Roll','Arroz blanco relleno de langostino panizado, queso crema y mango, con cubierta de palta.',20900],
+  ['Meraki Red','Arroz negro relleno de salmón, tomate disecado, rúcula y queso crema, con sésamo y salsa roja de teriyaki.',20900],
+  ['Meraki Red Ahumado','Arroz negro relleno de salmón ahumado, tomate disecado, rúcula y queso crema, cubierto con sésamo.',21500],
+  ['Tuna Roll','Arroz blanco relleno de atún y queso crema, cubierto con guacamole.',19900],
+  ['Tamago','Roll de tamago relleno de palta, salmón y queso crema, con batatas fritas y salsa de maracuyá.',20500],
+  ['Tamago Phila','Roll de tamago relleno de salmón y palta, cubierto de almendras caramelizadas.',20900],
+  ['Tamago Salmón','Roll de tamago relleno de salmón, palta y queso, con salsa de sésamo.',20900],
+  ['Salmón Roll','Arroz blanco relleno de pasta de salmón cocido y queso crema, con almendras caramelizadas.',19900],
+  ['Sweet Red Tuna','Arroz blanco relleno de cebolla caramelizada, atún rojo, rúcula y queso crema, con chips de remolacha.',21900]]},
+ {id:'veggie',t:'Veggie rolls',n:'Roll entero (8 piezas) o medio roll (4 piezas).',i:[
+  ['Tokio Roll','Zanahoria cocida en teriyaki, rúcula, queso crema y tomates disecados, cubierto con sésamo.',17500],
+  ['Osaka Roll','Zanahoria cocida en teriyaki, cebollas caramelizadas y queso crema, con chips de remolacha.',17500],
+  ['Chiba Roll','Palta, zanahoria cocida en teriyaki y queso crema, cubierto con batatas fritas.',17500],
+  ['Kioto Roll','Mango, palta y queso crema, cubierto con palta o mango y azúcar negra caramelizada o togarashi.',17500],
+  ['Nagasaki Roll','Láminas de pepino, palta y queso crema, con guacamole.',17500],
+  ['Hot Roll Veggie'+NEW,'Palta, zanahoria y queso crema, rebozado en panko.',17900]]},
+ {id:'combinados',t:'Combinados',foto:['combinado.jpg','Combinado de rolls'],i:[
+  ['10 piezas','',22500],['10 piezas vegetarianas','',20500],
+  ['15 piezas','',34000],['15 piezas vegetarianas','',30500],['15 piezas full salmón','',36000],
+  ['20 piezas','',45000],['30 piezas','',68000],['45 piezas','',102000],['60 piezas','',136000]]},
+ {id:'barcos',t:'Barcos y puentes',n:'Los barcos y puentes se devuelven en el local, de martes a sábados de 14 a 21.',i:[
+  ['Barco de 60 piezas <small>4 personas</small>','',136000],['Barco de 75 piezas <small>5 personas</small>','',170000],['Barco de 90 piezas <small>6 personas</small>','',204000],
+  ['Puente de 105 piezas <small>7 personas</small>','',238000],['Puente de 120 piezas <small>8 personas</small>','',272200],
+  ['Puente de 135 piezas <small>9 personas</small>','',306000],['Puente de 150 piezas <small>10 personas</small>','',340000]]},
+ {id:'ensaladas',t:'Ensaladas Meraki Fusión',i:[
+  ['Salmón','Colchón de arroz aderezado con su, palta, mango, almendras caramelizadas, batatas fritas, sésamo y salsa de maracuyá.',25900],
+  ['Langostino','Colchón de arroz aderezado con su, langostinos, palta, mango, almendras caramelizadas, batatas fritas, sésamo y salsa de maracuyá.',25900],
+  ['Veggie'+NEW,'',19900]]},
+ {id:'extras',t:'Extras',foto:['salmon.jpg','Wok con salmón'],i:[
+  ['Sashimi de salmón <small>4 unidades</small>','',17500],['Geishas de salmón <small>5 unidades</small>','',17500],
+  ['Niguiris de salmón <small>4 unidades</small>','',17500],['Niguiris de langostino <small>4 unidades</small>','',17500],
+  ['Temaki de salmón','',17500],['Temaki de langostino','',17500],
+  ['Arrolladito primavera <small>4 unidades</small>'+NEW,'',10900],
+  ['Risotto de langostinos','',25900],['Wok de salmón','',25900],['Wok veggie','',24900],
+  ['Gyozas de salmón <small>5 unidades</small>','',13900],['Gyozas veggies <small>5 unidades</small>','',13500],
+  ['Langostinos panizados <small>5 unidades</small>','',17500],
+  ['Franui','Chocolate amargo o chocolate con leche.',8500]]}
+];
+const it=([a,b,c])=>`<div class="it"><h3>${a}</h3><span class="p">${fmt(c)}</span>${b?`<p>${b}</p>`:''}</div>`;
+$('#carta').innerHTML=CARTA.map(s=>`${s.foto?`<div class="foto"><img src="${s.foto[0]}" alt="${s.foto[1]}" loading="lazy"></div>`:''}<section id="${s.id}"><h2>${s.t}</h2>${s.n?`<p class="nota">${s.n}</p>`:''}${s.i.map(it).join('')}</section>`).join('');
+const NAV=[{id:'cuantos',t:'¿Cuántos son?'},...CARTA];
+$('#indice').innerHTML=NAV.map(s=>`<a href="#${s.id}" data-id="${s.id}">${s.t}</a>`).join('');
+const links=[...document.querySelectorAll('#indice a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>{const on=a.dataset.id===e.target.id;a.classList.toggle('on',on);if(on){const n=$('#indice');n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}})}),{rootMargin:'-80px 0px -60% 0px'});
+document.querySelectorAll('main section, #cuantos').forEach(s=>io.observe(s));
+
+/* 15 piezas por persona, como sus barcos y puentes */
+const OP=[[1,'15 piezas',34000],[2,'30 piezas',68000],[3,'45 piezas',102000],[4,'Barco de 60 piezas',136000],[5,'Barco de 75 piezas',170000],[6,'Barco de 90 piezas',204000],[7,'Puente de 105 piezas',238000],[8,'Puente de 120 piezas',272200],[9,'Puente de 135 piezas',306000],[10,'Puente de 150 piezas',340000]];
+let n=2;
+function pinta(){
+  $('#n').textContent=n;$('#np').textContent=n===1?'persona':'personas';
+  const o=OP[n-1];
+  $('#reco').innerHTML=`<b>${o[1]}</b><span class="pr">${fmt(o[2])}</span><small>${n>=4?'Se devuelve en el local de martes a sábados de 14 a 21. ':''}Con 10% OFF en efectivo take away: ${fmt(Math.round(o[2]*.9))}.</small>`;
+}
+$('#menos').onclick=()=>{if(n>1){n--;pinta()}};
+$('#mas').onclick=()=>{if(n<10){n++;pinta()}};
+pinta();
+$('#wa').href='https://api.whatsapp.com/send?phone='+WA+'&text='+encodeURIComponent('Hola Meraki! Quería hacer un pedido.');
+</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brutus · Pizzas, empanadas y carlitos</title>
+<meta name="description" content="La carta de Pizzería Brutus, Don Mateo, Funes: pizzas de 8 y 12 porciones, empanadas, carlitos y papas fritas.">
+<meta property="og:title" content="Brutus · Pizzería en Don Mateo, Funes">
+<meta property="og:description" content="Pizzas, empanadas y carlitos. De 19 a 23. Retiro y delivery.">
+<meta property="og:image" content="https://vittoriosacconi.github.io/brutus/medio.jpg">
+<meta name="theme-color" content="#1c2333">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#1c2333;--noche2:#252e42;--mostaza:#f3c331;--tomate:#d8402c;--crema:#f6efe2;--mut:#aeb5c3;--linea:#323c53}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--noche);color:var(--crema);font:400 16px/1.5 Rubik,sans-serif;-webkit-font-smoothing:antialiased}
+.portada{padding:22px 20px 0}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;color:var(--mut)}
+.top b{font-family:'Bowlby One',sans-serif;font-weight:400;font-size:22px;color:var(--mostaza);letter-spacing:.02em}
+.ahora{font-size:13.5px;border-radius:999px;padding:5px 11px;background:var(--noche2)}
+.ahora i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7bd389;margin-right:6px}
+.ahora.cerrado i{background:var(--tomate)}
+h1{font-family:'Bowlby One',sans-serif;font-weight:400;font-size:clamp(44px,13vw,92px);line-height:.95;margin-top:28px;text-transform:uppercase}
+h1 span{display:block;color:var(--mostaza)}
+.bajada{margin-top:14px;color:var(--mut);max-width:28em}
+.foto1{margin:22px -20px 0;position:relative}
+.foto1 img{width:100%;aspect-ratio:5/4;object-fit:cover;display:block}
+.cuadros{height:14px;background:conic-gradient(var(--tomate) 25%,var(--crema) 0 50%,var(--tomate) 0 75%,var(--crema) 0) 0 0/14px 14px}
+
+.barra{position:sticky;top:0;z-index:5;background:rgba(28,35,51,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+.indice{display:flex;gap:4px;overflow-x:auto;padding:10px 12px;scrollbar-width:none}
+.indice::-webkit-scrollbar{display:none}
+.indice a{flex:none;text-decoration:none;font-weight:500;font-size:14px;color:var(--mut);padding:6px 12px;border-radius:999px}
+.indice a.on{background:var(--mostaza);color:var(--noche)}
+main{max-width:680px;margin:0 auto;padding:0 20px 40px}
+section{padding-top:36px}
+h2{font-family:'Bowlby One',sans-serif;font-weight:400;font-size:30px;text-transform:uppercase;color:var(--mostaza)}
+.nota{color:var(--mut);font-size:14.5px;margin-top:2px}
+.tam{display:flex;gap:8px;margin-top:12px}
+.tam span{border:1.5px solid var(--crema);border-radius:999px;padding:4px 12px;font-size:13.5px;font-weight:500}
+.gustos{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin-top:12px}
+.gustos li{list-style:none;padding:9px 0;border-bottom:1px solid var(--linea);font-weight:500}
+.gustos li.casa{color:var(--mostaza)}
+.gustos li.casa small{display:block;font-weight:400;font-size:12.5px;color:var(--mut)}
+.foto{margin:32px -20px 0}
+.foto img{width:100%;max-height:380px;object-fit:cover;display:block}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+footer{background:var(--mostaza);color:var(--noche);padding:36px 20px calc(40px + env(safe-area-inset-bottom));text-align:center;margin-top:24px}
+footer h2{color:var(--noche)}
+footer p{margin-top:6px}
+.btns{display:flex;flex-direction:column;gap:10px;max-width:320px;margin:20px auto 0}
+.btns a{display:block;text-decoration:none;font-weight:700;padding:13px;border-radius:999px;border:2px solid var(--noche);color:var(--noche)}
+.btns a.lleno{background:var(--noche);color:var(--mostaza)}
+:focus-visible{outline:3px solid var(--mostaza);outline-offset:2px}
+@media(min-width:760px){.portada{padding:30px 6vw 0}.foto1{margin:26px 0 0}.foto1 img{aspect-ratio:16/7}.gustos{grid-template-columns:1fr 1fr 1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="portada">
+  <div class="top"><b>BRUTUS</b><span class="ahora" id="ahora"><i></i><span></span></span></div>
+  <h1>Pizza de verdad. <span>En Don Mateo.</span></h1>
+  <p class="bajada">Pizzas, empanadas y carlitos para juntadas, noches y antojos. De 19 a 23, con retiro por el local o delivery.</p>
+  <div class="foto1"><img src="medio.jpg" alt="Pizza a la piedra con albahaca y tomates cherry, y tostados, sobre una tabla en el patio"></div>
+</header>
+<div class="cuadros" aria-hidden="true"></div>
+
+<div class="barra"><nav class="indice" id="indice" aria-label="Secciones"></nav></div>
+
+<main>
+  <section id="pizzas">
+    <h2>Pizzas</h2>
+    <div class="tam" aria-label="Tamaños"><span>8 porciones</span><span>12 porciones</span></div>
+    <ul class="gustos">
+      <li class="casa">Brutus</li>
+      <li>Margarita</li><li>Mozzarella</li><li>Napolitana</li><li>Fugazza</li><li>Especial</li>
+      <li>Jamón y palmitos</li><li>Jamón y panceta</li><li>Peperoni</li><li>Cuatro quesos</li><li>Roquefort</li>
+      <li>Rúcula</li><li>Anchoas</li><li>Hawaiana</li><li>Pollo a la crema</li><li>Pollo barbacoa</li>
+      <li>Berenjena</li><li>Calabaza</li>
+    </ul>
+  </section>
+  <div class="foto"><img src="patio.jpg" alt="Pizza con albahaca y tomate en el patio" loading="lazy"></div>
+  <section id="empanadas">
+    <h2>Empanadas</h2>
+    <p class="nota">Fritas o al horno.</p>
+    <ul class="gustos">
+      <li>Carne</li><li>Pollo</li><li>Jamón y queso</li><li>Atún</li><li>Calabresa</li><li>Frankfurt</li><li>Árabe</li><li>Roquefort y jamón</li>
+      <li>Verdura</li><li>Calabaza</li><li>Humita</li><li>Berenjena y champiñón</li><li>Caprese</li><li>Cebolla y queso</li><li>Cuatro quesos</li>
+    </ul>
+  </section>
+  <div class="dos">
+    <section id="carlitos">
+      <h2>Carlitos</h2>
+      <ul class="gustos" style="grid-template-columns:1fr"><li>Común</li><li>Cheddar</li><li>Pollo</li><li>Especial</li></ul>
+    </section>
+    <section id="papas">
+      <h2>Papas</h2>
+      <ul class="gustos" style="grid-template-columns:1fr"><li>Fritas</li><li>Con cheddar</li></ul>
+    </section>
+  </div>
+  <div class="foto"><img src="mesa.jpg" alt="Pizza con aceitunas sobre una mesa del patio" loading="lazy"></div>
+  <section id="bebidas">
+    <h2>Bebidas</h2>
+    <ul class="gustos"><li>Coca-Cola</li><li>Corona</li></ul>
+  </section>
+</main>
+
+<footer>
+  <h2>Hacé tu pedido</h2>
+  <p>Leloir 4829, Don Mateo, Funes · de 19 a 23</p>
+  <div class="btns">
+    <a class="lleno" id="wa" href="#">Pedir por WhatsApp</a>
+    <a href="https://www.instagram.com/pizzeriabrutusfunes/" target="_blank" rel="noopener">@pizzeriabrutusfunes</a>
+  </div>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const S=[['pizzas','Pizzas'],['empanadas','Empanadas'],['carlitos','Carlitos'],['papas','Papas'],['bebidas','Bebidas']];
+$('#indice').innerHTML=S.map(([i,t])=>`<a href="#${i}" data-id="${i}">${t}</a>`).join('');
+const links=[...document.querySelectorAll('#indice a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>{const on=a.dataset.id===e.target.id;a.classList.toggle('on',on)})}),{rootMargin:'-80px 0px -60% 0px'});
+document.querySelectorAll('main section').forEach(s=>io.observe(s));
+const h=new Date().getHours(),ab=h>=19&&h<23,el=$('#ahora');
+el.querySelector('span').textContent=ab?'Abierto hasta las 23':'Abre a las 19';
+if(!ab)el.classList.add('cerrado');
+$('#wa').href='https://api.whatsapp.com/send?phone=5493415045514&text='+encodeURIComponent('Hola Brutus! Quería hacer un pedido.');
+</script>
+</body>
+</html>

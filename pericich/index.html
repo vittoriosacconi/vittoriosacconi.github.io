@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pericich · Nuestra carta</title>
+<meta name="description" content="La carta de Pericich Restaurante, Funes: entradas, ensaladas, platos de cocina, pastas, pescados, mariscos, wok, parrilla y postres.">
+<meta property="og:title" content="Pericich · Nuestra carta">
+<meta property="og:description" content="Restaurante en Candelaria 2085, Funes.">
+<meta property="og:image" content="https://vittoriosacconi.github.io/pericich/salon.jpg">
+<meta name="theme-color" content="#f5efe6">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Courier+Prime:wght@400;700&family=Josefin+Sans:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--papel:#f5efe6;--papel2:#ece3d6;--vino:#9b4256;--vino2:#7a2f41;--tinta:#231f1c;--mut:#6f655d;--linea:#d9cdbd}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:66px}
+body{background:var(--papel);color:var(--tinta);font:400 15.5px/1.55 'Courier Prime',monospace;-webkit-font-smoothing:antialiased}
+.portada{padding:26px 20px 0;text-align:center}
+.sello{display:inline-block;font-family:'Josefin Sans',sans-serif;font-size:13px;letter-spacing:.32em;border:1.5px solid var(--tinta);border-radius:999px;padding:6px 14px 4px 18px}
+h1{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:clamp(64px,22vw,140px);line-height:.85;color:var(--vino);margin-top:18px;text-transform:uppercase}
+.bajada{margin:14px auto 0;max-width:30em}
+.raya{width:60%;height:1px;background:var(--tinta);margin:20px auto 0;opacity:.5}
+.salon{margin:22px -20px 0}
+.salon img{width:100%;max-height:420px;object-fit:cover;display:block}
+.barra{position:sticky;top:0;z-index:5;background:rgba(245,239,230,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+.indice{display:flex;gap:2px;overflow-x:auto;padding:10px 12px;scrollbar-width:none}
+.indice::-webkit-scrollbar{display:none}
+.indice a{flex:none;text-decoration:none;font-family:'Josefin Sans',sans-serif;font-size:12.5px;letter-spacing:.12em;color:var(--mut);padding:7px 11px 5px;border-radius:2px}
+.indice a.on{background:var(--vino);color:var(--papel)}
+main{max-width:640px;margin:0 auto;padding:0 20px 40px}
+.leyenda{margin-top:26px;font-size:14px;display:flex;gap:10px;align-items:center;justify-content:center;color:var(--mut)}
+.marca{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--tinta);color:var(--papel);font:700 10px 'Josefin Sans',sans-serif;flex:none}
+section{padding-top:36px}
+h2{font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:21px;letter-spacing:.14em;text-align:center;text-transform:uppercase}
+.nota{font-size:13.5px;color:var(--mut);text-align:center;margin-top:4px}
+ul{list-style:none;margin-top:14px}
+li{padding:8px 0;border-bottom:1px dashed var(--linea);display:flex;gap:10px;align-items:baseline}
+li .marca{transform:translateY(3px)}
+li span small{color:var(--mut);font-size:14px}
+.salsas{margin-top:16px;padding:14px 16px;background:var(--papel2);text-align:center}
+.salsas b{font-family:'Josefin Sans',sans-serif;font-size:13px;letter-spacing:.14em;color:var(--vino)}
+.salsas p{margin-top:6px;font-size:14.5px}
+.foto{margin:34px -20px 0}
+.foto img{width:100%;max-height:380px;object-fit:cover;display:block}
+footer{background:var(--vino);color:var(--papel);padding:38px 20px calc(40px + env(safe-area-inset-bottom));text-align:center;margin-top:24px}
+footer h2{color:var(--papel);font-size:20px}
+footer p{margin-top:8px}
+.btns{display:flex;flex-direction:column;gap:10px;max-width:320px;margin:20px auto 0}
+.btns a{display:block;text-decoration:none;font-family:'Josefin Sans',sans-serif;font-weight:600;letter-spacing:.06em;padding:13px 13px 11px;border:1.5px solid var(--papel);color:var(--papel)}
+.btns a.lleno{background:var(--papel);color:var(--vino2)}
+:focus-visible{outline:3px solid var(--vino);outline-offset:2px}
+@media(min-width:760px){.salon{margin:26px auto 0;max-width:900px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="portada">
+  <span class="sello">PERICICH</span>
+  <h1>Nuestra carta</h1>
+  <p class="bajada">Cocina casera, pastas, pescados y parrilla, en Candelaria 2085, Funes.</p>
+  <div class="raya"></div>
+  <div class="salon"><img src="salon.jpg" alt="El salón de Pericich, con mesas de mantel blanco y entrepiso"></div>
+</header>
+
+<div class="barra"><nav class="indice" id="indice" aria-label="Secciones"></nav></div>
+
+<main>
+  <p class="leyenda"><span class="marca" aria-hidden="true">P</span>Se ruega avisar para extremos cuidados.</p>
+  <div id="carta"></div>
+</main>
+
+<footer>
+  <h2>Te esperamos</h2>
+  <p>Candelaria 2085, Funes</p>
+  <div class="btns">
+    <a class="lleno" href="tel:+543414937492">Reservas: 0341 493-7492</a>
+    <a id="wa" href="#">Pedidos a la rotisería por WhatsApp</a>
+    <a href="https://www.instagram.com/pericichoficial/" target="_blank" rel="noopener">@pericichoficial</a>
+  </div>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+/* '*' = lleva el sello de la casa en su carta */
+const S=t=>'* '+t;
+const CARTA=[
+ {id:'entradas',t:'Entradas',sub:[['Frías',['Matambre casero con guarnición','Vitel toné']],['Calientes',['Empanadas <small>de carne, caprese o jamón y queso</small>','Rabas','Provoleta',S('Gambas al ajillo'),'Brochette de queso y ananá']]]},
+ {id:'ensaladas',t:'Ensaladas',i:[S('Ensalada de la casa <small>quesos, brotes, endivias, uvas, nueces caramelizadas y tomate cherry, aliñados con aceite de eucalipto</small>'),S('Ensalada de atún <small>con kanikama, lechuga, remolacha, zanahoria y rúcula</small>'),'Ensalada caprese <small>tomate, mozzarella y albahaca</small>','Rúcula y parmesano','Ensalada completa de estación','Ensalada de 1 gusto','Ensalada de 2 gustos','Lechuga, manzana verde, apio y champiñones']},
+ {id:'cocina',t:'Platos de cocina',foto:['milhojas.jpg','Milhojas de vegetales'],i:['Milanesa','Milanesa a la napolitana','Suprema','Suprema a la napolitana','Lomo al champiñón','Lomo a la mostaza','Lomo al verdeo',S('Lomo a la pimienta'),S('Salteaditos de la casa <small>lomo trozado con champiñones y vino blanco</small>'),'Pollo con champiñones','Pollo al verdeo','Pollo a la mostaza','Carré o bondiola a la mostaza','Carré o bondiola con setas',S('Carré o bondiola con tomates confitados'),S('Carré o bondiola con frutos rojos'),S('Carré o bondiola de cerdo frutado'),S('Carré o bondiola de cerdo laqueado'),S('Solomillo de cerdo con maracuyá y batatas fritas'),'Solomillo de cerdo a la naranja <small>con cintas a la crema y albahaca</small>','Conejo al ajillo','Conejo al salmorejo']},
+ {id:'arroces',t:'Arroces',i:['Risotto <small>salteado de verduras con gambas y mejillones</small>','Risotto de hongos']},
+ {id:'pastas',t:'Pastas',foto:['pasta.jpg','Pastas con salsa'],i:['Sorrentinos caprese','Sorrentinos de calabaza, queso y puerro','Panzottis de ricota, jamón y nuez','Sorrentinos de champiñón, queso, ricota y verdeo','Tallarines','Sorrentinos de jamón y queso','Ravioles de carne o espinaca','Ñoquis de papa','Lasagna vegetal','Lasagna bolognesa','Canelones de carne y verdura','Crêpes de pollo y champiñones','Crêpes de salmón blanco con crema de camarones','Tagliatelles blancos con salsa marinera','Tagliatelles negros con salsa de camarones'],salsas:'De tomate · Crema de camarones · Bolognesa · Puttanesca · Crema · Parisienne · Pesto · Scarparo'},
+ {id:'pescados',t:'Pescados y mariscos',foto:['mariscos.jpg','Plato de mariscos'],sub:[['Mariscos',[S('Cazuela de mariscos'),S('Paella de mariscos')]],['Pescados',['Merluza a la romana o milanesa',S('Trucha ahumada grillé con vegetales salteados'),S('Salmón blanco con salsa a elección'),S('Salmón rosado con salsa a elección')]]],salsas:'Marinera con frutos del mar · Refrito de ajo con vino blanco · Salsa de almejas con refrito de cebollas · Refrito de pimientos con tomillo · Verde (ajo, vino blanco, perejil y laurel) · Encebollado (cebolla con manteca aromatizada)'},
+ {id:'wok',t:'Wok',foto:['wok.jpg','Wok con gambas'],i:['Wok de tagliatelles negros con gambas',S('Wok de vegetales y pollo al curry'),S('Wok de vegetales con taquitos de salmón blanco'),S('Wok de arroz arbóreo con vegetales'),S('Wok de lomo con arvejas, gírgolas y vegetales')]},
+ {id:'parrilla',t:'Parrilla',sub:[['Achuras',['Chorizo','Morcilla',S('Chinchulines'),S('Molleja')]],['Brochettes',[S('Brochette de pollo'),S('Brochette de lomo'),S('Brochette de cerdo')]],['Cortes',[S('Asado de tira'),S('Entrecôte'),S('Vacío'),S('Matambre de cerdo'),S('Matambre de cerdo a la pizza'),S('Matambre de cerdo al roquefort')]]]},
+ {id:'guarniciones',t:'Guarniciones',i:['Papas fritas o españolas','Milhojas de vegetales','Puré de papas o de calabaza','Huevo frito','Vegetales mediterráneos','Tortilla de papas']},
+ {id:'postres',t:'Postres',i:[S('Flan de la abuela <small>con dulce o crema</small>'),'Panqueques con dulce de leche',S('Ensalada de frutas'),'Macedonia','Manzanitas al vino tinto con bocha de helado','Mousse de chocolate','Tiramisú <small>con mascarpone</small>','Brownie con helado','Mousse de frutos rojos en biscuit de amapola','Tarta tibia de manzana con helado','Don Pedro','Lemon champ','Cheesecake de limón con frutos rojos','Helado de 1 bocha','Helado de 2 bochas']},
+ {id:'cafe',t:'Café e infusiones',i:['Café','Café con crema','Café doble','Café en jarrita','Té']}
+];
+const li=x=>{const s=x.startsWith('* ');return `<li>${s?'<span class="marca" title="Con el sello de la casa">P</span>':''}<span>${s?x.slice(2):x}</span></li>`};
+const ul=a=>`<ul>${a.map(li).join('')}</ul>`;
+$('#carta').innerHTML=CARTA.map(s=>`${s.foto?`<div class="foto"><img src="${s.foto[0]}" alt="${s.foto[1]}" loading="lazy"></div>`:''}<section id="${s.id}"><h2>${s.t}</h2>${s.i?ul(s.i):s.sub.map(([t,a])=>`<p class="nota" style="margin-top:18px">${t}</p>${ul(a)}`).join('')}${s.salsas?`<div class="salsas"><b>SALSAS A ELECCIÓN</b><p>${s.salsas}</p></div>`:''}</section>`).join('');
+$('#indice').innerHTML=CARTA.map(s=>`<a href="#${s.id}" data-id="${s.id}">${s.t.toUpperCase()}</a>`).join('');
+const links=[...document.querySelectorAll('#indice a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>{const on=a.dataset.id===e.target.id;a.classList.toggle('on',on);if(on){const n=$('#indice');n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}})}),{rootMargin:'-80px 0px -60% 0px'});
+document.querySelectorAll('main section').forEach(s=>io.observe(s));
+$('#wa').href='https://api.whatsapp.com/send?phone=5493413998697&text='+encodeURIComponent('Hola Pericich! Quería hacer un pedido.');
+</script>
+</body>
+</html>
