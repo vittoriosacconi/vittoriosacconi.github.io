@@ -1,0 +1,49 @@
+/* botones en píldora, los redondos del case y la marca */
+.pilula {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 38px; padding: 0 17px; border-radius: 999px;
+  font-size: 14px; font-weight: 500; letter-spacing: -0.005em; white-space: nowrap;
+  transition: background-color 0.3s var(--curva), color 0.3s var(--curva), border-color 0.3s var(--curva), transform 0.3s var(--curva);
+}
+.pilula:active { transform: scale(0.96); }
+/* área táctil de al menos 44 px, sin cambiar el dibujo */
+.pilula, .redondo { position: relative; }
+.pilula::after, .redondo::after { content: ''; position: absolute; inset: -4px; border-radius: inherit; }
+.pilula svg { fill: currentColor; flex: none; }
+.pilula-brasa { background: var(--brasa-quente); color: var(--tinta); }
+.pilula-clara { background: var(--texto); color: var(--tinta); }
+.pilula-vidro { background: var(--vidro); color: var(--texto); box-shadow: inset 0 0 0 1px var(--linha); }
+.pilula-contorno { color: var(--texto); box-shadow: inset 0 0 0 1px rgba(238, 242, 247, 0.5); }
+.pilula-contorno span { transition: transform 0.3s var(--curva); display: inline-block; }
+.pilula-grande { height: 50px; padding: 0 24px; font-size: 16px; }
+
+.redondo {
+  width: 38px; height: 38px; border-radius: 50%; display: inline-grid; place-items: center;
+  box-shadow: inset 0 0 0 1px rgba(238, 242, 247, 0.55); font-size: 16px;
+  transition: background-color 0.3s var(--curva), color 0.3s var(--curva), transform 0.3s var(--curva);
+}
+.redondo:active { transform: scale(0.94); }
+
+.marca {
+  display: inline-flex; align-items: baseline; gap: 3px;
+  font-size: 19px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; color: var(--texto);
+  transition: opacity 0.3s var(--curva);
+  text-shadow: 0 1px 14px rgba(4, 8, 16, 0.7);
+}
+.marca { position: relative; }
+.marca::after { content: ''; position: absolute; inset: -11px -8px; }
+.marca-ponto {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--brasa-quente);
+  transform: translateY(-1px);
+}
+
+/* hover solo con mouse (en el táctil se queda pegado después del toque) */
+@media (hover: hover) {
+  .pilula-brasa:hover { background: #b3ccff; }
+  .pilula-clara:hover { background: #fff; }
+  .pilula-vidro:hover { background: rgba(22, 34, 56, 0.82); box-shadow: inset 0 0 0 1px rgba(238, 242, 247, 0.34); }
+  .pilula-contorno:hover { background: var(--texto); color: var(--tinta); box-shadow: inset 0 0 0 1px var(--texto); }
+  .pilula-contorno:hover span { transform: translateX(2px); }
+  .redondo:hover { background: var(--texto); color: var(--tinta); }
+  .marca:hover { opacity: 0.78; }
+}

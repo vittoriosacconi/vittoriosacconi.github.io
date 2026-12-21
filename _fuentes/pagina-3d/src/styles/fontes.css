@@ -1,0 +1,6 @@
+/* Schibsted Grotesk (OFL), la misma letra del resto de la página, en todo. */
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  src: url('../fonts/SchibstedGrotesk.woff2') format('woff2');
+  font-weight: 400 800; font-style: normal; font-display: swap;
+}

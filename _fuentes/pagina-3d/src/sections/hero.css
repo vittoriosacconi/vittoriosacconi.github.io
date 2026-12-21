@@ -1,0 +1,47 @@
+/* el hero queda fijo encima de la escena y desaparece al comienzo del descenso (por hito, no atado al scroll) */
+.hero {
+  position: fixed; inset: 0; z-index: 10; pointer-events: none;
+  display: grid; place-items: center;
+  transition: opacity 0.55s var(--curva), transform 0.8s var(--curva);
+}
+.hero.fora { opacity: 0; transform: scale(0.96); }
+.hero-titulo {
+  margin: 0; text-align: center; font-weight: 500;
+  font-size: clamp(24px, calc(min(100vw, 100vh) * 0.058), 58px);
+  line-height: 1.04; letter-spacing: -0.042em; color: var(--texto);
+  text-shadow: 0 2px 30px rgba(4, 8, 16, 0.6);
+}
+.hero-linha { display: block; }
+.hero-titulo em { font-size: 1.08em; letter-spacing: -0.02em; padding-right: 0.04em; }
+.hero-lado {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 240px; margin: 0; font-size: 15px; line-height: 1.42; color: var(--texto-2);
+}
+.hero-esq { left: var(--margem); }
+.hero-dir { right: var(--margem); }
+
+/* entrada: el título nace en su lugar (primera pintura) y los textos de los lados llegan con la luz */
+.js .hero-lado { opacity: 0; transition: opacity 0.9s var(--curva) 0.25s; }
+.luz-acesa .hero-lado { opacity: 1; }
+
+/* compus de 1280 a 1320 de ancho: los textos de los lados se angostan un poco para no tocar el anillo */
+@media (max-width: 1320px) and (orientation: landscape) {
+  .hero-lado { width: 214px; font-size: 14px; }
+}
+@media (max-width: 900px) and (orientation: landscape) {
+  .hero-lado { width: 180px; font-size: 14px; }
+}
+/* vertical: el texto arriba, el anillo en el hueco entre él y el botón de abajo, el título en el hueco del anillo. Las
+   cuentas del hueco (150 px arriba, 80 abajo, radio hasta 60% del ancho) son las mismas de src/gl/camera.js */
+@media (orientation: portrait) {
+  .hero { bottom: auto; height: 100vh; height: 100svh; padding: 150px 0 80px; }
+  .hero-titulo { font-size: clamp(22px, min(7.2vw, calc(0.128 * min(60vw, (100vh - 230px) / 2))), 56px); }
+  .hero-lado { top: 76px; transform: none; width: auto; max-width: 330px; font-size: 15px; }
+  .hero-esq { left: var(--margem); right: var(--margem); }
+  .hero-dir { display: none; }
+}
+@supports (height: 100svh) {
+  @media (orientation: portrait) {
+    .hero-titulo { font-size: clamp(22px, min(7.2vw, calc(0.128 * min(60vw, (100svh - 230px) / 2))), 56px); }
+  }
+}

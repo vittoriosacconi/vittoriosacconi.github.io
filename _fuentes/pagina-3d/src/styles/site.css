@@ -1,0 +1,13 @@
+/* Hoja única del sitio, enlazada en el <head> del index.html (retiene la primera pintura hasta llegar). Nunca importada
+   por el JS: en el dev de Vite solo entraría después de los módulos y la página aparecería cruda por un instante. */
+@import './fontes.css';
+@import './tokens.css';
+@import './base.css';
+@import '../sections/pilulas.css';
+@import '../sections/barra.css';
+@import '../sections/hero.css';
+@import '../sections/pe.css';
+@import '../sections/etiqueta.css';
+@import '../sections/case.css';
+@import '../sections/paineis.css';
+@import '../sections/pagina.css';

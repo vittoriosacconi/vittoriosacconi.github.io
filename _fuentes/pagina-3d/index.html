@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vittorio Sacconi · Páginas web y cartas para negocios en Funes</title>
+  <meta name="description" content="Hago páginas web, cartas para restaurantes (impresas y digitales con QR), placas para Instagram y logos para negocios de Funes y Rosario. Escribime y te paso un presupuesto.">
+  <link rel="canonical" href="https://vittoriosacconi.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vittoriosacconi.github.io/">
+  <meta property="og:title" content="Vittorio Sacconi · Páginas web y cartas para negocios">
+  <meta property="og:description" content="Páginas web, cartas para restaurantes, placas para Instagram y logos. Funes, Santa Fe.">
+  <meta property="og:image" content="https://vittoriosacconi.github.io/assets/og-vittorio.jpg">
+  <meta property="og:locale" content="es_AR">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"ProfessionalService","name":"Vittorio Sacconi · Páginas web y cartas para negocios","url":"https://vittoriosacconi.github.io/","image":"https://vittoriosacconi.github.io/assets/og-vittorio.jpg","telephone":"+54 9 341 609-7096","founder":{"@type":"Person","name":"Vittorio Sacconi"},"address":{"@type":"PostalAddress","addressLocality":"Funes","addressRegion":"Santa Fe","addressCountry":"AR"},"areaServed":["Funes","Rosario","Roldán"],"serviceType":["Diseño de páginas web","Cartas para restaurantes","Cartas digitales con QR","Diseño de placas para Instagram","Diseño de logos"]}
+  </script>
+  <meta name="theme-color" content="#1a1f27">
+  <link rel="icon" href="./marca.svg" type="image/svg+xml">
+  <!-- primera pintura: la página ya en el grafito y el título en su lugar. La hoja del sitio viene en <link> (retiene la
+       pintura hasta llegar), nunca por el JS. Lo que entra por hito solo se esconde con el JS en marcha (clase .js); si no
+       carga en 4 s, el seguro se suelta y la página aparece entera. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduzido');
+      setTimeout(function () { if (!window.__magmaViva) d.classList.remove('js'); }, 4000);
+    })();
+  </script>
+  <style>
+    html { background: #1a1f27; color: #eef2f7; }
+    body { margin: 0; }
+    .js .marco { opacity: 0; }
+  </style>
+  <link rel="stylesheet" href="./src/styles/site.css">
+</head>
+<body>
+  <a class="pular" href="#obras-titulo" data-abre="obras">Saltar a la lista de proyectos</a>
+  <canvas class="palco" aria-hidden="true"></canvas>
+
+  <!-- @secao barra -->
+
+  <main class="trilho">
+    <!-- @secao hero -->
+  </main>
+
+  <!-- @secao pagina -->
+
+  <!-- @secao pe -->
+  <!-- @secao etiqueta -->
+  <!-- @secao case -->
+  <!-- @secao obras -->
+  <!-- @secao menu -->
+  <!-- @secao contato -->
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

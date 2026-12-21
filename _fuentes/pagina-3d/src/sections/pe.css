@@ -1,0 +1,13 @@
+.pe {
+  position: fixed; right: var(--margem); bottom: max(22px, env(safe-area-inset-bottom)); z-index: 15;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+}
+.pe-rotulo { margin: 8px 4px 0 0; font-size: 13px; color: var(--texto-3); }
+.pe-redes { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.pe-redes .pilula { height: 32px; padding: 0 13px; font-size: 13px; }
+.js .pe { opacity: 0; transition: opacity 0.9s var(--curva) 0.35s; }
+.luz-acesa .pe { opacity: 1; }
+@media (max-width: 760px) {
+  .pe { bottom: max(18px, env(safe-area-inset-bottom)); right: 20px; }
+  .pe-rotulo, .pe-redes { display: none; }
+}

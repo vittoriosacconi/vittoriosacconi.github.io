@@ -1,0 +1,28 @@
+:root {
+  /* papeles de la paleta: el 3D lee --brasa, --grafite y --fundo de aquí. El --grafite se repite en el index.html (el
+     fondo de la primera pintura y el theme-color), que carga antes de esta hoja: si cambias uno, cambia el otro */
+  --grafite: #1a1f27;          /* la página antes de que se encienda la luz */
+  --fundo: #070b12;            /* el oscuro alrededor del pozo, con la luz encendida */
+  --barra-acesa: #080c14;      /* el color de la barra del navegador en el celular después de que se enciende la luz */
+  --brasa: #5a7193;            /* la luz y el acento */
+  --brasa-quente: #8db4ff;
+  --texto: #eef2f7;
+  --texto-2: rgba(238, 242, 247, 0.66);
+  --texto-3: rgba(238, 242, 247, 0.44);
+  --linha: rgba(238, 242, 247, 0.14);
+  --vidro: rgba(10, 16, 27, 0.62);
+  --painel: #0a0f18;
+  --tinta: #071022;             /* el texto oscuro sobre la píldora azul */
+
+  --f-texto: 'Schibsted Grotesk', system-ui, sans-serif;
+  --f-destaque: var(--f-texto);
+
+  /* unidad de sitio: 1 px de diseño hasta 1280 y se encoge debajo, nunca crece */
+  --su: min(1px, 100vw / 1280);
+  --margem: max(20px, calc(32 * var(--su)));
+  --curva: cubic-bezier(0.22, 1, 0.36, 1);       /* easeOutQuint */
+  --curva-io: cubic-bezier(0.65, 0, 0.35, 1);    /* easeInOutCubic */
+}
+@media (max-width: 760px) {
+  :root { --su: min(1px, 100vw / 390); --margem: 20px; }
+}

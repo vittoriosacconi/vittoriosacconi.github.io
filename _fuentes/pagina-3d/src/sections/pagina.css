@@ -1,0 +1,133 @@
+/* La página de siempre, debajo del descenso: Trabajos, Lo que hago, Cómo trabajamos, Preguntas y Contacto. Sube por
+   encima de la sala con el scroll; cuando la tapa entera, la escena se congela (src/main.js). Todo queda dentro de
+   .pagina para no chocar con las clases de la escena. */
+.pagina {
+  --card: #0d131d; --txt: var(--texto); --mut: #8e98a8; --line: rgba(238, 242, 247, 0.09);
+  --azul: var(--brasa-quente); --tintaAzul: var(--tinta);
+  position: relative; z-index: 2; overflow: hidden;
+  /* la entrada: un tramo que pasa de transparente al fondo, para que la página suba sobre la sala sin corte */
+  padding-top: 34vh; padding-top: 34svh;
+  background: linear-gradient(to bottom, transparent, var(--fundo) 34vh, var(--fundo));
+  color: var(--txt); font: 400 17px/1.6 var(--f-texto); font-kerning: normal;
+}
+.pagina * { margin: 0; padding: 0; }
+.pagina img { display: block; max-width: 100%; height: auto; }
+.pagina :focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; border-radius: 6px; }
+.pagina .wrap { width: min(1160px, 100% - 40px); margin-inline: auto; position: relative; z-index: 2; }
+.pagina .dis { font-weight: 600; letter-spacing: -0.042em; line-height: 0.98; text-wrap: balance; }
+.pagina .lab { font-size: 13.5px; font-weight: 500; line-height: 1.4; color: var(--mut); }
+.pagina .btn {
+  display: inline-flex; align-items: center; gap: 9px; background: var(--azul); color: var(--tintaAzul);
+  text-decoration: none; font-weight: 600; font-size: 15.5px; padding: 13px 22px; border-radius: 999px;
+  transition: transform 0.15s, background-color 0.2s;
+}
+.pagina .btn svg { width: 18px; height: 18px; flex: none; fill: currentColor; }
+@media (hover: hover) { .pagina .btn:hover { transform: translateY(-1px); background: #b3ccff; } }
+
+/* humo, muy sutil, como antes */
+.pagina .humo1 { background-image: url('../img/humo1.webp'); }
+.pagina .humo2 { background-image: url('../img/humo2.webp'); }
+.pagina .smoke { position: absolute; pointer-events: none; z-index: 1; mix-blend-mode: screen; background-size: contain; background-repeat: no-repeat; }
+@keyframes drift { 0% { transform: translate3d(-4%, 0, 0) scale(1); } 50% { transform: translate3d(4%, -2%, 0) scale(1.06); } 100% { transform: translate3d(-4%, 0, 0) scale(1); } }
+@keyframes drift2 { 0% { transform: translate3d(3%, 1%, 0) scale(1.05); } 50% { transform: translate3d(-5%, -1%, 0) scale(1); } 100% { transform: translate3d(3%, 1%, 0) scale(1.05); } }
+.pagina .beam {
+  position: absolute; left: 50%; width: min(1100px, 140vw); transform: translateX(-50%); z-index: 0; pointer-events: none;
+  background: radial-gradient(38% 42% at 50% 62%, rgba(141, 180, 255, 0.14), transparent 70%);
+}
+
+/* secciones */
+.pagina section { position: relative; }
+.pagina .sec { padding: 120px 0; }
+.pagina .sec:first-child { padding-top: 40px; }
+.pagina .sec h2 { font-size: clamp(40px, 5.4vw, 68px); }
+.pagina .sec .intro { color: var(--mut); max-width: 44ch; margin-top: 14px; }
+.pagina .head { display: flex; justify-content: space-between; align-items: end; gap: 30px; flex-wrap: wrap; }
+
+/* trabajos */
+.pagina .client { display: grid; grid-template-columns: 320px 1fr; gap: 50px; margin-top: 70px; padding-top: 50px; border-top: 1px solid var(--line); }
+.pagina .client h3 { font-weight: 600; font-size: 40px; line-height: 1; letter-spacing: -0.035em; }
+.pagina .client .lab { margin-top: 10px; }
+.pagina .client ul { list-style: none; margin-top: 22px; display: grid; gap: 11px; color: #d6dce6; }
+.pagina .client li { padding-left: 20px; position: relative; }
+.pagina .client li::before { content: ''; position: absolute; left: 0; top: 0.66em; width: 6px; height: 6px; border-radius: 50%; background: var(--azul); }
+.pagina .client .note { margin-top: 20px; color: var(--mut); font-size: 15.5px; }
+.pagina .shots { display: grid; gap: 14px; }
+.pagina .shots figure { position: relative; border-radius: 16px; overflow: hidden; background: #000; border: 1px solid rgba(255, 255, 255, 0.07); }
+.pagina .shots figcaption { position: absolute; left: 10px; bottom: 10px; background: rgba(7, 11, 18, 0.85); color: #e6ebf2; padding: 5px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 500; }
+.pagina .chivo { grid-template-columns: repeat(3, 1fr); }
+.pagina .chivo .big { grid-column: 1 / -1; }
+.pagina .chivo figure:not(.big) { aspect-ratio: 3 / 4; }
+.pagina .chivo figure:not(.big) img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.pagina .ef { grid-template-columns: 1fr 200px; align-items: start; }
+
+/* la carta de servicios */
+.pagina .carta { max-width: 860px; margin: 60px auto 0; background: linear-gradient(180deg, #0f1520, #0a0f17); border: 1px solid var(--line); border-radius: 26px; padding: clamp(26px, 5vw, 60px); position: relative; overflow: hidden; }
+.pagina .carta::before { content: ''; position: absolute; inset: 12px; border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 18px; pointer-events: none; }
+.pagina .carta .t { text-align: center; }
+.pagina .carta .t .dis { font-size: clamp(34px, 4.4vw, 46px); }
+.pagina .carta .t .lab { margin-top: 10px; }
+.pagina .item { margin-top: 32px; position: relative; }
+.pagina .item .row { display: flex; align-items: baseline; gap: 12px; }
+.pagina .item h3 { font-weight: 600; font-size: clamp(20px, 2.3vw, 24px); line-height: 1.2; letter-spacing: -0.02em; }
+.pagina .item .dots { flex: 1; border-bottom: 1px dotted rgba(255, 255, 255, 0.25); transform: translateY(-5px); }
+.pagina .item .p { font-size: 14px; font-weight: 500; color: var(--azul); white-space: nowrap; }
+.pagina .item p { color: var(--mut); font-size: 15.5px; margin-top: 6px; max-width: 60ch; }
+.pagina .carta .foot { text-align: center; margin-top: 44px; }
+
+/* cómo trabajamos */
+.pagina .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 56px; }
+.pagina .steps div { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 26px; }
+.pagina .steps b { font-weight: 600; font-size: 44px; line-height: 1; letter-spacing: -0.04em; display: block; color: var(--txt); font-variant-numeric: tabular-nums; }
+.pagina .steps h3 { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; margin-top: 16px; }
+.pagina .steps p { color: var(--mut); font-size: 15px; margin-top: 6px; }
+
+/* preguntas */
+.pagina .faq { max-width: 860px; }
+.pagina details { border-top: 1px solid var(--line); padding: 22px 0; }
+.pagina details:last-child { border-bottom: 1px solid var(--line); }
+.pagina summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 20px; font-weight: 500; font-size: 23px; letter-spacing: -0.02em; line-height: 1.25; }
+.pagina summary::-webkit-details-marker { display: none; }
+.pagina summary::after { content: '+'; font-weight: 400; color: var(--azul); font-size: 24px; transition: transform 0.2s; }
+.pagina details[open] summary::after { transform: rotate(45deg); }
+.pagina details p { color: var(--mut); margin-top: 10px; max-width: 64ch; }
+
+/* contacto */
+.pagina .contact { padding: 150px 0; text-align: center; overflow: hidden; isolation: isolate; }
+.pagina .contact .beam { bottom: -20%; height: 120%; }
+.pagina .contact h2 { font-size: clamp(44px, 6.4vw, 88px); max-width: 14ch; margin-inline: auto; }
+.pagina .contact p { color: #c2c9d4; margin: 20px auto 34px; max-width: 44ch; }
+.pagina .contact .lab { display: block; margin-top: 22px; }
+.pagina footer { border-top: 1px solid var(--line); padding: 26px 0; color: var(--mut); font-size: 14px; position: relative; z-index: 2; }
+.pagina footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* entrada de cada bloque al aparecer, como antes */
+.js .pagina .rv { opacity: 0; transform: translateY(22px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.js .pagina .rv.in { opacity: 1; transform: none; }
+
+/* la barra de arriba, encima de la página: un fondo que la separa del texto que pasa por debajo */
+.barra::before {
+  content: ''; position: absolute; inset: 0 0 -24px; z-index: -1; pointer-events: none;
+  background: linear-gradient(to bottom, var(--fundo) 55%, transparent); opacity: 0; transition: opacity 0.35s var(--curva);
+}
+.na-pagina .barra::before { opacity: 1; }
+/* el pie de la escena ("Todos los proyectos" y WhatsApp) se va cuando la página empieza a subir */
+.luz-acesa.passou .pe { opacity: 0; pointer-events: none; }
+.pe { transition: opacity 0.4s var(--curva); }
+
+@media (max-width: 860px) {
+  .pagina .client { grid-template-columns: 1fr; gap: 28px; }
+  .pagina .chivo { grid-template-columns: 1fr 1fr; }
+  .pagina .chivo figure:last-child { display: none; }
+  .pagina .ef { grid-template-columns: 1fr 130px; }
+  .pagina .steps { grid-template-columns: 1fr 1fr; }
+  .pagina .sec { padding: 90px 0; }
+}
+@media (max-width: 540px) {
+  .pagina .steps { grid-template-columns: 1fr; }
+  .pagina .item .p { display: none; }
+  .pagina summary { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pagina .smoke { animation: none !important; }
+  .js .pagina .rv { opacity: 1; transform: none; transition: none; }
+}

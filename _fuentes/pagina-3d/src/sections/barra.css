@@ -1,0 +1,11 @@
+.barra {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: max(18px, env(safe-area-inset-top)) var(--margem) 18px; pointer-events: none;
+}
+.barra > * { pointer-events: auto; }
+.barra-acoes { display: flex; gap: 8px; }
+@media (max-width: 520px) {
+  .barra { padding-top: max(14px, env(safe-area-inset-top)); }
+  .barra .pilula { height: 36px; padding: 0 14px; font-size: 13px; }
+}
