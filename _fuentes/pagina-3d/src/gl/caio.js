@@ -7,7 +7,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { AVATAR } from '../config.js';
 
-export function criaCaio({ cena, brasa, celular, topoPedra, camera }) {
+export function criaCaio({ cena, brasa, celular, topoPedra }) {
   const grupo = new THREE.Group();
   grupo.position.y = topoPedra;
   // de frente a la cámara de la sala (que mira hacia -z)
@@ -32,28 +32,7 @@ export function criaCaio({ cena, brasa, celular, topoPedra, camera }) {
   const estado = { mixer: null, pronto: false, acoes: [], vez: 0 };
   const arquivo = celular ? AVATAR.celular || AVATAR.arquivo : AVATAR.arquivo;
 
-  // foto recortada (en lugar de un .glb): un plano con la foto, sin luz propia, que siempre mira a la cámara
-  const FOTO = AVATAR.imagem;
-  let foto = null;
-  const promessa = FOTO ? new Promise(resolve => {
-    const nome = celular ? FOTO.celular || FOTO.arquivo : FOTO.arquivo;
-    new THREE.TextureLoader().load(`./modelo/${nome}`, tex => {
-      tex.colorSpace = THREE.SRGBColorSpace;
-      tex.anisotropy = 4;
-      const alto = FOTO.alto, largo = alto * (tex.image.width / tex.image.height);
-      const geo = new THREE.PlaneGeometry(largo, alto);
-      geo.translate(0, alto / 2 + (FOTO.base || 0), 0);
-      const mat = new THREE.MeshBasicMaterial({
-        map: tex, transparent: true, opacity: 0, alphaTest: 0.02, toneMapped: false, depthWrite: true,
-        color: new THREE.Color(FOTO.tono || '#ffffff'),
-      });
-      foto = new THREE.Mesh(geo, mat);
-      foto.renderOrder = 2;
-      grupo.add(foto);
-      estado.pronto = true;
-      resolve();
-    }, undefined, () => resolve());
-  }) : !arquivo ? Promise.resolve() : new Promise(resolve => {
+  const promessa = !arquivo ? Promise.resolve() : new Promise(resolve => {
     const loader = new GLTFLoader();
     loader.setMeshoptDecoder(MeshoptDecoder);
     loader.load(`./modelo/${arquivo}`, gltf => {
@@ -87,19 +66,6 @@ export function criaCaio({ cena, brasa, celular, topoPedra, camera }) {
     recorte2.intensity = 1.6 * luz;
     frente.intensity = 0.45 + 1.0 * luz;
     ceu.intensity = 0.3 + 0.75 * luz;
-    if (foto) {
-      let vista = 1;
-      if (camera) {
-        const dx = camera.position.x - grupo.position.x, dz = camera.position.z - grupo.position.z;
-        // de frente a la cámara, girando solo alrededor del eje vertical
-        grupo.rotation.y = Math.atan2(dx, dz);
-        // vista desde muy arriba, la foto plana se aplasta: aparece recién cuando la cámara baja hacia la sala
-        const elev = Math.atan2(camera.position.y - grupo.position.y - FOTO.alto * 0.6, Math.hypot(dx, dz));
-        vista = THREE.MathUtils.smoothstep(THREE.MathUtils.degToRad(62) - elev, 0, THREE.MathUtils.degToRad(26));
-      }
-      foto.material.opacity = luz * vista;
-      foto.visible = foto.material.opacity > 0.01;
-    }
     if (!estado.mixer) return;
     estado.mixer.update(dt);
     const atual = estado.acoes[estado.vez];

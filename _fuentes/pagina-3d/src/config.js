@@ -4,11 +4,9 @@
 export const AVATAR = {
   // el .glb en public/modelo/: la versión de la computadora y la del celular (texturas más chicas). Las dos pueden ser el
   // mismo archivo. null en `arquivo` quita el personaje de la escena: la sala queda con la piedra vacía.
-  arquivo: null,
-  celular: null,
-  // la foto recortada de Vittorio (en lugar de un .glb): un plano que mira siempre a la cámara. `alto` es la altura de la
-  // foto en metros y `base` cuánto queda por encima de la piedra (la foto termina en los muslos y se desvanece abajo)
-  imagem: { arquivo: 'vittorio.webp', celular: 'vittorio-celular.webp', alto: 1.5, base: 0.0, tono: '#f2f5ff' },
+  // Microsoft Rocketbox Male_Adult_06 (MIT), con la ropa y el pelo de Vittorio: campera negra, jean gris, pelo oscuro
+  arquivo: 'vittorio.glb',
+  celular: 'vittorio-celular.glb',
   // altura en metros, de la suela a lo alto de la cabeza: cualquier modelo se escala a ella, con los pies en la piedra,
   // centrado en ella y de frente a la cámara de la sala
   altura: 1.78,
