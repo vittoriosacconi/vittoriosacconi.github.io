@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vivero Timbó · Centro de jardinería en Funes</title>
+<meta name="description" content="Vivero Timbó, Candelaria 1291, Funes: plantas, macetas, sustratos e insumos de jardinería, con asesoramiento.">
+<meta property="og:title" content="Vivero Timbó · Funes">
+<meta property="og:description" content="Plantas, macetas, sustratos e insumos. Candelaria 1291, Funes.">
+<meta property="og:image" content="https://vittoriosacconi.github.io/vivero-timbo/milenrama.jpg">
+<meta name="theme-color" content="#2f4a2b">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--monte:#2f4a2b;--musgo:#5d7a3e;--brote:#a9c46c;--crema:#f6f2e6;--arena:#ebe4d0;--tinta:#1f2a1c;--gris:#5f6a58;--linea:#d9d1b8;--rosa:#d9607d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--crema);color:var(--tinta);font:400 17px/1.55 'Hanken Grotesk',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 0;font-size:15px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Gloock,serif;font-size:24px;color:var(--monte)}
+.logo svg{width:36px;height:28px}
+.estado{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--linea);border-radius:999px;padding:5px 12px;background:#fff;font-weight:500}
+.estado i{width:8px;height:8px;border-radius:50%;background:#4f9a62}.estado.cerrado i{background:#c5523f}
+.hero{display:grid;gap:22px;padding:14px 0 48px}
+h1{font:400 clamp(48px,12vw,96px)/.95 Gloock,serif;color:var(--monte);letter-spacing:-.01em}
+.bajada{font-size:19px;color:var(--gris);max-width:28em;margin-top:16px}
+.acc{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-block;background:var(--monte);color:#fff;text-decoration:none;font-weight:700;padding:13px 18px;border-radius:999px}
+.btn2{display:inline-block;color:var(--monte);text-decoration:none;font-weight:700;padding:13px 4px;border-bottom:2px solid var(--brote)}
+.mosaico{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mosaico img{width:100%;height:100%;object-fit:cover;border-radius:14px;display:block}
+.mosaico .alta{grid-row:span 2}
+.mosaico div{height:clamp(140px,36vw,220px)}
+.mosaico .alta{height:auto}
+@media(min-width:880px){.hero{grid-template-columns:1fr 1fr;align-items:center;padding:30px 0 70px}}
+section{padding:60px 0}
+section.arena{background:var(--arena)}
+h2{font:400 clamp(34px,7vw,52px)/1 Gloock,serif;color:var(--monte)}
+.sub{color:var(--gris);margin-top:10px;max-width:34em}
+.rubros{margin-top:28px;display:grid;gap:14px}
+@media(min-width:760px){.rubros{grid-template-columns:repeat(4,1fr)}}
+.r{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:18px}
+.r b{font-family:Gloock,serif;font-weight:400;font-size:24px;color:var(--monte)}
+.r p{color:var(--gris);font-size:15.5px;margin-top:4px}
+/* plantas */
+.plantas{margin-top:28px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:760px){.plantas{grid-template-columns:repeat(5,1fr)}}
+.p img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;display:block}
+.p b{display:block;margin-top:8px;font-weight:700}
+.p span{font-size:14.5px;color:var(--gris)}
+.luz{display:inline-block;margin-top:4px;font-size:13px;background:var(--crema);border:1px solid var(--linea);border-radius:999px;padding:2px 9px;color:var(--musgo)}
+/* consulta */
+.cons{margin-top:28px;display:grid;gap:24px}
+@media(min-width:880px){.cons{grid-template-columns:1.2fr 1fr;align-items:start}}
+.paso{margin-bottom:22px}
+.paso h3{font:400 22px/1.1 Gloock,serif;color:var(--monte);margin-bottom:10px}
+.op{display:flex;flex-wrap:wrap;gap:8px}
+.op label{cursor:pointer}
+.op input{position:absolute;opacity:0;pointer-events:none}
+.op span{display:inline-block;background:#fff;border:1px solid var(--linea);border-radius:999px;padding:9px 14px;font-size:15.5px}
+.op input:checked+span{background:var(--monte);color:#fff;border-color:var(--monte)}
+.op input:focus-visible+span{outline:2px solid var(--rosa);outline-offset:2px}
+textarea{width:100%;min-height:90px;background:#fff;border:1px solid var(--linea);border-radius:12px;padding:12px 14px;font:inherit;resize:vertical}
+textarea:focus{outline:2px solid var(--musgo);outline-offset:1px}
+.tarjeta{background:var(--monte);color:#eef2e6;border-radius:16px;padding:22px}
+.tarjeta h3{font:400 24px/1.1 Gloock,serif;color:#fff}
+.tarjeta pre{white-space:pre-wrap;font:400 16px/1.5 'Hanken Grotesk',sans-serif;margin-top:12px;min-height:5em}
+.tarjeta .btn{background:var(--brote);color:var(--tinta);margin-top:14px}
+.tarjeta .btn[aria-disabled=true]{opacity:.5;pointer-events:none}
+.tarjeta small{display:block;margin-top:12px;color:#c3cfb5;font-size:14px}
+/* horarios */
+.hor{display:grid;gap:26px;margin-top:20px}
+@media(min-width:760px){.hor{grid-template-columns:1fr 1fr}}
+.tabla div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--linea)}
+.tabla div.hoy{font-weight:700;color:var(--monte)}
+.tabla span:last-child{text-align:right}
+iframe{width:100%;height:300px;border:0;border-radius:14px}
+.resenas{display:grid;gap:14px;margin-top:26px}
+@media(min-width:760px){.resenas{grid-template-columns:1fr 1fr}}
+blockquote{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:18px;font-family:Gloock,serif;font-size:22px;color:var(--monte);line-height:1.2}
+blockquote small{display:block;font:400 14px/1.4 'Hanken Grotesk',sans-serif;color:var(--gris);margin-top:8px}
+footer{background:var(--monte);color:#d8e2cc;padding:34px 0 46px;font-size:15px}
+footer b{font-family:Gloock,serif;font-weight:400;font-size:26px;color:#fff;display:block;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <div class="logo"><svg viewBox="0 0 36 28" aria-hidden="true"><path d="M3 12c3-7 9-10 15-10s12 3 15 10c-4 2-9 3-15 3S7 14 3 12z" fill="#5d7a3e"/><path d="M17 14h2v13h-2z" fill="#2f4a2b"/><path d="M18 18l-5-4M18 17l5-3" stroke="#2f4a2b" stroke-width="1.6" fill="none"/></svg>Timbó</div>
+  <span class="estado" id="estado"><i></i><span>Horarios</span></span>
+ </div>
+ <header class="hero">
+  <div>
+   <h1>Plantas para tu casa y tu jardín</h1>
+   <p class="bajada">Vivero y centro de jardinería en Funes. Plantas de exterior e interior, macetas, sustratos e insumos, con asesoramiento.</p>
+   <div class="acc">
+    <a class="btn" href="#consulta">Armá tu consulta</a>
+    <a class="btn2" href="#donde">Candelaria 1291</a>
+   </div>
+  </div>
+  <div class="mosaico">
+   <div class="alta"><img src="milenrama.jpg" alt="Milenramas rosas y naranjas en el vivero"></div>
+   <div><img src="cactus.jpg" alt="Cactus en cucuruchos de papel"></div>
+   <div><img src="laurel.jpg" alt="Laurel de flor rosado"></div>
+  </div>
+ </header>
+</div>
+
+<section class="arena">
+ <div class="wrap">
+  <h2>Qué vas a encontrar</h2>
+  <div class="rubros">
+   <div class="r"><b>Plantas</b><p>De exterior, interior, flores de estación, aromáticas, cactus y cítricos.</p></div>
+   <div class="r"><b>Macetas</b><p>Para el balcón, el living o el jardín, en distintos tamaños.</p></div>
+   <div class="r"><b>Sustratos</b><p>Tierra y mezclas para cada planta: macetas, huerta o césped.</p></div>
+   <div class="r"><b>Insumos</b><p>Lo que hace falta para cuidar el jardín todo el año.</p></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>Esta temporada</h2>
+  <p class="sub">Algunas de las plantas que llegaron al vivero. Preguntanos por disponibilidad.</p>
+  <div class="plantas">
+   <div class="p"><img src="milenrama.jpg" alt="Milenrama"><b>Milenrama</b><span>Flores rosas y naranjas, aguanta el calor.</span><br><span class="luz">Pleno sol</span></div>
+   <div class="p"><img src="lavanda.jpg" alt="Lavanda y clavelinas"><b>Lavanda y clavelinas</b><span>Para bordes y canteros con perfume.</span><br><span class="luz">Pleno sol</span></div>
+   <div class="p"><img src="laurel.jpg" alt="Laurel de flor"><b>Laurel de flor</b><span>Florece todo el verano.</span><br><span class="luz">Pleno sol</span></div>
+   <div class="p"><img src="cactus.jpg" alt="Cactus"><b>Cactus</b><span>Chicos, para regalar o arrancar una colección.</span><br><span class="luz">Mucha luz</span></div>
+   <div class="p"><img src="potus.jpg" alt="Potus"><b>Potus</b><span>La planta de interior más fácil de cuidar.</span><br><span class="luz">Interior</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="arena" id="consulta">
+ <div class="wrap">
+  <h2>Armá tu consulta</h2>
+  <p class="sub">Contanos dónde va la planta y qué buscás. Te armamos el mensaje para mandarlo por WhatsApp y te respondemos apenas podamos.</p>
+  <div class="cons">
+   <form id="f" onsubmit="return false">
+    <div class="paso"><h3>¿Dónde va?</h3><div class="op">
+     <label><input type="radio" name="lugar" value="un jardín"><span>Jardín</span></label>
+     <label><input type="radio" name="lugar" value="un balcón o terraza"><span>Balcón o terraza</span></label>
+     <label><input type="radio" name="lugar" value="adentro de la casa"><span>Interior</span></label>
+     <label><input type="radio" name="lugar" value="una maceta grande"><span>Maceta grande</span></label>
+    </div></div>
+    <div class="paso"><h3>¿Cuánto sol le da?</h3><div class="op">
+     <label><input type="radio" name="sol" value="sol directo casi todo el día"><span>Mucho sol</span></label>
+     <label><input type="radio" name="sol" value="sol solo una parte del día"><span>Media sombra</span></label>
+     <label><input type="radio" name="sol" value="casi nada de sol"><span>Sombra</span></label>
+    </div></div>
+    <div class="paso"><h3>¿Qué buscás?</h3><div class="op">
+     <label><input type="checkbox" name="busco" value="plantas con flores"><span>Flores</span></label>
+     <label><input type="checkbox" name="busco" value="algo verde y fácil de cuidar"><span>Fácil de cuidar</span></label>
+     <label><input type="checkbox" name="busco" value="aromáticas"><span>Aromáticas</span></label>
+     <label><input type="checkbox" name="busco" value="cítricos"><span>Cítricos</span></label>
+     <label><input type="checkbox" name="busco" value="un regalo"><span>Un regalo</span></label>
+     <label><input type="checkbox" name="busco" value="macetas"><span>Macetas</span></label>
+     <label><input type="checkbox" name="busco" value="tierra o sustrato"><span>Tierra / sustrato</span></label>
+    </div></div>
+    <div class="paso"><h3>¿Algo más?</h3><textarea id="extra" placeholder="Ej.: es para un cantero de 2 metros junto a la pileta" aria-label="Detalle opcional"></textarea></div>
+   </form>
+   <div class="tarjeta" aria-live="polite">
+    <h3>Tu mensaje</h3>
+    <pre id="msg">Elegí al menos una opción.</pre>
+    <a id="enviar" class="btn" aria-disabled="true" href="#">Enviar por WhatsApp</a>
+    <small>Si estamos atendiendo en el vivero, te contestamos en un rato.</small>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="donde">
+ <div class="wrap">
+  <h2>Horarios y dirección</h2>
+  <div class="hor">
+   <div>
+    <div class="tabla" id="tabla">
+     <div data-d="1"><span>Lunes</span><span>9:30 a 13 y 16:30 a 19:30</span></div>
+     <div data-d="2"><span>Martes</span><span>9:30 a 13 y 16:30 a 19:30</span></div>
+     <div data-d="3"><span>Miércoles</span><span>9:30 a 13</span></div>
+     <div data-d="4"><span>Jueves</span><span>9:30 a 13 y 16:30 a 19:30</span></div>
+     <div data-d="5"><span>Viernes</span><span>9:30 a 13 y 16:30 a 19:30</span></div>
+     <div data-d="6"><span>Sábado</span><span>9 a 13</span></div>
+     <div data-d="0"><span>Domingo</span><span>9 a 12</span></div>
+    </div>
+    <p style="margin-top:16px">Candelaria 1291, Funes<br>WhatsApp <a href="https://wa.me/5493413197179">341 319-7179</a> · Fijo <a href="tel:+543414933133">493-3133</a><br>Instagram <a href="https://www.instagram.com/viverotimbofunes/">@viverotimbofunes</a></p>
+   </div>
+   <iframe title="Mapa de Vivero Timbó" loading="lazy" src="https://www.google.com/maps?q=Vivero+Timb%C3%B3+Candelaria+1291+Funes&output=embed"></iframe>
+  </div>
+  <div class="resenas">
+   <blockquote>"Pequeño pero completo. Muy buen asesoramiento."<small>Reseña en Google</small></blockquote>
+   <blockquote>"Excelente asesoramiento."<small>Reseña en Google</small></blockquote>
+  </div>
+ </div>
+</section>
+
+<footer><div class="wrap"><b>Vivero Timbó</b>Vivero y centro de jardinería · Candelaria 1291, Funes</div></footer>
+
+<script>
+const H={1:[[570,780],[990,1170]],2:[[570,780],[990,1170]],3:[[570,780]],4:[[570,780],[990,1170]],5:[[570,780],[990,1170]],6:[[540,780]],0:[[540,720]]};
+(function(){const a=new Date(Date.now()-3*3600e3),d=a.getUTCDay(),m=a.getUTCHours()*60+a.getUTCMinutes();
+ const ab=H[d].some(([x,y])=>m>=x&&m<y);const e=document.getElementById('estado');e.classList.toggle('cerrado',!ab);
+ e.querySelector('span').textContent=ab?'Abierto ahora':'Cerrado ahora';
+ const r=document.querySelector('#tabla [data-d="'+d+'"]');if(r)r.classList.add('hoy');})();
+const f=document.getElementById('f'),msg=document.getElementById('msg'),btn=document.getElementById('enviar'),ex=document.getElementById('extra');
+function arma(){const l=(f.querySelector('[name=lugar]:checked')||{}).value,s=(f.querySelector('[name=sol]:checked')||{}).value,b=[...f.querySelectorAll('[name=busco]:checked')].map(i=>i.value);
+ if(!l&&!s&&!b.length&&!ex.value.trim()){msg.textContent='Elegí al menos una opción.';btn.setAttribute('aria-disabled','true');return}
+ let t='Hola, quería hacer una consulta.';if(b.length)t+=' Busco '+b.join(', ')+'.';if(l)t+=' Es para '+l+'.';if(s)t+=' Le da '+s+'.';if(ex.value.trim())t+=' '+ex.value.trim();
+ msg.textContent=t;btn.setAttribute('aria-disabled','false');btn.href='https://api.whatsapp.com/send?phone=5493413197179&text='+encodeURIComponent(t)}
+f.addEventListener('change',arma);ex.addEventListener('input',arma);
+</script>
+</body>
+</html>

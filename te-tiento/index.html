@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Te Tiento Sin Culpa · Tortas y mesas dulces en Funes</title>
+<meta name="description" content="Te Tiento Sin Culpa, pastelería en Funes: tortas de cumpleaños, mesas dulces, bautismos, comuniones y postres individuales. Presupuestos por WhatsApp.">
+<meta property="og:title" content="Te Tiento Sin Culpa · Funes">
+<meta property="og:description" content="Tortas de cumpleaños, mesas dulces y postres. Presupuestos por WhatsApp.">
+<meta property="og:image" content="https://vittoriosacconi.github.io/te-tiento/dos_pisos.jpg">
+<meta name="theme-color" content="#4a2e26">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Mrs+Saint+Delafield&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cacao:#4a2e26;--cacao2:#6b463a;--rubor:#f3dcd6;--rubor2:#fbefeb;--leche:#fffaf7;--oro:#b08a4f;--gris:#7a6660;--linea:#ead6cf}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--leche);color:var(--cacao);font:400 17px/1.6 Mulish,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.firma{font-family:'Mrs Saint Delafield',cursive;font-size:38px;line-height:1;color:var(--cacao)}
+.top a{font-weight:700;font-size:15px;text-decoration:none;border-bottom:1px solid var(--oro)}
+.hero{display:grid;gap:26px;padding:20px 0 56px;align-items:center}
+.hero .tx{order:2}
+h1{font:400 clamp(46px,11vw,88px)/1 Italiana,serif;letter-spacing:.01em}
+h1 em{font-style:normal;font-family:'Mrs Saint Delafield',cursive;font-size:1.25em;color:var(--oro);display:block;line-height:.8;margin:6px 0 -6px}
+.bajada{color:var(--gris);font-size:18.5px;max-width:27em;margin-top:18px}
+.btn{display:inline-block;margin-top:24px;background:var(--cacao);color:var(--leche);text-decoration:none;font-weight:700;padding:14px 22px;border-radius:999px}
+.foto{position:relative;max-width:440px;justify-self:center;width:100%}
+.foto img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:220px 220px 16px 16px;display:block}
+.foto span{position:absolute;right:-6px;bottom:24px;background:var(--leche);border:1px solid var(--linea);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
+@media(min-width:860px){.hero{grid-template-columns:1.1fr 1fr;padding:40px 0 80px}.hero .tx{order:0}}
+section{padding:64px 0}
+section.rubor{background:var(--rubor2)}
+h2{font:400 clamp(36px,7vw,56px)/1 Italiana,serif}
+.sub{color:var(--gris);margin-top:10px;max-width:34em}
+/* para qué */
+.ocas{margin-top:28px;display:grid;gap:14px}
+@media(min-width:760px){.ocas{grid-template-columns:repeat(3,1fr)}}
+.oc{background:#fff;border:1px solid var(--linea);border-radius:18px;padding:22px}
+.oc h3{font:400 30px/1 Italiana,serif}
+.oc p{color:var(--gris);font-size:16px;margin-top:8px}
+/* vitrina */
+.vitrina{margin-top:28px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(min-width:760px){.vitrina{grid-template-columns:repeat(5,1fr)}}
+.v img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;display:block}
+.v b{display:block;font-weight:700;margin-top:8px;font-size:15.5px}
+.v span{font-size:14px;color:var(--gris)}
+/* presupuesto */
+.pres{margin-top:28px;display:grid;gap:24px}
+@media(min-width:880px){.pres{grid-template-columns:1.25fr 1fr;align-items:start}}
+.campo{margin-bottom:22px}
+.campo>span{display:block;font:400 24px/1.1 Italiana,serif;margin-bottom:10px}
+.op{display:flex;flex-wrap:wrap;gap:8px}
+.op label{cursor:pointer}
+.op input{position:absolute;opacity:0;pointer-events:none}
+.op i{font-style:normal;display:inline-block;background:#fff;border:1px solid var(--linea);border-radius:999px;padding:9px 15px;font-size:15.5px}
+.op input:checked+i{background:var(--cacao);color:var(--leche);border-color:var(--cacao)}
+.op input:focus-visible+i{outline:2px solid var(--oro);outline-offset:2px}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input[type=date],input[type=number],textarea{width:100%;background:#fff;border:1px solid var(--linea);border-radius:12px;padding:12px 14px;font:inherit;color:var(--cacao)}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--oro);outline-offset:1px}
+.ticket{background:var(--cacao);color:#f6e9e4;border-radius:20px;padding:24px}
+.ticket h3{font:400 30px/1 Italiana,serif;color:#fff}
+.ticket pre{white-space:pre-wrap;font:400 16px/1.55 Mulish,sans-serif;margin-top:12px;min-height:5em}
+.ticket .btn{background:var(--rubor);color:var(--cacao);margin-top:14px}
+.ticket .btn[aria-disabled=true]{opacity:.5;pointer-events:none}
+.ticket small{display:block;margin-top:12px;color:#d6bdb4;font-size:14px}
+/* pasos */
+.pasos{margin-top:26px;display:grid;gap:14px;counter-reset:p}
+@media(min-width:760px){.pasos{grid-template-columns:repeat(3,1fr)}}
+.paso{border-top:1px solid var(--cacao);padding-top:14px}
+.paso b{display:block;font:400 26px/1.1 Italiana,serif}
+.paso p{color:var(--gris);font-size:16px;margin-top:6px}
+footer{background:var(--cacao);color:#e8d6cf;padding:40px 0 50px}
+footer .firma{color:#fff;font-size:48px}
+footer p{margin-top:8px;font-size:15.5px}
+footer a{color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><span class="firma">Te tiento sin culpa</span><a href="#presupuesto">Pedir presupuesto</a></div>
+ <header class="hero">
+  <div class="tx">
+   <h1>Tortas para que tu evento no pase desapercibido</h1>
+   <p class="bajada">Pastelería en Funes. Tortas de cumpleaños, mesas dulces, bautismos y comuniones, hechas por encargo y a tu gusto.</p>
+   <a class="btn" href="#presupuesto">Armar mi pedido</a>
+  </div>
+  <div class="foto"><img src="dos_pisos.jpg" alt="Torta de dos pisos blanca con flores rosas y detalles dorados"><span>★ 5,0 en Google · 44 opiniones</span></div>
+ </header>
+</div>
+
+<section class="rubor">
+ <div class="wrap">
+  <h2>¿Qué festejás?</h2>
+  <div class="ocas">
+   <div class="oc"><h3>Cumpleaños</h3><p>Tortas con el nombre, los colores o la temática que elijas, para chicos y grandes.</p></div>
+   <div class="oc"><h3>Mesas dulces</h3><p>Torta principal y todo lo que la acompaña para que la mesa quede completa.</p></div>
+   <div class="oc"><h3>Bautismos y comuniones</h3><p>Diseños delicados, en tonos suaves, a la medida del evento.</p></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>Algunas tortas</h2>
+  <p class="sub">Cada torta se hace por encargo. Estas son algunas que ya salieron del horno.</p>
+  <div class="vitrina">
+   <div class="v"><img src="dos_pisos.jpg" alt="Torta de dos pisos con flores rosas"><b>Dos pisos con flores</b><span>Crema, flores pintadas y dorado.</span></div>
+   <div class="v"><img src="rosa_flores.jpg" alt="Torta rosa con florcitas rosas y celestes"><b>Rosa con florcitas</b><span>Cubierta lisa y flores de manga.</span></div>
+   <div class="v"><img src="happy_birthday.jpg" alt="Torta crema y negra con cartel Happy Birthday dorado"><b>Happy Birthday</b><span>Crema y negro con detalles dorados.</span></div>
+   <div class="v"><img src="mousse_choco.jpg" alt="Torta mousse de chocolate"><b>Mousse de chocolate</b><span>Con copos de crema y hilos de chocolate.</span></div>
+   <div class="v"><img src="merengue.jpg" alt="Torta de brownie con merengue quemado"><b>Brownie con merengue</b><span>Merengue quemado y chocolate.</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="rubor" id="presupuesto">
+ <div class="wrap">
+  <h2>Pedí tu presupuesto</h2>
+  <p class="sub">Completá lo que sepas y te armamos el mensaje para mandarlo por WhatsApp.</p>
+  <div class="pres">
+   <form id="f" onsubmit="return false">
+    <div class="campo"><span>¿Qué necesitás?</span><div class="op">
+     <label><input type="checkbox" name="que" value="una torta"><i>Torta</i></label>
+     <label><input type="checkbox" name="que" value="una mesa dulce"><i>Mesa dulce</i></label>
+     <label><input type="checkbox" name="que" value="postres individuales"><i>Postres individuales</i></label>
+    </div></div>
+    <div class="campo"><span>¿Para qué es?</span><div class="op">
+     <label><input type="radio" name="para" value="un cumpleaños"><i>Cumpleaños</i></label>
+     <label><input type="radio" name="para" value="un bautismo"><i>Bautismo</i></label>
+     <label><input type="radio" name="para" value="una comunión"><i>Comunión</i></label>
+     <label><input type="radio" name="para" value="otro evento"><i>Otro</i></label>
+    </div></div>
+    <div class="campo fila">
+     <label><span style="display:block;font:400 22px/1.1 Italiana,serif;margin-bottom:8px">Fecha</span><input type="date" id="fecha"></label>
+     <label><span style="display:block;font:400 22px/1.1 Italiana,serif;margin-bottom:8px">¿Cuántos son?</span><input type="number" id="pers" min="1" placeholder="Ej.: 20"></label>
+    </div>
+    <div class="campo"><span>¿Cómo la imaginás?</span><textarea id="idea" placeholder="Colores, sabor, temática o el nombre que tiene que llevar"></textarea></div>
+   </form>
+   <div class="ticket" aria-live="polite">
+    <h3>Tu pedido</h3>
+    <pre id="msg">Elegí qué necesitás.</pre>
+    <a id="enviar" class="btn" aria-disabled="true" href="#">Enviar por WhatsApp</a>
+    <small>Si tenés una foto de referencia, mandala en el mismo chat.</small>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>Cómo es el pedido</h2>
+  <div class="pasos">
+   <div class="paso"><b>1. Nos contás</b><p>Qué festejás, para cuántos y cómo te la imaginás.</p></div>
+   <div class="paso"><b>2. Te pasamos el presupuesto</b><p>Con sabores y opciones de diseño.</p></div>
+   <div class="paso"><b>3. Llega el gran día</b><p>Retiro en Funes o envío, según lo que acordemos.</p></div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <span class="firma">Te tiento sin culpa</span>
+  <p>Pastelería en Funes · Presupuestos por <a href="https://wa.me/5493413524816">WhatsApp 341 352-4816</a></p>
+  <p>Instagram <a href="https://www.instagram.com/tetientosinculpa/">@tetientosinculpa</a></p>
+ </div>
+</footer>
+
+<script>
+const f=document.getElementById('f'),msg=document.getElementById('msg'),btn=document.getElementById('enviar');
+function fecha(v){if(!v)return'';const [y,m,d]=v.split('-');return d+'/'+m}
+function arma(){const q=[...f.querySelectorAll('[name=que]:checked')].map(i=>i.value),p=(f.querySelector('[name=para]:checked')||{}).value,fe=fecha(document.getElementById('fecha').value),n=document.getElementById('pers').value,id=document.getElementById('idea').value.trim();
+ if(!q.length){msg.textContent='Elegí qué necesitás.';btn.setAttribute('aria-disabled','true');return}
+ let t='Hola, quería pedir presupuesto para '+q.join(' y ')+(p?' para '+p:'')+'.';if(fe)t+=' Es para el '+fe+'.';if(n)t+=' Somos '+n+' personas.';if(id)t+=' La idea: '+id;
+ msg.textContent=t;btn.setAttribute('aria-disabled','false');btn.href='https://api.whatsapp.com/send?phone=5493413524816&text='+encodeURIComponent(t)}
+f.addEventListener('input',arma);f.addEventListener('change',arma);
+</script>
+</body>
+</html>

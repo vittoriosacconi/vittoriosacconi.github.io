@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Car's Center Funes · Polarizados, estética y multimedia</title>
+<meta name="description" content="Car's Center, Córdoba 972 (Complejo Tierra Chica), Funes: polarizados nano cerámicos, laminados de seguridad, tratamiento cerámico, multimedia, audio, alarmas y pulido de ópticas.">
+<meta property="og:title" content="Car's Center Funes">
+<meta property="og:description" content="Polarizados, laminados de seguridad, estética vehicular, multimedia y alarmas en Funes.">
+<meta property="og:image" content="https://vittoriosacconi.github.io/cars-center/jeep.jpg">
+<meta name="theme-color" content="#16191d">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700;800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--asfalto:#16191d;--asfalto2:#20252b;--goma:#2a3037;--tiza:#eef1f3;--gris:#8f99a3;--celeste:#3fb6e6;--linea:#323941}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--asfalto);color:var(--tiza);font:400 16px/1.55 'Inter Tight',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.marca{display:flex;align-items:center;gap:10px;font:700 20px/1 'Saira Condensed',sans-serif;letter-spacing:.02em}
+.aro{width:30px;height:30px;border-radius:50%;border:2px solid var(--tiza);display:grid;place-items:center;font-size:10px;color:var(--celeste);font-weight:700}
+nav a.wa{font:600 15px/1 'Inter Tight',sans-serif;text-decoration:none;border:1px solid var(--linea);padding:10px 14px;border-radius:4px}
+.hero{display:grid;gap:26px;padding:18px 0 40px}
+h1{font:800 clamp(48px,12vw,104px)/.9 'Saira Condensed',sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+h1 span{color:var(--celeste)}
+.bajada{font-size:18px;color:#c6cdd3;max-width:30em;margin-top:16px}
+.datos{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:14.5px;color:var(--gris)}
+.datos b{color:var(--tiza);font-weight:600}
+.estrellas{color:#f5c542}
+.hero figure{position:relative}
+.hero img{width:100%;height:clamp(300px,70vw,520px);object-fit:cover;border-radius:6px;display:block}
+.hero figcaption{position:absolute;left:12px;bottom:12px;background:rgba(22,25,29,.86);padding:8px 12px;border-radius:4px;font-size:14px;max-width:85%}
+@media(min-width:880px){.hero{grid-template-columns:1fr 1fr;align-items:center;padding:30px 0 60px}}
+section{padding:56px 0;border-top:1px solid var(--linea)}
+h2{font:700 clamp(32px,7vw,48px)/1 'Saira Condensed',sans-serif;text-transform:uppercase}
+.sub{color:var(--gris);margin-top:8px;max-width:36em}
+/* servicios */
+.serv{margin-top:26px;display:grid;gap:1px;background:var(--linea);border:1px solid var(--linea);border-radius:6px;overflow:hidden}
+@media(min-width:760px){.serv{grid-template-columns:1fr 1fr}}
+.s{background:var(--asfalto2);padding:20px 20px 22px}
+.s h3{font:700 24px/1.05 'Saira Condensed',sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.s p{color:#b7c0c8;margin-top:6px;font-size:15.5px}
+.s ul{list-style:none;margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.s li{font-size:13.5px;border:1px solid var(--linea);border-radius:999px;padding:4px 10px;color:#d6dce1}
+/* comparador */
+.comp{margin-top:26px;display:grid;gap:12px}
+@media(min-width:760px){.comp{grid-template-columns:1fr 1fr}}
+.op{border:1px solid var(--linea);border-radius:6px;padding:20px}
+.op h3{font:700 26px/1 'Saira Condensed',sans-serif;text-transform:uppercase}
+.op .para{color:var(--celeste);font-weight:600;font-size:14.5px;margin-top:6px}
+.op dl{margin-top:14px;display:grid;gap:10px}
+.op dt{font-size:13px;color:var(--gris)}
+.op dd{font-size:15.5px}
+/* trabajos */
+.trab{margin-top:26px;display:grid;gap:14px}
+@media(min-width:760px){.trab{grid-template-columns:1.2fr 1fr 1fr}}
+.t{background:var(--asfalto2);border-radius:6px;overflow:hidden}
+.t img{width:100%;height:300px;object-fit:cover;display:block}
+.t div{padding:14px 16px 16px}
+.t b{font:700 21px/1.1 'Saira Condensed',sans-serif;text-transform:uppercase}
+.t p{color:#b7c0c8;font-size:15px;margin-top:4px}
+/* armador */
+.arm{margin-top:24px;display:grid;gap:22px}
+@media(min-width:880px){.arm{grid-template-columns:1.2fr 1fr;align-items:start}}
+fieldset{border:0}
+legend{font:700 20px/1 'Saira Condensed',sans-serif;text-transform:uppercase;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;border:1px solid var(--linea);border-radius:4px;padding:9px 12px;font-size:15px;color:#d6dce1}
+.chips input:checked+span{background:var(--tiza);color:var(--asfalto);border-color:var(--tiza)}
+.chips input:focus-visible+span{outline:2px solid var(--celeste);outline-offset:2px}
+.campo{margin-top:20px}
+.campo input{width:100%;background:var(--asfalto2);border:1px solid var(--linea);color:var(--tiza);font:inherit;padding:12px 14px;border-radius:4px}
+.campo input:focus{outline:2px solid var(--celeste);outline-offset:1px}
+.resumen{background:var(--tiza);color:var(--asfalto);border-radius:6px;padding:20px}
+.resumen h3{font:700 22px/1 'Saira Condensed',sans-serif;text-transform:uppercase}
+.resumen pre{white-space:pre-wrap;font:400 15px/1.5 'Inter Tight',sans-serif;margin-top:10px;color:#2b3137;min-height:4.5em}
+.btn{display:inline-block;margin-top:14px;background:var(--celeste);color:#07222e;text-decoration:none;font-weight:600;padding:13px 18px;border-radius:4px}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+/* ubicación */
+.ubi{display:grid;gap:20px;margin-top:20px}
+@media(min-width:760px){.ubi{grid-template-columns:1fr 1fr}}
+.ubi iframe{width:100%;height:300px;border:0;border-radius:6px;filter:grayscale(.6)}
+.resena{border-left:3px solid var(--celeste);padding-left:16px;margin-top:20px;color:#d6dce1}
+.resena small{display:block;color:var(--gris);margin-top:6px}
+footer{border-top:1px solid var(--linea);padding:30px 0 44px;color:var(--gris);font-size:14.5px}
+footer b{color:var(--tiza)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+ <div class="marca"><span class="aro">CC</span>CAR'S CENTER FUNES</div>
+ <a class="wa" href="https://wa.me/5493413447450">WhatsApp</a>
+</nav>
+
+<header class="hero">
+ <div>
+  <h1>Tu auto,<br>mejor que<br>de fábrica</h1>
+  <p class="bajada">Polarizados nano cerámicos, laminados de seguridad, tratamiento cerámico, multimedia, audio y alarmas. Todo en un mismo taller, en Funes.</p>
+  <div class="datos">
+   <span><span class="estrellas">★★★★★</span> <b>5,0</b> en Google · 122 opiniones</span>
+   <span>Córdoba 972, Complejo Tierra Chica</span>
+  </div>
+ </div>
+ <figure>
+  <img src="jeep.jpg" alt="Jeep Wrangler en el taller de Car's Center">
+  <figcaption>Jeep Wrangler: insonorización, parlantes por componentes y polarizado antivandálico.</figcaption>
+ </figure>
+</header>
+</div>
+
+<section>
+ <div class="wrap">
+  <h2>Lo que hacemos</h2>
+  <p class="sub">Para autos, camionetas y motos.</p>
+  <div class="serv">
+   <div class="s"><h3>Polarizados</h3><p>Láminas nano cerámicas: menos calor adentro, más privacidad y protección UV de hasta 99%.</p><ul><li>Nano cerámico</li><li>Antivandálico</li></ul></div>
+   <div class="s"><h3>Laminados de seguridad</h3><p>Mantienen el vidrio unido si recibe un golpe y hacen más difícil romperlo para robar.</p><ul><li>Antiimpacto</li><li>Antirrobo</li></ul></div>
+   <div class="s"><h3>Estética vehicular</h3><p>Tratamiento cerámico 9H con grafeno, con hasta 5 años de protección. Pulido de ópticas que deja los faros como nuevos.</p><ul><li>Cerámico 9H</li><li>Pulido de ópticas</li><li>Ploteo</li></ul></div>
+   <div class="s"><h3>Multimedia y audio</h3><p>Pantallas con Android, cámaras y sensores. Cambio de parlantes por componentes e insonorización.</p><ul><li>Pantallas</li><li>Cámaras 360</li><li>Parlantes</li><li>Insonorización</li></ul></div>
+   <div class="s"><h3>Iluminación</h3><p>Lámparas LED y xenón de alta potencia para ver mejor de noche.</p><ul><li>LED</li><li>Xenón</li></ul></div>
+   <div class="s"><h3>Alarmas</h3><p>Alarmas volumétricas instaladas en el taller, para cuidar el auto cuando no estás.</p><ul><li>Volumétrica</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>¿Polarizado o laminado?</h2>
+  <p class="sub">La pregunta que más nos hacen. Se pueden combinar.</p>
+  <div class="comp">
+   <div class="op"><h3>Polarizado</h3><p class="para">Para el calor y la privacidad</p>
+    <dl><div><dt>Qué hace</dt><dd>Oscurece el vidrio y frena el sol.</dd></div><div><dt>Lo notás en</dt><dd>Un auto más fresco y menos encandilamiento.</dd></div><div><dt>Ideal si</dt><dd>Dejás el auto al sol o viajás con chicos atrás.</dd></div></dl></div>
+   <div class="op"><h3>Laminado</h3><p class="para">Para la seguridad</p>
+    <dl><div><dt>Qué hace</dt><dd>Una lámina transparente que sostiene el vidrio.</dd></div><div><dt>Lo notás en</dt><dd>Un vidrio que no se desarma ante un golpe.</dd></div><div><dt>Ideal si</dt><dd>Estacionás en la calle o te preocupan los robos.</dd></div></dl></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>Trabajos</h2>
+  <div class="trab">
+   <div class="t"><img src="jeep.jpg" alt="Jeep Wrangler gris en el taller"><div><b>Jeep Wrangler</b><p>Insonorización, parlantes por componentes de 6,5" y polarizado antivandálico nano cerámico.</p></div></div>
+   <div class="t"><img src="nivus.jpg" alt="Volkswagen Nivus gris con polarizado"><div><b>VW Nivus</b><p>Polarizado nano cerámico, para que el auto nuevo no se caliente.</p></div></div>
+   <div class="t"><img src="tweeter.jpg" alt="Tweeter instalado sobre el tablero"><div><b>Audio por componentes</b><p>Tweeter instalado en el tablero, sin tocar la estética original.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="presupuesto">
+ <div class="wrap">
+  <h2>Pedí tu presupuesto</h2>
+  <p class="sub">Marcá lo que querés hacerle al auto y te respondemos por WhatsApp.</p>
+  <div class="arm">
+   <form id="f" onsubmit="return false">
+    <fieldset><legend>¿Qué le hacemos?</legend><div class="chips">
+     <label><input type="checkbox" value="Polarizado"><span>Polarizado</span></label>
+     <label><input type="checkbox" value="Laminado de seguridad"><span>Laminado de seguridad</span></label>
+     <label><input type="checkbox" value="Tratamiento cerámico"><span>Tratamiento cerámico</span></label>
+     <label><input type="checkbox" value="Pulido de ópticas"><span>Pulido de ópticas</span></label>
+     <label><input type="checkbox" value="Pantalla multimedia"><span>Pantalla multimedia</span></label>
+     <label><input type="checkbox" value="Cámara o sensores"><span>Cámara o sensores</span></label>
+     <label><input type="checkbox" value="Parlantes / audio"><span>Parlantes / audio</span></label>
+     <label><input type="checkbox" value="Luces LED"><span>Luces LED</span></label>
+     <label><input type="checkbox" value="Alarma"><span>Alarma</span></label>
+    </div></fieldset>
+    <div class="campo"><legend style="display:block">¿Qué auto tenés?</legend><input id="auto" placeholder="Ej.: Toyota Yaris Cross 2025" aria-label="Marca, modelo y año"></div>
+   </form>
+   <div class="resumen" aria-live="polite">
+    <h3>Tu mensaje</h3>
+    <pre id="msg">Elegí al menos un trabajo.</pre>
+    <a id="enviar" class="btn" aria-disabled="true" href="#">Enviar por WhatsApp</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>Dónde estamos</h2>
+  <div class="ubi">
+   <div>
+    <p>Córdoba 972, Complejo Tierra Chica, Funes.</p>
+    <p style="margin-top:8px">WhatsApp: <a href="https://wa.me/5493413447450">341 344-7450</a></p>
+    <p style="margin-top:8px">Instagram: <a href="https://www.instagram.com/carscenter_funes/">@carscenter_funes</a></p>
+    <blockquote class="resena">"Excelente trabajo. Iván es súper predispuesto y amable."<small>Reseña en Google</small></blockquote>
+   </div>
+   <iframe title="Mapa de Car's Center" loading="lazy" src="https://www.google.com/maps?q=Car%27s+Center+Funes+C%C3%B3rdoba+972&output=embed"></iframe>
+  </div>
+ </div>
+</section>
+
+<footer><div class="wrap"><b>Car's Center Funes</b> · Polarizados, estética vehicular, multimedia y alarmas</div></footer>
+
+<script>
+const f=document.getElementById('f'),msg=document.getElementById('msg'),btn=document.getElementById('enviar'),auto=document.getElementById('auto');
+function arma(){const s=[...f.querySelectorAll('input[type=checkbox]:checked')].map(i=>i.value);
+ if(!s.length){msg.textContent='Elegí al menos un trabajo.';btn.setAttribute('aria-disabled','true');return}
+ const t='Hola, quería pedir presupuesto para: '+s.join(', ')+'.'+(auto.value.trim()?' Mi auto es un '+auto.value.trim()+'.':'');
+ msg.textContent=t;btn.setAttribute('aria-disabled','false');btn.href='https://api.whatsapp.com/send?phone=5493413447450&text='+encodeURIComponent(t)}
+f.addEventListener('change',arma);auto.addEventListener('input',arma);
+</script>
+</body>
+</html>

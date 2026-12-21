@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aguará Clínica Veterinaria · Funes</title>
+<meta name="description" content="Aguará Clínica Veterinaria, Tucumán 1089 Local 2, Funes: consultas, pet shop, alimentos, farmacia veterinaria y atención a domicilio.">
+<meta property="og:title" content="Aguará Clínica Veterinaria · Funes">
+<meta property="og:description" content="Clínica veterinaria, pet shop, alimentos, farmacia y domicilios en Funes.">
+<meta property="og:image" content="https://vittoriosacconi.github.io/aguara/perros.jpg">
+<meta name="theme-color" content="#c9621d">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--zorro:#c9621d;--zorro2:#e7894a;--noche:#2b211c;--hueso:#fbf6ef;--paja:#f2e3cc;--gris:#6e625a;--linea:#e6d7c2;--pasto:#3f7a55}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--hueso);color:var(--noche);font:400 17px/1.55 'Source Sans 3',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:10px}
+.marca{display:flex;align-items:center;gap:10px;font:800 22px/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.01em}
+.marca svg{width:34px;height:34px}
+.estado{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--linea);background:#fff;border-radius:999px;padding:5px 12px;font-size:14.5px;font-weight:600}
+.estado i{width:8px;height:8px;border-radius:50%;background:var(--pasto)}.estado.cerrado i{background:#c5523f}
+.hero{display:grid;gap:24px;padding:16px 0 54px;align-items:center}
+h1{font:800 clamp(44px,10.5vw,84px)/.98 'Bricolage Grotesque',sans-serif;letter-spacing:-.025em}
+h1 span{color:var(--zorro)}
+.bajada{font-size:19px;color:var(--gris);max-width:27em;margin-top:16px}
+.acc{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-block;background:var(--zorro);color:#fff;text-decoration:none;font-weight:600;padding:13px 20px;border-radius:12px}
+.btn2{display:inline-block;background:#fff;border:1px solid var(--linea);text-decoration:none;font-weight:600;padding:13px 18px;border-radius:12px}
+.hero img{width:100%;height:clamp(300px,72vw,480px);object-fit:cover;border-radius:24px;display:block}
+@media(min-width:880px){.hero{grid-template-columns:1fr 1fr;padding:30px 0 70px}}
+section{padding:60px 0}
+section.paja{background:var(--paja)}
+h2{font:800 clamp(32px,6.5vw,48px)/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em}
+.sub{color:var(--gris);margin-top:10px;max-width:34em}
+.serv{margin-top:28px;display:grid;gap:12px}
+@media(min-width:760px){.serv{grid-template-columns:repeat(5,1fr)}}
+.s{background:#fff;border-radius:18px;padding:18px;border:1px solid var(--linea)}
+.s .ic{width:40px;height:40px;border-radius:12px;background:var(--paja);display:grid;place-items:center;margin-bottom:12px}
+.s .ic svg{width:22px;height:22px;stroke:var(--zorro);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.s b{font:800 20px/1.1 'Bricolage Grotesque',sans-serif}
+.s p{font-size:15.5px;color:var(--gris);margin-top:6px}
+/* turno */
+.turno{margin-top:28px;display:grid;gap:24px}
+@media(min-width:880px){.turno{grid-template-columns:1.2fr 1fr;align-items:start}}
+.g{margin-bottom:20px}
+.g>span{display:block;font:800 19px/1.1 'Bricolage Grotesque',sans-serif;margin-bottom:10px}
+.op{display:flex;flex-wrap:wrap;gap:8px}
+.op label{cursor:pointer}
+.op input{position:absolute;opacity:0;pointer-events:none}
+.op i{font-style:normal;display:inline-block;background:#fff;border:1px solid var(--linea);border-radius:12px;padding:9px 14px;font-size:15.5px}
+.op input:checked+i{background:var(--noche);color:#fff;border-color:var(--noche)}
+.op input:focus-visible+i{outline:2px solid var(--zorro);outline-offset:2px}
+input[type=text]{width:100%;background:#fff;border:1px solid var(--linea);border-radius:12px;padding:12px 14px;font:inherit}
+input[type=text]:focus{outline:2px solid var(--zorro);outline-offset:1px}
+.res{background:var(--noche);color:#efe6dc;border-radius:22px;padding:22px}
+.res h3{font:800 22px/1 'Bricolage Grotesque',sans-serif;color:#fff}
+.res pre{white-space:pre-wrap;font:400 16px/1.55 'Source Sans 3',sans-serif;margin-top:12px;min-height:5em}
+.res .btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.res small{display:block;margin-top:12px;color:#bfb2a6;font-size:14px}
+/* secretario */
+.conn{display:grid;gap:22px;align-items:center}
+@media(min-width:760px){.conn{grid-template-columns:320px 1fr}}
+.conn img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px;display:block}
+.consejo{margin-top:20px;background:#fff;border:1px solid var(--linea);border-radius:18px;padding:18px}
+.consejo b{font:800 18px/1.2 'Bricolage Grotesque',sans-serif;color:var(--zorro)}
+.consejo p{margin-top:4px;color:var(--gris)}
+/* horarios */
+.hor{display:grid;gap:26px;margin-top:22px}
+@media(min-width:760px){.hor{grid-template-columns:1fr 1fr}}
+.tabla div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--linea)}
+.tabla div.hoy{font-weight:600;color:var(--zorro)}
+iframe{width:100%;height:300px;border:0;border-radius:20px}
+footer{background:var(--noche);color:#d9cdc1;padding:36px 0 48px;font-size:15.5px}
+footer b{font:800 24px/1 'Bricolage Grotesque',sans-serif;color:#fff;display:block;margin-bottom:8px}
+footer a{color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <div class="marca"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 4l8 9h10l8-9-2 14-11 12L6 18z" fill="#c9621d"/><path d="M12 17l5 7 5-7" fill="#fbf6ef"/><circle cx="17" cy="25" r="1.8" fill="#2b211c"/></svg>Aguará</div>
+  <span class="estado" id="estado"><i></i><span>Horarios</span></span>
+ </div>
+ <header class="hero">
+  <div>
+   <h1>La veterinaria del barrio, en Funes</h1>
+   <p class="bajada">Clínica veterinaria, pet shop, alimentos y farmacia en el mismo lugar. Y si no podés venir, vamos a tu casa.</p>
+   <div class="acc">
+    <a class="btn" href="#turno">Pedir turno</a>
+    <a class="btn2" href="#donde">Tucumán 1089, Local 2</a>
+   </div>
+  </div>
+  <img src="perros.jpg" alt="Dos perros en el asiento de atrás de un auto, listos para viajar">
+ </header>
+</div>
+
+<section class="paja">
+ <div class="wrap">
+  <h2>Todo para tu mascota</h2>
+  <div class="serv">
+   <div class="s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></div><b>Clínica</b><p>Consultas, controles y vacunas para perros y gatos.</p></div>
+   <div class="s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6v10H3z"/><path d="M9 20v-6h6v6"/></svg></div><b>Domicilios</b><p>Atención en tu casa, para cuando moverlo es un problema.</p></div>
+   <div class="s"><div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M7 12h10"/></svg></div><b>Farmacia</b><p>Los remedios que te indicamos, sin tener que buscarlos.</p></div>
+   <div class="s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.5 12h-11z"/><path d="M9 8V5h6v3"/></svg></div><b>Alimentos</b><p>Balanceados para cada edad y tamaño.</p></div>
+   <div class="s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></div><b>Pet shop</b><p>Accesorios y juguetes para tu mascota.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="turno">
+ <div class="wrap">
+  <h2>Pedí un turno</h2>
+  <p class="sub">Contanos quién viene y por qué. Te armamos el mensaje para WhatsApp.</p>
+  <div class="turno">
+   <form id="f" onsubmit="return false">
+    <div class="g"><span>¿Quién viene?</span><div class="op">
+     <label><input type="radio" name="esp" value="mi perro"><i>Perro</i></label>
+     <label><input type="radio" name="esp" value="mi gato"><i>Gato</i></label>
+     <label><input type="radio" name="esp" value="mi mascota"><i>Otro</i></label>
+    </div></div>
+    <div class="g"><span>¿Para qué?</span><div class="op">
+     <label><input type="radio" name="mot" value="una consulta"><i>Consulta</i></label>
+     <label><input type="radio" name="mot" value="vacunas"><i>Vacunas</i></label>
+     <label><input type="radio" name="mot" value="un control"><i>Control</i></label>
+     <label><input type="radio" name="mot" value="algo que me preocupa"><i>Algo me preocupa</i></label>
+    </div></div>
+    <div class="g"><span>¿Dónde?</span><div class="op">
+     <label><input type="radio" name="donde" value="en la clínica"><i>En la clínica</i></label>
+     <label><input type="radio" name="donde" value="a domicilio"><i>A domicilio</i></label>
+    </div></div>
+    <div class="g"><span>Nombre de tu mascota</span><input type="text" id="nom" placeholder="Opcional"></div>
+   </form>
+   <div class="res" aria-live="polite">
+    <h3>Tu mensaje</h3>
+    <pre id="msg">Elegí quién viene.</pre>
+    <a id="enviar" class="btn" aria-disabled="true" href="#">Enviar por WhatsApp</a>
+    <small>Si es una urgencia, llamanos directamente.</small>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="paja">
+ <div class="wrap conn">
+  <img src="gato.jpg" alt="Connor, el gato gris de collar amarillo, sentado en el mostrador">
+  <div>
+   <h2>Connor te recibe</h2>
+   <p class="sub">Es el secretario de la clínica. Si lo ves en el mostrador cuando vengas por el alimento, saludalo.</p>
+   <div class="consejo"><b>Si salís de viaje con tu mascota</b><p>Llevala con cinturón de seguridad y con la chapita identificatoria puesta.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="donde">
+ <div class="wrap">
+  <h2>Horarios y dirección</h2>
+  <div class="hor">
+   <div>
+    <div class="tabla" id="tabla">
+     <div data-d="1,2,3,4,5"><span>Lunes a viernes</span><span>9 a 17</span></div>
+     <div data-d="6"><span>Sábados</span><span>9 a 13</span></div>
+     <div data-d="0"><span>Domingos</span><span>Cerrado</span></div>
+    </div>
+    <p style="margin-top:16px">Tucumán 1089, Local 2 (esquina Vélez Sarsfield), Funes<br>Teléfono <a href="tel:+5493464550714">3464 55-0714</a><br>Instagram <a href="https://www.instagram.com/veterinaria.aguara/">@veterinaria.aguara</a></p>
+   </div>
+   <iframe title="Mapa de Aguará" loading="lazy" src="https://www.google.com/maps?q=Aguar%C3%A1+Clinica+Veterinaria+Tucum%C3%A1n+1089+Funes&output=embed"></iframe>
+  </div>
+ </div>
+</section>
+
+<footer><div class="wrap"><b>Aguará Clínica Veterinaria</b>Clínica · Pet shop · Alimentos · Farmacia · Domicilios · Funes</div></footer>
+
+<script>
+(function(){const a=new Date(Date.now()-3*3600e3),d=a.getUTCDay(),m=a.getUTCHours()*60+a.getUTCMinutes();
+ const ab=(d>=1&&d<=5&&m>=540&&m<1020)||(d===6&&m>=540&&m<780);const e=document.getElementById('estado');e.classList.toggle('cerrado',!ab);
+ e.querySelector('span').textContent=ab?'Abierto ahora':'Cerrado ahora';
+ document.querySelectorAll('#tabla [data-d]').forEach(r=>{if(r.dataset.d.split(',').includes(String(d)))r.classList.add('hoy')});})();
+const f=document.getElementById('f'),msg=document.getElementById('msg'),btn=document.getElementById('enviar'),nom=document.getElementById('nom');
+function arma(){const e=(f.querySelector('[name=esp]:checked')||{}).value,m=(f.querySelector('[name=mot]:checked')||{}).value,d=(f.querySelector('[name=donde]:checked')||{}).value,n=nom.value.trim();
+ if(!e){msg.textContent='Elegí quién viene.';btn.setAttribute('aria-disabled','true');return}
+ let t='Hola, quería pedir un turno'+(d?' '+d:'')+' para '+e+(n?', '+n:'')+(m?', por '+m:'')+'.';
+ msg.textContent=t;btn.setAttribute('aria-disabled','false');btn.href='https://api.whatsapp.com/send?phone=5493464550714&text='+encodeURIComponent(t)}
+f.addEventListener('change',arma);nom.addEventListener('input',arma);
+</script>
+</body>
+</html>
