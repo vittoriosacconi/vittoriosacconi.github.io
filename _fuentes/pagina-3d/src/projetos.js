@@ -15,6 +15,13 @@ export const PROJETOS = [
     ],
   },
   {
+    id: 'chivo-lomo', nome: 'Chivo', tipo: 'Placa para Instagram · Lomo Huella', ano: 2026, papel: 'Placa para Instagram',
+    texto: [
+      'Placa para presentar el Lomo Huella.',
+      'El sándwich desarmado capa por capa, con cada ingrediente señalado: lomo de ternera, cheddar, panceta, aros de cebolla morada y mayonesa de hierbas.',
+    ],
+  },
+  {
     id: 'chivo-cartas', nome: 'Chivo', tipo: 'Cartas impresas · Restaurante', ano: 2026, papel: 'Carta del local en A3 y cartas del evento',
     texto: [
       'Chivo es un restaurante de Funes. Necesitaba la carta del local lista para imprimir y, después, dos cartas especiales para su evento en la calle.',
@@ -22,10 +29,31 @@ export const PROJETOS = [
     ],
   },
   {
-    id: 'chivo-digital', nome: 'Chivo', tipo: 'Carta para celular y placas', ano: 2026, papel: 'Carta para celular y placas para Instagram',
+    id: 'chivo-chorreando', nome: 'Chivo', tipo: 'Placa para Instagram · Fin de semana', ano: 2026, papel: 'Placa para Instagram',
     texto: [
-      'Además de la carta impresa, Chivo necesitaba una versión para mandar por WhatsApp y contenido para sus redes.',
-      'Armé la carta para leerla cómoda en el celular, y hago sus placas para Instagram todas las semanas, con sus fotos y su estilo.',
+      'Placa para el fin de semana del 11 al 13 de diciembre.',
+      'Las letras chorrean salsa y una nota escrita a mano dice “Acá la salsa no se mide”.',
+    ],
+  },
+  {
+    id: 'chivo-digital', nome: 'Chivo', tipo: 'Carta para celular', ano: 2026, papel: 'Carta para celular',
+    texto: [
+      'Además de la carta impresa, Chivo necesitaba una versión para mandar por WhatsApp.',
+      'Armé la carta para leerla cómoda en el celular: seis hojas largas, con el mismo estilo que la impresa.',
+    ],
+  },
+  {
+    id: 'chivo-evento', nome: 'Chivo', tipo: 'Placa para Instagram · Evento', ano: 2026, papel: 'Placa para Instagram',
+    texto: [
+      'Placa para el sábado 12 de diciembre, cuando Chivo cortó la calle para el festival Funes Vibra.',
+      'Cintas de “calle cortada” cruzadas sobre la foto, y lo que se servía: burgers, pizzas, papas, pintas, tragos y Miller.',
+    ],
+  },
+  {
+    id: 'chivo-feriado', nome: 'Chivo', tipo: 'Placa para Instagram · Feriado', ano: 2026, papel: 'Placa para Instagram',
+    texto: [
+      'Placa para el feriado del 8 de diciembre, con la Miller, que es sponsor del local.',
+      'Fondo oscuro, letras grandes y la comida bien grande: el estilo que después siguieron las placas de todas las semanas.',
     ],
   },
 ];

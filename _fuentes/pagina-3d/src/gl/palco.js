@@ -27,7 +27,7 @@ export function criaPalco(canvas, { celular, reduzido = false }) {
   cena.add(poco.grupo);
   const fundo = criaFundo({ renderer, brasa, grafite, escuro, celular });
   cena.add(fundo.grupo);
-  const caio = criaCaio({ cena, brasa, celular, topoPedra: fundo.topoPedra });
+  const caio = criaCaio({ cena, brasa, celular, topoPedra: fundo.topoPedra, camera });
 
   // estado que viene de afuera
   const estado = {

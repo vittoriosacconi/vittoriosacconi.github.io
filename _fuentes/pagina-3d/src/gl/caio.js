@@ -8,7 +8,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { AVATAR } from '../config.js';
 
-export function criaCaio({ cena, brasa, celular, topoPedra }) {
+export function criaCaio({ cena, brasa, celular, topoPedra, camera }) {
   const grupo = new THREE.Group();
   grupo.position.y = topoPedra;
   // de frente a la cámara de la sala (que mira hacia -z)
@@ -81,10 +81,17 @@ export function criaCaio({ cena, brasa, celular, topoPedra }) {
     ceu.intensity = 0.3 + 0.75 * luz;
     if (logo) {
       tempo += dt;
-      logo.visible = luz > 0.01;
       // en pantallas verticales (celular) el logo, que es ancho, se achica para entrar entero
       const escala = innerWidth < innerHeight ? 0.76 : 1;
-      logo.scale.setScalar(escala);
+      // visto desde muy arriba (en el inicio) el logo no se ve: crece recién cuando la cámara baja hacia la sala
+      let crece = 1;
+      if (camera) {
+        const dx = camera.position.x - grupo.position.x, dz = camera.position.z - grupo.position.z;
+        const elev = THREE.MathUtils.radToDeg(Math.atan2(camera.position.y - grupo.position.y - 0.9, Math.hypot(dx, dz)));
+        crece = THREE.MathUtils.smoothstep(72 - elev, 0, 26);
+      }
+      logo.visible = luz > 0.01 && crece > 0.001;
+      logo.scale.setScalar(escala * Math.max(crece, 0.001));
       const flota = reduzido ? 0 : Math.sin(tempo * 0.9) * 0.035;
       logo.position.y = (AVATAR.logo.base ?? 0.32) + (AVATAR.logo.alto || 1.3) * escala / 2 + flota;
       if (!reduzido) logo.rotation.y = Math.sin(tempo * 0.45) * 0.42;
