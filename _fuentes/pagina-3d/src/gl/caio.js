@@ -3,6 +3,7 @@
 // se pone con los pies en la piedra y centrado en ella. Luz propia: la brasa viene de abajo y de atrás, y una luz
 // neutra débil de frente para que la cara no desaparezca.
 import * as THREE from 'three';
+import { criaMarca } from './marca3d.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { AVATAR } from '../config.js';
@@ -32,7 +33,19 @@ export function criaCaio({ cena, brasa, celular, topoPedra }) {
   const estado = { mixer: null, pronto: false, acoes: [], vez: 0 };
   const arquivo = celular ? AVATAR.celular || AVATAR.arquivo : AVATAR.arquivo;
 
-  const promessa = !arquivo ? Promise.resolve() : new Promise(resolve => {
+  // el logo en lugar de una persona (AVATAR.logo): parado en la piedra, de frente a la sala, balanceándose despacio
+  let logo = null, tempo = 0;
+  if (AVATAR.logo) {
+    const { marca, alto } = criaMarca({ alto: AVATAR.logo.alto || 1.3, celular });
+    logo = new THREE.Group();
+    logo.position.y = (AVATAR.logo.base ?? 0.32) + alto / 2;
+    logo.add(marca);
+    grupo.add(logo);
+    estado.pronto = true;
+  }
+  const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const promessa = AVATAR.logo || !arquivo ? Promise.resolve() : new Promise(resolve => {
     const loader = new GLTFLoader();
     loader.setMeshoptDecoder(MeshoptDecoder);
     loader.load(`./modelo/${arquivo}`, gltf => {
@@ -66,6 +79,14 @@ export function criaCaio({ cena, brasa, celular, topoPedra }) {
     recorte2.intensity = 1.6 * luz;
     frente.intensity = 0.45 + 1.0 * luz;
     ceu.intensity = 0.3 + 0.75 * luz;
+    if (logo) {
+      tempo += dt;
+      logo.visible = luz > 0.01;
+      if (!reduzido) {
+        logo.rotation.y = Math.sin(tempo * 0.45) * 0.42;
+        logo.position.y = (AVATAR.logo.base ?? 0.32) + (AVATAR.logo.alto || 1.3) / 2 + Math.sin(tempo * 0.9) * 0.035;
+      }
+    }
     if (!estado.mixer) return;
     estado.mixer.update(dt);
     const atual = estado.acoes[estado.vez];
