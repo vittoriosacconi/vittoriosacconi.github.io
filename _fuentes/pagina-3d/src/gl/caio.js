@@ -82,10 +82,12 @@ export function criaCaio({ cena, brasa, celular, topoPedra }) {
     if (logo) {
       tempo += dt;
       logo.visible = luz > 0.01;
-      if (!reduzido) {
-        logo.rotation.y = Math.sin(tempo * 0.45) * 0.42;
-        logo.position.y = (AVATAR.logo.base ?? 0.32) + (AVATAR.logo.alto || 1.3) / 2 + Math.sin(tempo * 0.9) * 0.035;
-      }
+      // en pantallas verticales (celular) el logo, que es ancho, se achica para entrar entero
+      const escala = innerWidth < innerHeight ? 0.76 : 1;
+      logo.scale.setScalar(escala);
+      const flota = reduzido ? 0 : Math.sin(tempo * 0.9) * 0.035;
+      logo.position.y = (AVATAR.logo.base ?? 0.32) + (AVATAR.logo.alto || 1.3) * escala / 2 + flota;
+      if (!reduzido) logo.rotation.y = Math.sin(tempo * 0.45) * 0.42;
     }
     if (!estado.mixer) return;
     estado.mixer.update(dt);

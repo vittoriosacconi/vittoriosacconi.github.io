@@ -8,7 +8,7 @@ export const AVATAR = {
   // por encima de la piedra. Para volver a una persona, borrar `logo` y poner el .glb en `arquivo`.
   arquivo: null,
   celular: null,
-  logo: { alto: 1.3, base: 0.32 },
+  logo: { alto: 1.2, base: 0.3 },
   // altura en metros, de la suela a lo alto de la cabeza: cualquier modelo se escala a ella, con los pies en la piedra,
   // centrado en ella y de frente a la cámara de la sala
   altura: 1.78,

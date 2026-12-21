@@ -1,18 +1,19 @@
-// El logo de Vittorio en 3D, parado en la piedra en el lugar del personaje: la "V" con el brazo derecho corto y el punto
-// azul (se lee "Vi"). Sale de las mismas formas que el logo plano (viewBox 100 × 100, y para abajo): el cuerpo es un solo
-// contorno (los dos brazos unidos) y el punto un círculo aparte. Se balancea despacio y flota un poco.
+// El logo de Vittorio en 3D, parado en la piedra en el lugar del personaje: sus iniciales VS, con la S que termina en el
+// punto azul. Sale de las mismas formas que el logo plano (src/gl/marca-forma.js, y para abajo): la V y la S son dos
+// contornos y el punto un círculo aparte. Se balancea despacio y flota un poco.
 import * as THREE from 'three';
 
-// contorno del logo en el viewBox del SVG (x, y con y para abajo)
-const CORPO = [[8, 12], [28, 12], [50, 65.6], [57.2, 48], [77.2, 48], [60, 90], [40, 90]];
-const PONTO = { x: 78, y: 22, r: 10.5 };
-const CENTRO = { x: 48.25, y: 51 };   // centro de la caja del logo (x 8..88.5, y 11.5..90)
+import { V, S, PONTO } from './marca-forma.js';
+
+// caja del logo: x de la V a la punta de la S o del punto, y de 12 a 90 (altura de las letras)
+const XMAX = Math.max(...S.map(p => p[0]), PONTO.x + PONTO.r);
+const CENTRO = { x: (8 + XMAX) / 2, y: 51 };
 
 export function criaMarca({ alto = 1.3, celular = false } = {}) {
-  const k = alto / 78.5;
+  const k = alto / 78;
   const p = (x, y) => new THREE.Vector2((x - CENTRO.x) * k, (CENTRO.y - y) * k);
 
-  const corpo = new THREE.Shape(CORPO.map(([x, y]) => p(x, y)));
+  const corpo = [new THREE.Shape(V.map(([x, y]) => p(x, y))), new THREE.Shape(S.map(([x, y]) => p(x, y)))];
   const ponto = new THREE.Shape();
   const c = p(PONTO.x, PONTO.y);
   ponto.absarc(c.x, c.y, PONTO.r * k, 0, Math.PI * 2, false);
