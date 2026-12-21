@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>King Kitchen · Rotisería en Funes</title>
+<meta name="description" content="La carta de King Kitchen, rotisería en Arnolfo Calvo 2106, Funes: pizzanesas para 1 y para 4, hamburguesas, pizzas caseras al molde, lomitos y más.">
+<meta property="og:title" content="King Kitchen · Rotisería en Funes">
+<meta property="og:description" content="Pizzanesas, hamburguesas, pizzas al molde, lomitos y torpedos. Envíos a todo Funes.">
+<meta property="og:image" content="https://vittoriosacconi.github.io/king-kitchen/pizzanesa.jpg">
+<meta name="theme-color" content="#1d4a32">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--verde:#1d4a32;--verde2:#25593d;--oro:#d5a536;--oro2:#f1d48a;--papel:#eef0e8;--tinta:#18241d;--gris:#5e6b62;--linea:#d3d8cd;--tomate:#c8432b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:62px}
+body{background:var(--papel);color:var(--tinta);font:400 16px/1.5 Barlow,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.portada{background:var(--verde);color:#fff;position:relative;overflow:hidden}
+.portada-in{max-width:980px;margin:0 auto;padding:22px 20px 0;display:grid;gap:18px}
+.marca{display:flex;align-items:center;gap:10px;font:600 14px/1 'Barlow Condensed',sans-serif;letter-spacing:.06em;color:var(--oro2)}
+.corona{width:30px;height:22px;flex:none}
+h1{margin-top:12px;font-family:'Alfa Slab One',serif;font-weight:400;font-size:clamp(52px,15vw,118px);line-height:.88;color:var(--oro);text-shadow:0 3px 0 #0f2a1c}
+.bajada{font-size:17px;max-width:24em;color:#e4eadf}
+.datos{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14.5px;color:#cfe0d2}
+.datos a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
+.foto{margin:6px -20px 0;position:relative}
+.foto img{display:block;width:100%;height:clamp(260px,62vw,460px);object-fit:cover;object-position:center 58%}
+.foto figcaption{position:absolute;left:20px;bottom:16px;background:var(--oro);color:var(--tinta);font:600 15px/1.2 'Barlow Condensed',sans-serif;letter-spacing:.02em;padding:8px 12px;border-radius:3px;max-width:78%}
+@media(min-width:820px){
+ .portada-in{grid-template-columns:1.1fr 1fr;align-items:end;padding:36px 28px 0;gap:28px}
+ .texto{padding-bottom:40px}
+ .foto{margin:0}
+ .foto img{height:470px;border-radius:6px 6px 0 0}
+}
+.barra{position:sticky;top:0;z-index:5;background:rgba(238,240,232,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+.indice{max-width:980px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}
+.indice::-webkit-scrollbar{display:none}
+.indice a{flex:none;text-decoration:none;font:600 15px/1 'Barlow Condensed',sans-serif;letter-spacing:.03em;padding:9px 11px;border-radius:3px;color:var(--gris)}
+.indice a.on{background:var(--verde);color:var(--oro2)}
+main{max-width:980px;margin:0 auto;padding:6px 20px 40px}
+section{padding:34px 0 8px}
+h2{font-family:'Alfa Slab One',serif;font-weight:400;font-size:30px;line-height:1.05;color:var(--verde);display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h2 small{font:500 15px/1.3 Barlow,sans-serif;color:var(--gris)}
+.nota{color:var(--gris);font-size:15px;margin-top:6px}
+.lista{margin-top:14px;display:grid;gap:0 40px}
+@media(min-width:760px){.lista.dos{grid-template-columns:1fr 1fr}}
+.it{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:13px 0;border-bottom:1px dashed var(--linea)}
+.it b{font-weight:700;font-size:17px}
+.it .p{font-weight:700;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.it p{grid-column:1/-1;color:var(--gris);font-size:15px;line-height:1.4}
+/* pizzanesas: tabla carne/pollo */
+.tabla{width:100%;max-width:720px;border-collapse:collapse;margin-top:16px;font-variant-numeric:tabular-nums}
+.tabla th{font:600 14px/1 'Barlow Condensed',sans-serif;letter-spacing:.05em;color:var(--gris);text-align:right;padding:0 0 8px 10px}
+.tabla th:first-child{text-align:left;padding-left:0}
+.tabla td{padding:12px 0 12px 10px;border-top:1px dashed var(--linea);text-align:right;font-weight:700;font-size:17px;white-space:nowrap;vertical-align:top}
+.tabla td:first-child{text-align:left;padding-left:0;white-space:normal;font-weight:400;font-size:15px;color:var(--gris)}
+.tabla td:first-child b{display:block;font-size:17px;font-weight:700;color:var(--tinta)}
+.bloque{margin-top:26px}
+.bloque h3{font:600 20px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.02em;color:var(--verde2)}
+.bloque .nota{margin-top:2px}
+.nuevo{display:grid;gap:18px;margin-top:16px;background:#fff;border:1px solid var(--linea);border-radius:6px;overflow:hidden}
+.nuevo img{width:100%;height:280px;object-fit:cover;display:block}
+.nuevo .tx{padding:4px 18px 18px}
+@media(min-width:760px){.nuevo{grid-template-columns:300px 1fr}.nuevo img{height:100%;min-height:340px}.nuevo .tx{padding:22px 24px 22px 0}}
+.sabores{list-style:none;margin-top:10px}
+.sabores li{padding:8px 0;border-bottom:1px dashed var(--linea);font-size:15px;color:var(--gris)}
+.sabores li b{color:var(--tinta);font-size:16.5px}
+.fiestas{background:var(--verde);color:#fff;border-radius:6px;padding:24px 20px;margin-top:16px}
+.fiestas h2{color:var(--oro)}
+.fiestas .nota{color:#cfe0d2}
+.fiestas ul{list-style:none;margin-top:12px;display:grid;gap:0 30px}
+@media(min-width:760px){.fiestas ul{grid-template-columns:1fr 1fr}}
+.fiestas li{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.fiestas .aviso{margin-top:14px;font-weight:600;color:var(--oro2)}
+footer{background:var(--tinta);color:#c9d3cb;padding:30px 20px 40px}
+footer .in{max-width:980px;margin:0 auto;display:grid;gap:10px;font-size:15px}
+footer strong{font-family:'Alfa Slab One',serif;font-weight:400;color:var(--oro);font-size:24px}
+footer a{color:#fff}
+.pie{font-size:13px;color:#7f8c83;margin-top:8px}
+:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<header class="portada">
+ <div class="portada-in">
+  <div class="texto">
+   <div class="marca"><svg class="corona" viewBox="0 0 30 22" aria-hidden="true"><path d="M2 19 L1 5 L8.5 11 L15 1 L21.5 11 L29 5 L28 19 Z" fill="#d5a536"/><rect x="2" y="19" width="26" height="3" fill="#d5a536"/></svg>ROTISERÍA · FUNES</div>
+   <h1>King<br>Kitchen</h1>
+   <p class="bajada" style="margin-top:14px">Comida casera para llevar: pizzanesas para uno o para cuatro, hamburguesas, pizzas al molde, lomitos y torpedos. Todo sale con fritas.</p>
+   <div class="datos" style="margin-top:14px">
+    <span>Arnolfo Calvo 2106</span>
+    <a href="https://wa.me/5493415112955">Pedidos al 341 511-2955</a>
+    <span>Envíos a todo Funes</span>
+   </div>
+  </div>
+  <figure class="foto">
+   <img src="pizzanesa.jpg" alt="Pizzanesa con jamón, tomate y aceitunas en su caja">
+   <figcaption>Pizzanesas de carne o de pollo, en más de 15 variedades</figcaption>
+  </figure>
+ </div>
+</header>
+
+<nav class="barra" aria-label="Secciones de la carta">
+ <div class="indice">
+  <a href="#pizzanesas">Pizzanesas</a>
+  <a href="#hamburguesas">Hamburguesas</a>
+  <a href="#pizzas">Pizzas al molde</a>
+  <a href="#milas">Milanesas</a>
+  <a href="#lomitos">Lomitos y torpedos</a>
+  <a href="#carlitos">Carlitos y panchos</a>
+  <a href="#picadas">Picadas y papas</a>
+  <a href="#bebidas">Bebidas</a>
+  <a href="#fiestas">Fiestas</a>
+ </div>
+</nav>
+
+<main>
+
+<section id="pizzanesas">
+ <h2>Pizzanesas <small>salen con fritas</small></h2>
+ <div class="bloque">
+  <h3>Para 4 personas</h3>
+  <table class="tabla">
+   <thead><tr><th>Variedad</th><th>Carne</th><th>Pollo</th></tr></thead>
+   <tbody>
+    <tr><td><b>Muzzarella</b></td><td>$55.000</td><td>$49.000</td></tr>
+    <tr><td><b>Napolitana</b></td><td>$59.500</td><td>$53.500</td></tr>
+    <tr><td><b>4 quesos</b></td><td>$60.500</td><td>$51.500</td></tr>
+    <tr><td><b>Especial</b>Muzzarella, jamón, huevo, aceitunas y morrón</td><td>$64.500</td><td>$52.500</td></tr>
+    <tr><td><b>Roquefort especial</b>Muzzarella, salsa de tomate, roquefort, jamón natural y olivas verdes</td><td>$64.000</td><td>$55.000</td></tr>
+    <tr><td><b>King</b>Muzzarella, panceta, cheddar y huevo frito</td><td>$66.000</td><td>$58.900</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <div class="bloque">
+  <h3>Para 1 persona</h3>
+  <p class="nota">Con papas.</p>
+  <table class="tabla">
+   <thead><tr><th>Variedad</th><th>Carne</th><th>Pollo</th></tr></thead>
+   <tbody>
+    <tr><td><b>Muzzarella</b>Salsa de tomate, muzzarella, aceitunas y orégano</td><td>$21.000</td><td>$18.000</td></tr>
+    <tr><td><b>Roquefort</b>Muzzarella, roquefort y orégano</td><td>$22.500</td><td>$19.800</td></tr>
+    <tr><td><b>Roquefort especial</b>Muzzarella, roquefort, jamón y aceitunas</td><td>$22.000</td><td>$19.500</td></tr>
+    <tr><td><b>Napolitana</b>Salsa de tomate, muzzarella, jamón, rodajas de tomate y aceitunas</td><td>$23.000</td><td>$19.000</td></tr>
+    <tr><td><b>Especial</b>Salsa de tomate, muzzarella, jamón, huevo, morrón y aceitunas</td><td>$23.000</td><td>$20.000</td></tr>
+    <tr><td><b>4 quesos</b>Muzzarella, roquefort, cheddar y provolone</td><td>$24.000</td><td>$21.000</td></tr>
+    <tr><td><b>King Kitchen</b>Salsa, muzzarella, cheddar, panceta, verdeo y huevo frito</td><td>$25.000</td><td>$21.000</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <div class="bloque">
+  <h3>Mila pizzas, para 2 o 3</h3>
+  <div class="lista">
+   <div class="it"><b>Mila pizza especial</b><span class="p">$42.500</span><p>Masa de pizza rellena con milanesa, jamón, queso, muzzarella y rodajas de tomate. Con papas bastón.</p></div>
+   <div class="it"><b>Mila pizza King Kitchen</b><span class="p">$46.000</span><p>Masa rellena con milanesa de ternera, muzzarella, huevo frito, panceta crocante y verdeo. Con papas fritas.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="hamburguesas">
+ <h2>Hamburguesas <small>salen con fritas</small></h2>
+ <div class="lista dos">
+  <div class="it"><b>Especial</b><span class="p">$14.000</span><p>Medallón de 180 g, jamón, queso, lechuga, tomate y huevo.</p></div>
+  <div class="it"><b>Santa Fe</b><span class="p">$14.000</span><p>Medallón de 160 g, cheddar y panceta.</p></div>
+  <div class="it"><b>Mendoza</b><span class="p">$15.000</span><p>Medallón de 160 g, cheddar, mayonesa de ajo, jamón, tomate y muzzarella.</p></div>
+  <div class="it"><b>King Kitchen</b><span class="p">$17.000</span><p>Doble medallón de 180 g, cheddar, panceta y huevo frito.</p></div>
+  <div class="it"><b>Triple King</b><span class="p">$20.000</span><p>Triple medallón de 180 g, cheddar, panceta y huevo frito.</p></div>
+ </div>
+ <div class="nuevo">
+  <img src="hamburpizza.jpg" alt="Hamburpizza: hamburguesa envuelta en masa de pizza, con tomate y aceitunas, sobre papas fritas">
+  <div class="tx">
+   <h3 style="font:600 22px/1.1 'Barlow Condensed',sans-serif;color:var(--verde2)">Nuevo: Hamburpizza</h3>
+   <p class="nota">Hamburguesa de 180 g envuelta en masa de pizza casera, con salsa de pizza y muzzarella. Viene con papas fritas.</p>
+   <ul class="sabores">
+    <li><b>King Kitchen</b> · muzzarella, panceta, cheddar y huevo frito</li>
+    <li><b>Napolitana</b> · jamón, rodajas de tomate, aceitunas verdes, ajo y orégano</li>
+    <li><b>Especial</b> · muzzarella, jamón, morrón, aceitunas y huevo</li>
+    <li><b>Cantimpalo</b> · muzzarella, cantimpalo y aceitunas</li>
+   </ul>
+   <p class="nota" style="margin-top:10px">Consultá el precio por WhatsApp.</p>
+  </div>
+ </div>
+</section>
+
+<section id="pizzas">
+ <h2>Pizzas caseras al molde</h2>
+ <div class="lista dos">
+  <div class="it"><b>Napolitana común</b><span class="p">$15.000</span><p>Salsa de tomate, muzzarella, rodajas de tomate fresco y pesto.</p></div>
+  <div class="it"><b>Muzzarella con jamón</b><span class="p">$15.500</span><p>Salsa de tomate, muzzarella, jamón y orégano fresco.</p></div>
+  <div class="it"><b>Muzzarella</b><span class="p">$16.000</span></div>
+  <div class="it"><b>Roquefort</b><span class="p">$16.500</span><p>Salsa de tomate, muzzarella, roquefort, olivas verdes y orégano fresco.</p></div>
+  <div class="it"><b>Roquefort especial</b><span class="p">$17.500</span><p>La de roquefort, con jamón.</p></div>
+  <div class="it"><b>Turín</b><span class="p">$18.500</span><p>Salsa de tomate, muzzarella, huevos fritos y morrones asados.</p></div>
+  <div class="it"><b>Especial</b><span class="p">$20.000</span><p>Muzzarella, jamón, huevo, morrón y aceitunas.</p></div>
+  <div class="it"><b>New York</b><span class="p">$20.000</span><p>Salsa de tomate, muzzarella, panceta crocante, cheddar fundido y verdeo.</p></div>
+  <div class="it"><b>Pollo especial</b><span class="p">$20.500</span><p>Salsa de tomate, muzzarella, jamón, pollo en hebras, morrones asados y olivas verdes.</p></div>
+  <div class="it"><b>Napolitana especial</b><span class="p">$21.000</span><p>Rodajas de tomate, jamón, ajo y albahaca.</p></div>
+  <div class="it"><b>Viena</b><span class="p">$22.000</span><p>Salsa de tomate, muzzarella, salchichas, papas fritas y mayonesa de ajo.</p></div>
+  <div class="it"><b>4 quesos</b><span class="p">$23.500</span><p>Provolone, roquefort, parmesano y cheddar.</p></div>
+  <div class="it"><b>De pollo</b><span class="p">$23.500</span><p>Salsa de tomate, muzzarella, pollo en hebras, verdeo y salsa blanca.</p></div>
+  <div class="it"><b>Pizza King</b><span class="p">$24.500</span><p>Salsa de tomate, muzzarella, bondiola desmechada y cheddar fundido.</p></div>
+ </div>
+</section>
+
+<section id="milas">
+ <h2>Milanesas y supremas <small>para 1, salen con fritas</small></h2>
+ <div class="lista dos">
+  <div class="it"><b>Suprema con fritas</b><span class="p">$14.000</span></div>
+  <div class="it"><b>Suprema napolitana</b><span class="p">$16.000</span></div>
+  <div class="it"><b>Suprema a caballo</b><span class="p">$18.500</span><p>Con huevo frito.</p></div>
+  <div class="it"><b>Milanesa con fritas</b><span class="p">$18.000</span></div>
+  <div class="it"><b>Milanesa napolitana</b><span class="p">$18.000</span></div>
+  <div class="it"><b>Milanesa a caballo</b><span class="p">$23.000</span><p>Con huevo frito.</p></div>
+  <div class="it"><b>Sándwich de suprema</b><span class="p">$11.000</span><p>Lechuga, tomate, jamón y queso. Sin guarnición.</p></div>
+  <div class="it"><b>Familiar de milanesa</b><span class="p">$18.000</span><p>Jamón, queso, lechuga, tomate y mayonesa.</p></div>
+ </div>
+</section>
+
+<section id="lomitos">
+ <h2>Lomitos y torpedos</h2>
+ <div class="lista dos">
+  <div class="it"><b>Lomito cheese</b><span class="p">$17.000</span><p>Lomo, muzzarella, mayonesa, roquefort y cheddar.</p></div>
+  <div class="it"><b>Lomito especial</b><span class="p">$21.000</span><p>Lomo, jamón, queso, lechuga, tomate y huevo.</p></div>
+  <div class="it"><b>Lomito King Kitchen</b><span class="p">$24.000</span><p>Lomo, kétchup, cebolla caramelizada, cheddar, panceta y huevo frito.</p></div>
+ </div>
+ <div class="bloque">
+  <h3>Torpedos para 2</h3>
+  <p class="nota">Con lechuga, tomate, jamón y queso. Salen con papas.</p>
+  <div class="lista dos">
+   <div class="it"><b>De suprema</b><span class="p">$25.500</span><p>Con huevo.</p></div>
+   <div class="it"><b>De hamburguesa</b><span class="p">$30.000</span><p>Tres hamburguesas y huevo.</p></div>
+   <div class="it"><b>De milanesa de ternera</b><span class="p">$31.500</span><p>Con huevo.</p></div>
+   <div class="it"><b>De lomo</b><span class="p">$35.000</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="carlitos">
+ <h2>Carlitos, tostados y panchos</h2>
+ <div class="lista dos">
+  <div class="it"><b>Tostado de jamón y queso</b><span class="p">$15.000</span></div>
+  <div class="it"><b>Carlito de jamón y queso</b><span class="p">$15.000</span></div>
+  <div class="it"><b>Charly King, para 2</b><span class="p">$34.000</span><p>Carlito triple con mayonesa, jamón, queso, bondiola desmechada y cheddar; arriba salsa de tomate, muzzarella y rodajas de tomate. Sale con papas.</p></div>
+ </div>
+ <div class="bloque">
+  <h3>Súper panchos con fritas</h3>
+  <div class="lista dos">
+   <div class="it"><b>Especial</b><span class="p">$8.500</span><p>Jamón, queso, huevo y papas.</p></div>
+   <div class="it"><b>Pizza</b><span class="p">$10.000</span><p>Jamón, queso, salsa de pizza y aceitunas.</p></div>
+   <div class="it"><b>King</b><span class="p">$13.000</span><p>Cheddar, panceta, huevo frito y barbacoa.</p></div>
+   <div class="it"><b>Cantimpalo</b><span class="p">$13.000</span><p>Muzzarella, cantimpalo y olivas verdes.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="picadas">
+ <h2>Picadas y papas</h2>
+ <div class="lista dos">
+  <div class="it"><b>Picada de fritos para 2</b><span class="p">$39.500</span><p>Aros de cebolla, milanesa, supremas, bastones de queso y papas con cheddar.</p></div>
+  <div class="it"><b>Picada de fritos para 4</b><span class="p">$50.000</span><p>Aros de cebolla, milanesa, supremas, bastones de queso y papas con cheddar.</p></div>
+  <div class="it"><b>Tabla para 4</b><span class="p">$65.500</span><p>Milanesa, supremas, jamón, queso, roquefort, salame y papas con cheddar.</p></div>
+  <div class="it"><b>Papas fritas bastón</b><span class="p">$12.000</span></div>
+  <div class="it"><b>Papas con cheddar</b><span class="p">$15.000</span><p>Cheddar, panceta y verdeo.</p></div>
+  <div class="it"><b>Papas fondue</b><span class="p">$16.000</span><p>Papas fritas con crema de quesos.</p></div>
+ </div>
+</section>
+
+<section id="bebidas">
+ <h2>Bebidas</h2>
+ <div class="lista dos">
+  <div class="it"><b>Línea Pepsi 500 cc</b><span class="p">$5.500</span></div>
+  <div class="it"><b>Pepsi o 7up 3 litros</b><span class="p">$12.000</span></div>
+ </div>
+</section>
+
+<section id="fiestas">
+ <div class="fiestas">
+  <h2>Fiestas en King Kitchen</h2>
+  <p class="nota">Menú navideño. Tomamos tu pedido con anticipación.</p>
+  <ul>
+   <li>Vitel toné con ensalada rusa</li>
+   <li>Arrollado de pollo con ensalada rusa</li>
+   <li>Bondiola desmechada con panes saborizados y salsas</li>
+   <li>Pata de ternera con panes saborizados y salsas</li>
+   <li>Pionono relleno de jamón, queso, pollo y aceitunas</li>
+   <li>Sándwiches de miga, simples y triples</li>
+  </ul>
+  <p class="aviso">Pedidos con seña hasta el 23/12. Consultá los combos para compartir por WhatsApp.</p>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="in">
+  <strong>King Kitchen</strong>
+  <span>Arnolfo Calvo 2106, Funes</span>
+  <span>Pedidos y envíos: <a href="https://wa.me/5493415112955">WhatsApp 341 511-2955</a></span>
+  <span>Instagram: <a href="https://www.instagram.com/kingkitchen.funes/">@kingkitchen.funes</a></span>
+  <p class="pie">Precios en pesos argentinos, sujetos a cambios.</p>
+ </div>
+</footer>
+
+<script>
+const links=[...document.querySelectorAll('.indice a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+function marcar(){let i=0;secs.forEach((s,k)=>{if(s.getBoundingClientRect().top<120)i=k});links.forEach((a,k)=>a.classList.toggle('on',k===i));const on=links[i];if(on){const bar=on.parentElement;const l=on.offsetLeft-bar.clientWidth/2+on.clientWidth/2;bar.scrollTo({left:l,behavior:'smooth'})}}
+let t;addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(marcar,60)},{passive:true});marcar();
+</script>
+</body>
+</html>

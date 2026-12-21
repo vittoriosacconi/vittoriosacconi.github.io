@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Mesa Chica · Bodegón y desayunador en Funes</title>
+<meta name="description" content="La carta de La Mesa Chica, La Tradición 2896, Funes: menú del salón, promos para compartir, menú para retirar y desayunador.">
+<meta property="og:title" content="La Mesa Chica · Bodegón y desayunador">
+<meta property="og:description" content="Bodegón de miércoles a sábado desde las 20. Desayunador todos los días desde las 8.">
+<meta property="og:image" content="https://vittoriosacconi.github.io/la-mesa-chica/milanesa.jpg">
+<meta name="theme-color" content="#22333a">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Alegreya+SC:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--pizarra:#22333a;--pizarra2:#2c4048;--trigo:#d9c59b;--trigo2:#efe3c8;--papel:#faf8f3;--tinta:#1f2a2e;--gris:#5f6b6e;--linea:#e2ddd1}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:58px}
+body{background:var(--papel);color:var(--tinta);font:400 17px/1.5 'Alegreya Sans',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.portada{background:var(--pizarra);color:var(--trigo2);position:relative}
+.portada-in{max-width:1000px;margin:0 auto;padding:22px 20px 34px;display:grid;gap:22px}
+.turno{display:inline-flex;border:1px solid rgba(217,197,155,.4);border-radius:999px;padding:3px;font:500 14.5px/1 'Alegreya Sans',sans-serif;width:max-content}
+.turno button{all:unset;cursor:pointer;padding:8px 14px;border-radius:999px;color:var(--trigo)}
+.turno button[aria-pressed="true"]{background:var(--trigo);color:var(--pizarra)}
+.turno button:focus-visible{outline:2px solid var(--trigo);outline-offset:2px}
+h1{font-family:Sacramento,cursive;font-weight:400;font-size:clamp(84px,24vw,132px);line-height:.82;color:#fff;margin-top:30px}
+.que{font-family:'Alegreya SC',serif;font-weight:500;font-size:clamp(20px,5vw,26px);letter-spacing:.08em;color:var(--trigo)}
+.hoy{margin-top:16px;font-size:17px;max-width:28em;color:#d6dcd9}
+.hoy b{color:#fff}
+.acciones{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:16px;font-size:16px}
+.acciones a{color:var(--trigo2);text-decoration:none;border-bottom:1px solid rgba(239,227,200,.4)}
+.portada img{width:100%;height:clamp(260px,70vw,440px);object-fit:cover;border-radius:4px;display:block}
+@media(min-width:860px){.portada-in{grid-template-columns:1fr 1fr;align-items:center;padding:40px 28px 46px}.portada img{height:520px}}
+.barra{position:sticky;top:0;z-index:5;background:rgba(250,248,243,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+.indice{max-width:1000px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}
+.indice::-webkit-scrollbar{display:none}
+.indice a{flex:none;text-decoration:none;font:500 15.5px/1 'Alegreya Sans',sans-serif;padding:9px 12px;border-radius:3px;color:var(--gris)}
+.indice a.on{color:var(--pizarra);box-shadow:inset 0 -2px 0 var(--pizarra)}
+main{max-width:1000px;margin:0 auto;padding:0 20px 30px}
+section{padding:40px 0 8px}
+h2{font-family:'Alegreya SC',serif;font-weight:700;font-size:32px;line-height:1.05;color:var(--pizarra);letter-spacing:.01em}
+.cuando{font-size:15.5px;color:var(--gris);margin-top:4px}
+/* menú del salón */
+.salon{margin-top:16px;border:1px solid var(--linea);background:#fff;border-radius:4px;display:grid}
+.salon .precio{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:18px 20px;border-bottom:1px solid var(--linea)}
+.salon .precio span{color:var(--gris)}
+.salon .precio b{font-family:'Alegreya SC',serif;font-size:34px;color:var(--pizarra);font-variant-numeric:tabular-nums}
+.platos{list-style:none;padding:4px 20px 6px}
+.platos li{padding:13px 0;border-bottom:1px solid var(--linea)}
+.platos li:last-child{border:0}
+.platos b{font-size:19px;font-weight:700;display:block}
+.platos span{color:var(--gris);font-size:15.5px}
+.salon .inc{background:var(--trigo2);padding:12px 20px;font-size:15.5px}
+@media(min-width:860px){.salon{max-width:640px}}
+/* promos */
+.promos{display:grid;gap:14px;margin-top:16px}
+@media(min-width:760px){.promos{grid-template-columns:repeat(3,1fr)}}
+.promo{background:var(--pizarra);color:#e4e9e6;border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.promo img{width:100%;height:190px;object-fit:cover;display:block}
+.promo .sinfoto{height:auto;min-height:0;padding-top:28px !important;display:flex;align-items:flex-end;padding:16px;background:var(--pizarra2);font-family:'Alegreya SC',serif;font-size:26px;color:var(--trigo);line-height:1}
+.promo .tx{padding:14px 16px 18px;display:grid;gap:4px}
+.promo b{font-size:19px;color:#fff}
+.promo .p{font-family:'Alegreya SC',serif;font-size:26px;color:var(--trigo);font-variant-numeric:tabular-nums}
+.promo small{font-size:15px;color:#b9c4c1}
+.aviso{margin-top:12px;font-size:15.5px;color:var(--gris)}
+/* retirar */
+.lista{margin-top:12px;display:grid;gap:0 40px}
+@media(min-width:760px){.lista{grid-template-columns:1fr 1fr}}
+.it{display:grid;grid-template-columns:1fr auto;gap:1px 14px;padding:13px 0;border-bottom:1px solid var(--linea)}
+.it b{font-weight:700;font-size:18px}
+.it .p{font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.it p{grid-column:1/-1;color:var(--gris);font-size:15.5px;line-height:1.4}
+h3{font-family:'Alegreya SC',serif;font-weight:500;font-size:22px;color:var(--pizarra);margin-top:26px}
+/* fin de año */
+.anio{margin-top:16px;background:var(--pizarra);color:#e4e9e6;border-radius:4px;padding:24px 20px;display:grid;gap:16px}
+.anio .fecha{font-family:Sacramento,cursive;font-size:56px;line-height:.9;color:var(--trigo)}
+.anio dl{display:grid;gap:10px}
+.anio dt{font-family:'Alegreya SC',serif;color:var(--trigo);font-size:16px;letter-spacing:.04em}
+.anio dd{font-size:17px;color:#fff}
+.anio .valor{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(217,197,155,.3);padding-top:12px}
+.anio .valor b{font-family:'Alegreya SC',serif;font-size:30px;color:var(--trigo)}
+@media(min-width:760px){.anio{grid-template-columns:220px 1fr;padding:30px}}
+/* desayunador */
+.desa{display:grid;gap:18px;margin-top:16px}
+.desa .fotos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.desa img{width:100%;height:230px;object-fit:cover;border-radius:4px;display:block}
+@media(min-width:760px){.desa{grid-template-columns:1.2fr 1fr;align-items:center}.desa img{height:320px}}
+.horas{display:grid}
+.horas div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--linea)}
+.horas b{font-variant-numeric:tabular-nums}
+footer{background:var(--pizarra);color:#c3ccca;padding:30px 20px 42px;margin-top:30px}
+footer .in{max-width:1000px;margin:0 auto;display:grid;gap:8px;font-size:16px}
+footer strong{font-family:Sacramento,cursive;font-weight:400;font-size:48px;line-height:1;color:#fff}
+footer a{color:#fff}
+.chico{font-size:13.5px;color:#8b9a98;margin-top:6px}
+</style>
+</head>
+<body>
+
+<header class="portada">
+ <div class="portada-in">
+  <div>
+   <div class="turno" role="group" aria-label="Ver la carta de">
+    <button type="button" data-t="noche" aria-pressed="true">Bodegón</button>
+    <button type="button" data-t="dia" aria-pressed="false">Desayunador</button>
+   </div>
+   <h1>La Mesa Chica</h1>
+   <p class="que" id="que">Bodegón en Funes</p>
+   <p class="hoy" id="hoy">Pastas caseras, milanesas a caballo y pizza al molde. <b>Miércoles a sábado, de 20 a 00 h.</b></p>
+   <div class="acciones">
+    <a href="https://wa.me/5493413554972">Reservas al 341 355-4972</a>
+    <span>La Tradición 2896</span>
+   </div>
+  </div>
+  <img id="fotoportada" src="milanesa.jpg" alt="Milanesas a caballo con papas fritas">
+ </div>
+</header>
+
+<nav class="barra" aria-label="Secciones de la carta">
+ <div class="indice">
+  <a href="#salon">Menú del salón</a>
+  <a href="#promos">Promos para compartir</a>
+  <a href="#retirar">Para retirar</a>
+  <a href="#anio">Fin de año</a>
+  <a href="#desayunador">Desayunador</a>
+ </div>
+</nav>
+
+<main>
+
+<section id="salon">
+ <h2>Menú del salón</h2>
+ <p class="cuando">Miércoles a viernes</p>
+ <div class="salon">
+  <div class="precio"><span>Plato, con entrada y postre</span><b>$17.000</b></div>
+  <ul class="platos">
+   <li><b>Pastas caseras</b><span>Ravioles, tallarines o ñoquis, con bolognesa o mixta</span></li>
+   <li><b>Milanesa o suprema a caballo</b><span>Con papas fritas</span></li>
+   <li><b>Bife de ternera</b><span>Con ensalada, puré o papas fritas</span></li>
+  </ul>
+  <p class="inc">Todos los platos salen con entrada y postre.</p>
+ </div>
+</section>
+
+<section id="promos">
+ <h2>Promos para compartir</h2>
+ <p class="cuando">Miércoles a viernes, comen 2</p>
+ <div class="promos">
+  <article class="promo">
+   <div class="sinfoto">Ravioles, tallarines o ñoquis</div>
+   <div class="tx"><b>Pastas caseras</b><span class="p">$28.000</span><small>Incluye empanada, porción de pizza y postre.</small></div>
+  </article>
+  <article class="promo">
+   <img src="hamburguesa.jpg" alt="Hamburguesa con fritas">
+   <div class="tx"><b>Hamburguesa con fritas</b><span class="p">$28.000</span><small>Incluye porción de pizza y postre.</small></div>
+  </article>
+  <article class="promo">
+   <img src="pizza.jpg" alt="Pizza casera de jamón con una Heineken de litro">
+   <div class="tx"><b>Pizza casera</b><span class="p">$28.000</span><small>Incluye una Heineken de 1 litro y postre.</small></div>
+  </article>
+ </div>
+ <p class="aviso">Las promos son únicamente en el salón.</p>
+</section>
+
+<section id="retirar">
+ <h2>Para retirar</h2>
+ <p class="cuando">Miércoles a sábado</p>
+ <div class="lista">
+  <div class="it"><b>Pastas caseras</b><span class="p">$12.000</span><p>Ravioles, tallarines o ñoquis, con bolognesa o mixta.</p></div>
+  <div class="it"><b>Pizza</b><span class="p">$14.000</span><p>Muzzarella, especial o napolitana.</p></div>
+  <div class="it"><b>Empanadas, la docena</b><span class="p">$21.000</span><p>Cebolla con muzzarella, jamón y queso o carne salada.</p></div>
+  <div class="it"><b>Milanesa o suprema</b><span class="p">$13.000</span><p>Con papas fritas o ensalada.</p></div>
+  <div class="it"><b>Milanesa o suprema a caballo</b><span class="p">$17.000</span><p>Con papas fritas.</p></div>
+  <div class="it"><b>Hamburguesa especial</b><span class="p">$15.000</span><p>Con papas fritas.</p></div>
+  <div class="it"><b>Postre</b><span class="p">$3.000</span></div>
+ </div>
+ <h3>Promos para retirar, comen 2</h3>
+ <div class="lista">
+  <div class="it"><b>Hamburguesa</b><span class="p">$28.000</span><p>Con papas fritas y postre para dos.</p></div>
+  <div class="it"><b>Milanesa a caballo</b><span class="p">$30.000</span><p>Con papas fritas y postre para dos.</p></div>
+ </div>
+</section>
+
+<section id="anio">
+ <h2>Despedimos el año</h2>
+ <div class="anio">
+  <div class="fecha">30 de diciembre</div>
+  <div>
+   <dl>
+    <div><dt>Entrada</dt><dd>Ensalada rusa con fiambre y una porción de pizza</dd></div>
+    <div><dt>Plato principal</dt><dd>Bondiola de cerdo con puré</dd></div>
+    <div><dt>Postre</dt><dd>Mesa navideña y una copa de sidra</dd></div>
+    <div><dt>Con música en vivo</dt><dd>Derecho de espectáculo, $3.000 por persona</dd></div>
+   </dl>
+   <div class="valor" style="margin-top:14px"><span>Valor de la tarjeta</span><b>$20.000</b></div>
+  </div>
+ </div>
+</section>
+
+<section id="desayunador">
+ <h2>Desayunador</h2>
+ <p class="cuando">Todos los días a la mañana</p>
+ <div class="desa">
+  <div class="fotos">
+   <img src="desayuno.jpg" alt="Desayuno con café con leche, medialunas, jamón y queso y jugo de naranja">
+   <img src="cafe.jpg" alt="Taza de café con el logo de La Mesa Chica">
+  </div>
+  <div>
+   <div class="horas">
+    <div><span>Lunes a viernes</span><b>8:00 a 12:30</b></div>
+    <div><span>Sábados y domingos</span><b>8:00 a 13:00</b></div>
+   </div>
+   <p class="aviso">Café con leche, medialunas, jamón y queso y jugo de naranja. La carta completa del desayuno, en el local.</p>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="in">
+  <strong>La Mesa Chica</strong>
+  <span>La Tradición 2896, Funes</span>
+  <span>Reservas: <a href="https://wa.me/5493413554972">WhatsApp 341 355-4972</a> · Fijo <a href="tel:+543414932293">493-2293</a></span>
+  <span>Bodegón: miércoles a sábado de 20 a 00 h · Desayunador: todos los días desde las 8</span>
+  <span>Instagram: <a href="https://www.instagram.com/_lamesachica/">@_lamesachica</a></span>
+  <p class="chico">Precios en pesos argentinos, sujetos a cambios.</p>
+ </div>
+</footer>
+
+<script>
+const T={
+ noche:{que:'Bodegón en Funes',hoy:'Pastas caseras, milanesas a caballo y pizza al molde. <b>Miércoles a sábado, de 20 a 00 h.</b>',foto:'milanesa.jpg',alt:'Milanesas a caballo con papas fritas',ir:null},
+ dia:{que:'Desayunador en Funes',hoy:'Café con leche, medialunas y jugo de naranja. <b>Lunes a viernes de 8 a 12:30, sábados y domingos de 8 a 13 h.</b>',foto:'desayuno.jpg',alt:'Desayuno servido en tabla de madera',ir:'#desayunador'}
+};
+const bts=[...document.querySelectorAll('.turno button')];
+function poner(t,scroll){const x=T[t];bts.forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));document.getElementById('que').textContent=x.que;document.getElementById('hoy').innerHTML=x.hoy;const f=document.getElementById('fotoportada');f.src=x.foto;f.alt=x.alt;if(scroll&&x.ir)document.querySelector(x.ir).scrollIntoView({behavior:'smooth'})}
+bts.forEach(b=>b.addEventListener('click',()=>poner(b.dataset.t,true)));
+const h=new Date(Date.now()-3*3600e3).getUTCHours();if(h>=6&&h<14)poner('dia',false);
+const links=[...document.querySelectorAll('.indice a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+function marcar(){let i=0;secs.forEach((s,k)=>{if(s.getBoundingClientRect().top<120)i=k});links.forEach((a,k)=>a.classList.toggle('on',k===i));const on=links[i];if(on){const bar=on.parentElement;bar.scrollTo({left:on.offsetLeft-bar.clientWidth/2+on.clientWidth/2,behavior:'smooth'})}}
+let t;addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(marcar,60)},{passive:true});marcar();
+</script>
+</body>
+</html>

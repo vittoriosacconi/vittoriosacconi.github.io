@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sale con Frita · Bodegón y brasería en Funes</title>
+<meta name="description" content="La carta de Sale con Frita, bodegón y brasería en Tucumán y San José, Funes: pollos a la parrilla, cuartos con fritas, empanadas, pastas caseras y pizzanesas.">
+<meta property="og:title" content="Sale con Frita · Bodegón y brasería">
+<meta property="og:description" content="Pollos a la parrilla, empanadas, pastas caseras y pizzanesas. Mediodía y noche, en el salón o por delivery.">
+<meta property="og:image" content="https://vittoriosacconi.github.io/sale-con-frita/pizza.jpg">
+<meta name="theme-color" content="#f5cf1d">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--amarillo:#f5cf1d;--amarillo2:#fbe58a;--rojo:#d42a1e;--negro:#1d1710;--blanco:#fffdf6;--gris:#6b6253;--linea:#eadfbf}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{background:var(--blanco);color:var(--negro);font:400 16px/1.5 Archivo,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.portada{background:var(--amarillo);overflow:hidden}
+.portada-in{max-width:1000px;margin:0 auto;padding:20px 20px 0;display:grid;gap:18px}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700;font-size:14px}
+.top span{background:var(--negro);color:var(--amarillo);padding:5px 10px;border-radius:3px}
+.cartel{margin-top:26px;transform:rotate(-4deg);transform-origin:left center}
+h1{font-family:'Titan One',sans-serif;font-weight:400;line-height:.86;color:var(--rojo);font-size:clamp(64px,19vw,150px);text-transform:uppercase;-webkit-text-stroke:2px var(--negro);text-shadow:5px 5px 0 var(--negro)}
+h1 small{display:block;font-size:.42em;color:var(--negro);-webkit-text-stroke:0;text-shadow:none;letter-spacing:.02em;margin:4px 0 2px .1em}
+.bajada{font-size:18px;font-weight:500;max-width:27em;margin-top:8px}
+.foto{position:relative;margin:6px -20px 0}
+.foto img{display:block;width:100%;height:clamp(240px,60vw,430px);object-fit:cover}
+@media(min-width:860px){.portada-in{grid-template-columns:1.1fr 1fr;align-items:end;padding-top:32px}.foto{margin:0 0 0 0}.foto img{border:4px solid var(--negro);border-bottom:0;border-radius:6px 6px 0 0}.texto{padding-bottom:36px}}
+.barra{position:sticky;top:0;z-index:5;background:var(--negro)}
+.indice{max-width:1000px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;padding:9px 12px;scrollbar-width:none}
+.indice::-webkit-scrollbar{display:none}
+.indice a{flex:none;text-decoration:none;font-weight:700;font-size:15px;padding:8px 12px;border-radius:3px;color:#e9dfc3}
+.indice a.on{background:var(--amarillo);color:var(--negro)}
+main{max-width:1000px;margin:0 auto;padding:0 20px 30px}
+section{padding:38px 0 6px}
+h2{font-family:'Titan One',sans-serif;font-weight:400;font-size:32px;line-height:1;color:var(--negro);text-transform:uppercase}
+h2::after{content:"";display:block;width:56px;height:6px;background:var(--rojo);margin-top:10px}
+.nota{color:var(--gris);font-size:15.5px;margin-top:8px}
+.lista{margin-top:12px;display:grid;gap:0 40px}
+@media(min-width:760px){.lista.dos{grid-template-columns:1fr 1fr}}
+.it{display:grid;grid-template-columns:1fr auto;gap:1px 14px;padding:13px 0;border-bottom:2px dotted var(--linea)}
+.it b{font-weight:800;font-size:17px}
+.it .p{font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.it p{grid-column:1/-1;color:var(--gris);font-size:15px;line-height:1.4}
+/* pollos */
+.pollos{margin-top:16px;display:grid;gap:12px}
+@media(min-width:760px){.pollos{grid-template-columns:1fr 1fr 1.3fr}}
+.caja{border:3px solid var(--negro);border-radius:6px;padding:16px 16px 18px;background:#fff}
+.caja .cual{font-weight:700;font-size:15px;color:var(--gris)}
+.caja b{display:block;font-family:'Titan One',sans-serif;font-weight:400;font-size:26px;line-height:1.05;margin-top:4px}
+.caja .p{display:block;font-weight:800;font-size:26px;margin-top:8px;font-variant-numeric:tabular-nums;color:var(--rojo)}
+.caja.combo{background:var(--amarillo)}
+.caja.combo .p{color:var(--negro)}
+.caja small{display:block;color:var(--gris);font-size:14.5px;margin-top:4px}
+.caja.combo small{color:#4a3f22}
+.salsas{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center;font-size:15px;color:var(--gris)}
+.salsas span{background:var(--amarillo2);color:var(--negro);font-weight:700;border-radius:999px;padding:5px 12px}
+/* pizzanesas y domingo */
+.sabores{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.sabores span{border:2px solid var(--negro);border-radius:999px;padding:6px 14px;font-weight:700}
+.domingo{margin-top:16px;background:var(--negro);color:#efe6cc;border-radius:6px;padding:22px 20px}
+.domingo h2{color:var(--amarillo)}
+.domingo ul{list-style:none;margin-top:12px}
+.domingo li{font-weight:700;font-size:19px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.13);color:#fff}
+.domingo .modo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.domingo .modo div{background:#2c241a;border-radius:4px;padding:10px 12px;font-size:15px}
+.domingo .modo b{display:block;color:var(--amarillo)}
+footer{background:var(--amarillo);padding:30px 20px 42px;margin-top:30px;border-top:4px solid var(--negro)}
+footer .in{max-width:1000px;margin:0 auto;display:grid;gap:8px;font-size:16px;font-weight:500}
+footer strong{font-family:'Titan One',sans-serif;font-weight:400;font-size:30px;color:var(--rojo);text-transform:uppercase;-webkit-text-stroke:1px var(--negro)}
+.chico{font-size:13.5px;color:#5c4f22;margin-top:6px}
+:focus-visible{outline:3px solid var(--rojo);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<header class="portada">
+ <div class="portada-in">
+  <div class="texto">
+   <div class="top"><span>Bodegón y brasería</span><span>Tucumán y San José, Funes</span></div>
+   <div class="cartel"><h1><small>Sale con</small>Frita!</h1></div>
+   <p class="bajada">Pollos a la parrilla, pizzanesas, pastas caseras y empanadas. Mediodía y noche, en el salón, para llevar o con delivery.</p>
+  </div>
+  <figure class="foto"><img src="pizza.jpg" alt="Pizza napolitana con aceitunas y un vino Malbec"></figure>
+ </div>
+</header>
+
+<nav class="barra" aria-label="Secciones de la carta">
+ <div class="indice">
+  <a href="#pollos">Pollos</a>
+  <a href="#cuartos">Cuartos con fritas</a>
+  <a href="#empanadas">Empanadas</a>
+  <a href="#pastas">Pastas</a>
+  <a href="#pizzanesas">Pizzanesas</a>
+  <a href="#papas">Papas y ensaladas</a>
+  <a href="#domingo">Domingo</a>
+ </div>
+</nav>
+
+<main>
+
+<section id="pollos">
+ <h2>Pollos a la parrilla</h2>
+ <div class="pollos">
+  <div class="caja"><span class="cual">Con papas fritas</span><b>Medio pollo</b><span class="p">$20.500</span></div>
+  <div class="caja"><span class="cual">Con papas fritas</span><b>Pollo entero</b><span class="p">$32.900</span></div>
+  <div class="caja combo"><span class="cual">El combo</span><b>Pollo de 2,5 kg + papas + 6 empanadas</b><span class="p">$43.500</span></div>
+ </div>
+ <div class="salsas">Con <span>salsa criolla</span><span>chimichurri casero</span><span>limón</span></div>
+</section>
+
+<section id="cuartos">
+ <h2>Cuartos con fritas</h2>
+ <div class="lista dos">
+  <div class="it"><b>Pata muslo con salsa criolla</b><span class="p">$11.900</span></div>
+  <div class="it"><b>Pata muslo con chimichurri</b><span class="p">$11.900</span></div>
+  <div class="it"><b>Pechuga con salsa criolla</b><span class="p">$11.900</span></div>
+  <div class="it"><b>Pechuga con chimichurri</b><span class="p">$11.900</span></div>
+ </div>
+</section>
+
+<section id="empanadas">
+ <h2>Empanadas</h2>
+ <p class="nota">De jamón y queso, fritas. Grandes, de rotisería.</p>
+ <div class="lista dos">
+  <div class="it"><b>Media docena</b><span class="p">$14.900</span></div>
+  <div class="it"><b>Docena</b><span class="p">$33.900</span></div>
+ </div>
+</section>
+
+<section id="pastas">
+ <h2>Pastas caseras</h2>
+ <p class="nota">Receta de la nona.</p>
+ <div class="lista dos">
+  <div class="it"><b>Canelones de verdura con tuco</b><span class="p">$13.900</span><p>Dos unidades.</p></div>
+  <div class="it"><b>Canelones de verdura con crema</b><span class="p">$13.900</span><p>Dos unidades.</p></div>
+  <div class="it"><b>Canelones de verdura con salsa mixta</b><span class="p">$13.900</span><p>Dos unidades.</p></div>
+ </div>
+</section>
+
+<section id="pizzanesas">
+ <h2>Pizzanesas</h2>
+ <p class="nota">Elegí la que más te guste. Para llevar o con delivery; consultá precio por WhatsApp.</p>
+ <div class="sabores"><span>Muzza</span><span>Napolitana</span><span>Especial</span><span>Fugazza</span><span>A caballo</span></div>
+</section>
+
+<section id="papas">
+ <h2>Papas y ensaladas</h2>
+ <div class="lista dos">
+  <div class="it"><b>Papas fritas individual</b><span class="p">$8.500</span></div>
+  <div class="it"><b>Papas fritas para compartir</b><span class="p">$13.500</span></div>
+  <div class="it"><b>Papas con cheddar individual</b><span class="p">$15.500</span></div>
+  <div class="it"><b>Lechuga, tomate y cebolla</b><span class="p">$6.500</span><p>Ensalada grande.</p></div>
+  <div class="it"><b>Zanahoria y huevo</b><span class="p">$6.500</span><p>Ensalada grande.</p></div>
+ </div>
+</section>
+
+<section id="domingo">
+ <div class="domingo">
+  <h2>Sugerencias del domingo</h2>
+  <ul>
+   <li>Entrecot relleno</li>
+   <li>Carré de cerdo en hojaldre</li>
+   <li>Arrollado de carne</li>
+  </ul>
+  <div class="modo">
+   <div><b>A la mesa</b>Por porción</div>
+   <div><b>Retiro o delivery</b>Por peso</div>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="in">
+  <strong>Sale con Frita!</strong>
+  <span>Tucumán y San José, Funes · Abierto mediodía y noche</span>
+  <span>Pedidos: <a href="https://wa.me/5493417474100">WhatsApp 341 747-4100</a> · Fijo <a href="tel:+543414935600">493-5600</a></span>
+  <span>Instagram: <a href="https://www.instagram.com/saleconfritaa/">@saleconfritaa</a></span>
+  <p class="chico">Precios en pesos argentinos, sujetos a cambios.</p>
+ </div>
+</footer>
+
+<script>
+const links=[...document.querySelectorAll('.indice a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+function marcar(){let i=0;secs.forEach((s,k)=>{if(s.getBoundingClientRect().top<120)i=k});links.forEach((a,k)=>a.classList.toggle('on',k===i));const on=links[i];if(on){const bar=on.parentElement;bar.scrollTo({left:on.offsetLeft-bar.clientWidth/2+on.clientWidth/2,behavior:'smooth'})}}
+let t;addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(marcar,60)},{passive:true});marcar();
+</script>
+</body>
+</html>

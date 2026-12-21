@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El Mosquí · Pollos y algo más</title>
+<meta name="description" content="La carta de El Mosquí, Av. Córdoba 2576, Funes: pollos a la parrilla, milanesas por kilo, pastas, empanadas caseras y pizzanesas para llevar.">
+<meta property="og:title" content="El Mosquí · Pollos y algo más">
+<meta property="og:description" content="Pollos a la parrilla y comida para llevar en Funes, de lunes a domingo.">
+<meta property="og:image" content="https://vittoriosacconi.github.io/el-mosqui/empanadas.jpg">
+<meta name="theme-color" content="#273458">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#273458;--lila:#8f8ba8;--rosa:#e4a7a4;--rojo:#c8463e;--salvia:#e7eadd;--salvia2:#dde2d1;--tinta:#20263a;--gris:#5d6272;--linea:#c9cfbd}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{background:var(--salvia);color:var(--tinta);font:400 16px/1.55 Karla,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.rayas{height:100%;background:linear-gradient(90deg,var(--azul) 0 25%,var(--lila) 0 50%,var(--rosa) 0 75%,var(--rojo) 0)}
+.portada{max-width:1000px;margin:0 auto;padding:20px 20px 0;display:grid;gap:20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--gris)}
+.estado{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--linea);border-radius:999px;padding:5px 12px;font-weight:500;color:var(--tinta)}
+.estado i{width:8px;height:8px;border-radius:50%;background:#4f9a62}
+.estado.cerrado i{background:var(--rojo)}
+.cartel{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:stretch}
+.cartel .rayas{width:clamp(54px,14vw,110px);border-radius:999px 999px 10px 10px;min-height:190px}
+h1{font-family:'Rozha One',serif;font-weight:400;font-size:clamp(58px,17vw,140px);line-height:.85;color:var(--azul);letter-spacing:-.01em}
+.sub{font-family:'Rozha One',serif;font-size:clamp(22px,5.6vw,34px);color:var(--rojo);margin-top:8px;line-height:1.1}
+.bajada{margin-top:14px;max-width:30em;color:var(--gris)}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 0}
+.dupla figure{position:relative}
+.dupla img{width:100%;height:clamp(170px,46vw,330px);object-fit:cover;display:block;border-radius:10px}
+.dupla figcaption{font-size:13.5px;color:var(--gris);margin-top:6px}
+@media(min-width:860px){.portada{grid-template-columns:1.15fr 1fr;align-items:end;padding-top:30px}.top{grid-column:1/-1}}
+.barra{position:sticky;top:0;z-index:5;background:rgba(231,234,221,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--linea);margin-top:26px}
+.indice{max-width:1000px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}
+.indice::-webkit-scrollbar{display:none}
+.indice a{flex:none;text-decoration:none;font-weight:500;font-size:15px;padding:8px 12px;border-radius:999px;color:var(--gris)}
+.indice a.on{background:var(--azul);color:#fff}
+main{max-width:1000px;margin:0 auto;padding:0 20px 30px}
+section{padding:36px 0 6px}
+h2{font-family:'Rozha One',serif;font-weight:400;font-size:34px;line-height:1;color:var(--azul)}
+.nota{color:var(--gris);font-size:15px;margin-top:6px}
+.lista{margin-top:12px;display:grid;gap:0 40px}
+@media(min-width:760px){.lista.dos{grid-template-columns:1fr 1fr}}
+.it{display:grid;grid-template-columns:1fr auto;gap:1px 14px;padding:12px 0;border-bottom:1px solid var(--linea)}
+.it b{font-weight:700;font-size:17px}
+.it .p{font-weight:700;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.it p{grid-column:1/-1;color:var(--gris);font-size:15px;line-height:1.4}
+.it .kg{font-weight:500;color:var(--gris);font-size:14px}
+/* pollos */
+.pollo{max-width:640px;margin-top:16px;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--linea)}
+.pollo .rayas{height:8px}
+.pollo table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.pollo th,.pollo td{padding:14px 16px;text-align:right}
+.pollo th{font-size:13.5px;font-weight:500;color:var(--gris)}
+.pollo th:first-child,.pollo td:first-child{white-space:nowrap;text-align:left}
+.pollo td{border-top:1px solid var(--linea);font-weight:700;font-size:19px}
+.pollo td:first-child{font-family:'Rozha One',serif;font-weight:400;font-size:22px;color:var(--azul)}
+.pollo .pie{padding:12px 16px 16px;color:var(--gris);font-size:14.5px;border-top:1px solid var(--linea)}
+.salsas{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.salsas span{background:var(--salvia);border-radius:999px;padding:4px 11px;font-size:14px;color:var(--tinta)}
+/* empanadas */
+.emp{display:grid;gap:18px;margin-top:14px}
+.emp img{width:100%;height:240px;object-fit:cover;border-radius:10px;display:block}
+@media(min-width:760px){.emp{max-width:620px}}
+.gustos{list-style:none;columns:2;column-gap:24px;margin-top:6px}
+.gustos li{padding:7px 0;border-bottom:1px solid var(--linea);break-inside:avoid}
+.precios-emp{display:flex;gap:10px;margin-top:14px}
+.precios-emp div{flex:1;background:#fff;border:1px solid var(--linea);border-radius:10px;padding:12px 14px}
+.precios-emp small{display:block;color:var(--gris);font-size:13.5px}
+.precios-emp b{font-size:21px;font-variant-numeric:tabular-nums}
+.locro{margin-top:16px;display:flex;gap:14px;align-items:center;background:var(--salvia2);border-radius:10px;padding:12px}
+.locro img{width:86px;height:86px;object-fit:cover;border-radius:8px;flex:none}
+.locro b{font-family:'Rozha One',serif;font-weight:400;font-size:22px;color:var(--azul);display:block;line-height:1.1}
+.fiestas{margin-top:14px;background:var(--azul);color:#eef0f7;border-radius:12px;overflow:hidden}
+.fiestas .rayas{height:10px}
+.fiestas .in{padding:22px 20px}
+.fiestas h2{color:#fff}
+.fiestas .nota{color:#c9cee0}
+.fiestas ul{list-style:none;margin-top:12px;columns:2;column-gap:28px}
+@media(min-width:760px){.fiestas ul{columns:3}}
+.fiestas li{padding:7px 0;border-bottom:1px solid rgba(255,255,255,.14);break-inside:avoid;font-size:15.5px}
+.horarios{margin-top:12px;display:grid;gap:0}
+.horarios div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--linea)}
+.horarios span:last-child{font-weight:700;text-align:right}
+footer{margin-top:20px}
+footer .rayas{height:12px}
+footer .in{background:var(--tinta);color:#c7cbd8;padding:28px 20px 40px}
+footer .in>div{max-width:1000px;margin:0 auto;display:grid;gap:8px;font-size:15px}
+footer strong{font-family:'Rozha One',serif;font-weight:400;font-size:28px;color:#fff}
+footer a{color:#fff}
+.chico{font-size:13px;color:#8a90a3;margin-top:6px}
+:focus-visible{outline:2px solid var(--rojo);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<header class="portada">
+ <div class="top">
+  <span>Av. Córdoba 2576, Funes</span>
+  <span class="estado" id="estado"><i></i><span>Horarios</span></span>
+ </div>
+ <div>
+  <div class="cartel">
+   <div class="rayas" aria-hidden="true"></div>
+   <div>
+    <h1>El Mosquí</h1>
+    <p class="sub">Pollos y algo más</p>
+   </div>
+  </div>
+  <p class="bajada">Pollos a la parrilla, milanesas por kilo, pastas, empanadas caseras y comida para llevar. Con cadetería propia.</p>
+ </div>
+ <div class="dupla">
+  <figure><img src="empanadas.jpg" alt="Empanadas caseras fritas y al horno"><figcaption>Empanadas caseras</figcaption></figure>
+  <figure><img src="locro.jpg" alt="Locro con porotos, maíz y chorizo"><figcaption>Locro tradicional</figcaption></figure>
+ </div>
+</header>
+
+<nav class="barra" aria-label="Secciones de la carta">
+ <div class="indice">
+  <a href="#pollos">Pollos</a>
+  <a href="#kilo">Por kilo</a>
+  <a href="#cocina">Cocina</a>
+  <a href="#pastas">Pastas</a>
+  <a href="#empanadas">Empanadas</a>
+  <a href="#pizzanesas">Pizzanesas</a>
+  <a href="#fiestas">Fiestas</a>
+  <a href="#horarios">Horarios</a>
+ </div>
+</nav>
+
+<main>
+
+<section id="pollos">
+ <h2>Pollos a la parrilla</h2>
+ <div class="pollo">
+  <div class="rayas" aria-hidden="true"></div>
+  <table>
+   <thead><tr><th></th><th>Con guarnición</th><th>Solo</th></tr></thead>
+   <tbody>
+    <tr><td>Pollo entero</td><td>$42.000</td><td>$41.000</td></tr>
+    <tr><td>Medio pollo</td><td>$32.000</td><td>$31.000</td></tr>
+   </tbody>
+  </table>
+  <div class="pie">
+   Guarnición a elección: papas fritas, papas al horno, puré o ensalada. Solo, con:
+   <div class="salsas"><span>Limón</span><span>Chimichurri</span><span>Salsa criolla</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="kilo">
+ <h2>Por kilo</h2>
+ <div class="lista dos">
+  <div class="it"><b>Milanesas de ternera</b><span class="p">$55.000 <span class="kg">el kg</span></span></div>
+  <div class="it"><b>Supremas de pechuga</b><span class="p">$46.000 <span class="kg">el kg</span></span></div>
+  <div class="it"><b>Torrejas</b><span class="p">$38.000 <span class="kg">el kg</span></span><p>De acelga o de arroz.</p></div>
+  <div class="it"><b>Vegetales al horno</b><span class="p">$38.000 <span class="kg">el kg</span></span><p>Calabaza, berenjena, cebolla, zanahoria y zapallito.</p></div>
+ </div>
+</section>
+
+<section id="cocina">
+ <h2>De la cocina</h2>
+ <div class="lista dos">
+  <div class="it"><b>Bombas de papa</b><span class="p">$12.000</span><p>Rellenas con jamón y queso.</p></div>
+  <div class="it"><b>Puré</b><span class="p">$15.000</span><p>De papa, mixto o de calabaza.</p></div>
+  <div class="it"><b>Papas fritas o al horno</b><span class="p">$16.000</span><p>Bastón o cuadradas.</p></div>
+  <div class="it"><b>Mil hojas</b><span class="p">$18.000</span><p>De calabaza o de brócoli.</p></div>
+  <div class="it"><b>Arroz con pollo</b><span class="p">$18.000</span><p>Arroz amarillo con pollo.</p></div>
+  <div class="it"><b>Pastel de carne</b><span class="p">$18.000</span><p>Papa, carne, jamón y queso.</p></div>
+  <div class="it"><b>Tortilla de papa</b><span class="p">$36.000</span><p>Papa y huevo, o papa, cebolla y huevo.</p></div>
+ </div>
+</section>
+
+<section id="pastas">
+ <h2>Pastas</h2>
+ <p class="nota">Con salsa a elección: tuco, napolitana, crema o bolognesa.</p>
+ <div class="lista dos">
+  <div class="it"><b>Tallarines</b><span class="p">$19.000</span></div>
+  <div class="it"><b>Ñoquis</b><span class="p">$19.000</span></div>
+  <div class="it"><b>Ravioles</b><span class="p">$21.000</span></div>
+  <div class="it"><b>Sorrentinos</b><span class="p">$21.000</span></div>
+  <div class="it"><b>Lasaña</b><span class="p">$21.000</span></div>
+  <div class="it"><b>Canelones</b><span class="p">$21.000</span><p>4 unidades.</p></div>
+ </div>
+</section>
+
+<section id="empanadas">
+ <h2>Empanadas caseras</h2>
+ <div class="emp">
+  <div>
+   <p class="nota">Hechas con ingredientes frescos. Gustos:</p>
+   <ul class="gustos">
+    <li>Carne dulce</li><li>Carne salada</li><li>Pollo</li><li>Jamón y queso</li><li>Verdura</li><li>Caprese</li>
+   </ul>
+   <div class="precios-emp">
+    <div><small>La unidad</small><b>$4.800</b></div>
+    <div><small>La docena, surtida</small><b>$48.000</b></div>
+   </div>
+  </div>
+ </div>
+ <div class="locro">
+  <div><b>Locro tradicional</b><span class="nota">Bien abundante y casero. Consultá por WhatsApp.</span></div>
+ </div>
+</section>
+
+<section id="pizzanesas">
+ <h2>Pizza y pizzanesas</h2>
+ <div class="lista dos">
+  <div class="it"><b>Pizza de muzzarella</b><span class="p">$30.000</span><p>Salsa de tomate, muzzarella y orégano.</p></div>
+  <div class="it"><b>Pizzanesa de carne, para 2</b><span class="p">$42.000</span></div>
+  <div class="it"><b>Pizzanesa de pollo, para 2</b><span class="p">$42.000</span></div>
+  <div class="it"><b>Pizzanesa de carne, para 4</b><span class="p">$58.000</span></div>
+  <div class="it"><b>Pizzanesa de pollo, para 4</b><span class="p">$58.000</span></div>
+ </div>
+</section>
+
+<section id="fiestas">
+ <div class="fiestas">
+  <div class="rayas" aria-hidden="true"></div>
+  <div class="in">
+   <h2>Para estas fiestas</h2>
+   <p class="nota">Hagan su pedido con anticipación.</p>
+   <ul>
+    <li>Torres de panqueques</li><li>Vitel toné</li><li>Arrollados de pollo</li><li>Arrollados de carne</li><li>Empanadas</li><li>Tartas</li><li>Ensalada de papas con perejil</li><li>Ensalada rusa</li><li>Mayonesa de ave</li><li>Pollos rellenos</li><li>Pionono</li><li>Peceto</li><li>Colita de cuadril rellena</li><li>Lechón</li><li>Pollos asados</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section id="horarios">
+ <h2>Horarios</h2>
+ <div class="horarios">
+  <div><span>Lunes a sábado</span><span>10:30 a 14:30 y 18:30 a 22:30</span></div>
+  <div><span>Domingo</span><span>10:30 a 14:30</span></div>
+ </div>
+ <p class="nota">Para llevar, con cadetería propia o por PedidosYa.</p>
+</section>
+
+</main>
+
+<footer>
+ <div class="rayas" aria-hidden="true"></div>
+ <div class="in"><div>
+  <strong>El Mosquí</strong>
+  <span>Av. Córdoba 2576 (Ruta 9), Funes</span>
+  <span>Pedidos: <a href="https://wa.me/5493415640408">WhatsApp 341 564-0408</a> · Fijo <a href="tel:+543414930339">493-0339</a></span>
+  <span>Instagram: <a href="https://www.instagram.com/elmosqui_funes/">@elmosqui_funes</a></span>
+  <p class="chico">Precios en pesos argentinos, sujetos a cambios.</p>
+ </div></div>
+</footer>
+
+<script>
+(function(){
+ const ahora=new Date(Date.now()-3*3600e3);const d=ahora.getUTCDay();const m=ahora.getUTCHours()*60+ahora.getUTCMinutes();
+ const tramos=d===0?[[630,870]]:[[630,870],[1110,1350]];
+ const abierto=tramos.some(([a,b])=>m>=a&&m<b);
+ const e=document.getElementById('estado');e.classList.toggle('cerrado',!abierto);
+ let txt=abierto?'Abierto ahora':'Cerrado ahora';
+ if(!abierto){const prox=tramos.find(([a])=>m<a);txt+=prox?' · abre '+String(Math.floor(prox[0]/60)).padStart(2,'0')+':'+String(prox[0]%60).padStart(2,'0'):' · abre 10:30'}
+ e.querySelector('span').textContent=txt;
+})();
+const links=[...document.querySelectorAll('.indice a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+function marcar(){let i=0;secs.forEach((s,k)=>{if(s.getBoundingClientRect().top<120)i=k});links.forEach((a,k)=>a.classList.toggle('on',k===i));const on=links[i];if(on){const bar=on.parentElement;bar.scrollTo({left:on.offsetLeft-bar.clientWidth/2+on.clientWidth/2,behavior:'smooth'})}}
+let t;addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(marcar,60)},{passive:true});marcar();
+</script>
+</body>
+</html>
