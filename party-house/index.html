@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Party House · Cumples y eventos en Funes</title>
+<meta name="description" content="Party House, Funes: cumples infantiles temáticos y eventos para adultos en un salón rodeado de verde. José Ingenieros 2599. Consultá tu fecha por WhatsApp.">
+<meta property="og:title" content="Party House · Somos la fiesta">
+<meta property="og:description" content="Cumples infantiles temáticos y eventos para adultos en Funes.">
+<meta property="og:image" content="https://vittoriosacconi.github.io/party-house/alameda.jpg">
+<meta name="theme-color" content="#16201a">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@125,800;125,900&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--monte:#16201a;--monte2:#223027;--crema:#f4f0e6;--papel:#fbf9f4;--sol:#f3c64b;--rosa:#ef8fa8;--tinta:#151515;--gris:#666158;--linea:#e3ddcf}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--papel);color:var(--tinta);font:400 17px/1.6 Onest,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:Anybody,sans-serif;font-stretch:125%;font-weight:800;line-height:.98;text-transform:uppercase;letter-spacing:-.01em}
+h2{font-size:clamp(32px,5.6vw,58px);margin-bottom:14px}
+.lead{color:var(--gris);max-width:56ch}
+.btn{display:inline-flex;justify-content:center;align-items:center;background:var(--sol);color:var(--tinta);text-decoration:none;font-weight:600;padding:15px 24px;border-radius:999px;border:0;font-size:16px;cursor:pointer}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:2px}
+.casa{display:inline-flex;flex-direction:column;align-items:center;font-family:Anybody;font-stretch:125%;font-weight:900;font-size:13px;line-height:.95;letter-spacing:.02em;text-transform:uppercase;color:#fff;border:2px solid currentColor;padding:7px 9px 6px}
+
+/* hero */
+.hero{position:relative;min-height:92svh;display:flex;flex-direction:column;color:#fff;background:var(--monte)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,12,.6),rgba(10,16,12,0) 28%,rgba(10,16,12,.1) 45%,rgba(10,16,12,.88))}
+.hero nav,.hero .txt{position:relative;z-index:1}
+.hero nav{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;max-width:1140px;width:100%;margin:0 auto}
+.hero nav a.ws{font-weight:600;text-decoration:none;font-size:15px;border:1.5px solid rgba(255,255,255,.7);padding:9px 16px;border-radius:999px}
+.hero .txt{margin-top:auto;padding:0 20px 36px;max-width:1140px;width:100%;margin-left:auto;margin-right:auto}
+.hero h1{font-size:clamp(50px,11vw,128px)}
+.hero h1 span{color:var(--sol)}
+.hero p{font-size:19px;max-width:32ch;margin:14px 0 22px;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+
+.datos{background:var(--monte);color:#dfe6dc}
+.datos .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;padding-top:16px;padding-bottom:16px;font-size:15.5px}
+.datos b{color:#fff}
+
+section{padding:76px 0}
+/* infantiles */
+.inf{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+@media(max-width:860px){.inf{grid-template-columns:1fr}}
+.tem{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 8px}
+.tem span{background:var(--crema);border:1.5px solid var(--linea);padding:7px 14px;border-radius:999px;font-size:15px;font-weight:500}
+.collage{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:1fr 1fr;gap:10px;height:520px}
+.collage img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+.collage img:first-child{grid-row:span 2;object-position:30% 92%}
+@media(max-width:600px){.collage{height:400px}}
+
+/* adultos */
+.adu{background:var(--monte);color:#e6ebe3}
+.adu h2{color:#fff}
+.adu .lead{color:#b8c2b5}
+.adu .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.adu figure{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/4}
+.adu figure img{width:100%;height:100%;object-fit:cover}
+.adu figcaption{position:absolute;left:12px;bottom:12px;background:var(--papel);color:var(--tinta);font-weight:600;font-size:14px;padding:5px 11px;border-radius:999px}
+.adu .ig{margin-top:20px;font-size:15.5px}
+.adu .ig a{color:var(--sol);font-weight:600}
+@media(max-width:720px){.adu .grid{grid-template-columns:1fr 1fr}.adu figure:first-child{grid-column:span 2;aspect-ratio:16/11}}
+
+/* lugar */
+.lugar .grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:10px;margin-top:26px}
+.lugar img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+.lugar .w2{grid-column:span 2}.lugar .h2{grid-row:span 2}
+@media(max-width:720px){.lugar .grid{grid-template-columns:1fr 1fr;grid-auto-rows:170px}}
+
+.res{background:var(--crema)}
+.res .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.res blockquote{background:var(--papel);border-radius:18px;padding:22px;font-size:16.5px}
+.res cite{display:block;margin-top:10px;color:var(--gris);font-style:normal;font-size:14px}
+@media(max-width:860px){.res .grid{grid-template-columns:1fr}}
+
+/* consulta */
+.cons{display:grid;grid-template-columns:.95fr 1.05fr;gap:40px;align-items:start}
+@media(max-width:860px){.cons{grid-template-columns:1fr}}
+.panel{background:#fff;border:1.5px solid var(--linea);border-radius:22px;padding:24px}
+.q{margin-bottom:18px}
+.q>p{font-weight:600;margin-bottom:8px;font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{border:1.5px solid var(--linea);border-radius:999px;padding:8px 14px;font-size:15px;cursor:pointer;background:var(--papel)}
+.chips input:checked+label{background:var(--monte);border-color:var(--monte);color:#fff}
+.chips input:focus-visible+label{outline:3px solid var(--rosa);outline-offset:2px}
+.fila{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.fila label{display:block;font-weight:600;font-size:15.5px;margin-bottom:8px}
+.fila input{width:100%;min-width:0;font:inherit;padding:11px 12px;border:1.5px solid var(--linea);border-radius:12px;background:var(--papel);color:var(--tinta);min-height:46px;-webkit-appearance:none;appearance:none}
+.prev{background:var(--crema);border-radius:14px;padding:12px 14px;font-size:15px;margin:16px 0;color:#3f3b34}
+.panel .btn{width:100%}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+[hidden]{display:none!important}
+footer{background:var(--monte);color:#b8c2b5;padding:30px 0;font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img src="alameda.jpg" alt="Camino entre árboles que lleva a la entrada de Party House">
+  <nav><span class="casa">Party<br>House</span><a class="ws" href="#consulta">Consultar fecha</a></nav>
+  <div class="txt">
+    <h1>Somos<br><span>la fiesta</span></h1>
+    <p>Cumples infantiles temáticos y eventos para grandes, en un salón rodeado de verde en Funes.</p>
+    <a class="btn" href="#consulta">Consultá tu fecha</a>
+  </div>
+</header>
+<div class="datos"><div class="wrap"><span><b>4,9 ★</b> 116 opiniones en Google</span><span><b>23 mil</b> seguidores en Instagram</span><span>José Ingenieros 2599, Funes</span></div></div>
+
+<section><div class="wrap inf">
+  <div>
+    <h2>Cumples infantiles</h2>
+    <p class="lead">Profes que juegan con los chicos todo el cumple, comida y un salón impecable. Elegí la temática y nosotros armamos la fiesta.</p>
+    <div class="tem"><span>Superhéroes</span><span>Cocineritos</span><span>Kermesse</span><span>Burbujas</span><span>Tattoo y glitter</span><span>Pochoclos</span><span>Workshop</span></div>
+    <p class="lead" style="margin-top:14px">¿Vacaciones? Preguntá también por la colonia.</p>
+  </div>
+  <div class="collage"><img src="castillo.jpg" alt="Castillo inflable blanco con la frase Somos la fiesta" loading="lazy"><img src="mesa-dulce.jpg" alt="Mesa dulce temática con globos" loading="lazy"><img src="salon-azul.jpg" alt="Salón con mesa larga e iluminación azul" loading="lazy"></div>
+</div></section>
+
+<section class="adu"><div class="wrap">
+  <h2>Eventos para grandes</h2>
+  <p class="lead">Cumpleaños, ceremonias y fiestas con barra, pista y DJ.</p>
+  <div class="grid">
+    <figure><img src="ceremonia.jpg" alt="Ceremonia al aire libre con sillas y alfombra blanca" loading="lazy"><figcaption>Ceremonias al aire libre</figcaption></figure>
+    <figure><img src="tragos.jpg" alt="Barra de tragos" loading="lazy"><figcaption>Barra</figcaption></figure>
+    <figure><img src="pista.jpg" alt="Pista con luces y pantalla" loading="lazy"><figcaption>Pista y DJ</figcaption></figure>
+  </div>
+  <p class="ig">Mirá más en <a href="https://www.instagram.com/partyhouse.fiesta/" target="_blank" rel="noopener">@partyhouse.fiesta</a></p>
+</div></section>
+
+<section class="lugar"><div class="wrap">
+  <h2>El lugar</h2>
+  <p class="lead">Instalaciones nuevas, una alameda en la entrada y mucho verde alrededor.</p>
+  <div class="grid">
+    <img class="w2 h2" src="salon.jpg" alt="Salón principal con techo de madera" loading="lazy">
+    <img src="entrada.jpg" alt="Puerta de entrada con el logo de Party House" loading="lazy">
+    <img src="barra.jpg" alt="Barra con banquetas y plantas" loading="lazy">
+    <img class="w2" src="lounge.jpg" alt="Living con sillones dentro del salón" loading="lazy">
+  </div>
+</div></section>
+
+<section class="res"><div class="wrap">
+  <h2>Lo que dicen</h2>
+  <div class="grid">
+    <blockquote>“El lugar es un 10, rodeado de verde, instalaciones nuevas, la calidez del equipo, el catering, la animación! Ha sido un acierto celebrar con ustedes.”<cite>Opinión en Google</cite></blockquote>
+    <blockquote>“Las chicas espectaculares, cómo guiaron y jugaron con los niños durante todo el cumple, la comida excelente. Sin lugar a dudas el mejor lugar.”<cite>Opinión en Google</cite></blockquote>
+    <blockquote>“Excelente atención! Profes re copados y atentos. Los niños felices, fue un cumple inolvidable. Y el salón impecable!”<cite>Opinión en Google</cite></blockquote>
+  </div>
+</div></section>
+
+<section id="consulta"><div class="wrap cons">
+  <div>
+    <h2>Consultá tu fecha</h2>
+    <p class="lead">Contanos qué querés festejar y te llega el mensaje armado por WhatsApp.</p>
+    <img src="living.jpg" alt="Mesa de living con plantas en el salón" loading="lazy" style="border-radius:18px;margin-top:22px;aspect-ratio:4/3;object-fit:cover;width:100%">
+  </div>
+  <form class="panel" id="f" onsubmit="return false">
+    <div class="q"><p>¿Qué festejamos?</p><div class="chips">
+      <input type="radio" name="tipo" id="t1" value="un cumple infantil"><label for="t1">Cumple infantil</label>
+      <input type="radio" name="tipo" id="t2" value="un evento para adultos"><label for="t2">Evento para adultos</label>
+      <input type="radio" name="tipo" id="t3" value="la colonia"><label for="t3">Colonia</label></div></div>
+    <div class="q" id="temq" hidden><p>Temática (opcional)</p><div class="chips">
+      <input type="radio" name="tema" id="m1" value="Superhéroes"><label for="m1">Superhéroes</label>
+      <input type="radio" name="tema" id="m2" value="Cocineritos"><label for="m2">Cocineritos</label>
+      <input type="radio" name="tema" id="m3" value="Kermesse"><label for="m3">Kermesse</label>
+      <input type="radio" name="tema" id="m4" value="Burbujas"><label for="m4">Burbujas</label>
+      <input type="radio" name="tema" id="m5" value="Tattoo y glitter"><label for="m5">Tattoo y glitter</label>
+      <input type="radio" name="tema" id="m6" value="Pochoclos"><label for="m6">Pochoclos</label></div></div>
+    <div class="fila q" id="filaq">
+      <div><label for="fecha">Fecha</label><input type="date" id="fecha"></div>
+      <div><label for="inv">Invitados aprox.</label><input type="number" id="inv" min="1" max="500" inputmode="numeric" placeholder="Ej: 40"></div>
+    </div>
+    <p class="prev" id="prev">Elegí qué festejamos.</p>
+    <a class="btn" id="enviar" aria-disabled="true" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+  </form>
+</div></section>
+
+<footer><div class="wrap"><span class="casa">Party<br>House</span><span>José Ingenieros 2599, Funes · WhatsApp 341 664-2973 · @partyhouse.eventos</span></div></footer>
+
+<script>
+const f=document.getElementById('f'),$=id=>document.getElementById(id);$('fecha').min=new Date(Date.now()-3*3600e3).toISOString().slice(0,10);
+const v=n=>(f.querySelector('[name='+n+']:checked')||{}).value;
+function arma(){const tipo=v('tipo'),tema=v('tema'),fe=$('fecha').value,inv=$('inv').value,btn=$('enviar');
+ $('temq').hidden=tipo!=='un cumple infantil';$('filaq').hidden=tipo==='la colonia';
+ if(!tipo){$('prev').textContent='Elegí qué festejamos.';btn.setAttribute('aria-disabled','true');return}
+ let t;
+ if(tipo==='la colonia')t='Hola! Quería consultar por la colonia de verano.';
+ else{t='Hola! Quería consultar disponibilidad para '+tipo;if(tipo==='un cumple infantil'&&tema)t+=' con la temática '+tema;
+  if(fe){const [y,m,d]=fe.split('-');t+=' el '+d+'/'+m}t+='.';if(inv)t+=' Seríamos unos '+inv+' invitados.'}
+ $('prev').textContent=t;btn.setAttribute('aria-disabled','false');btn.href='https://api.whatsapp.com/send?phone=5493416642973&text='+encodeURIComponent(t)}
+f.addEventListener('change',arma);$('inv').addEventListener('input',arma);arma();
+</script>
+</body>
+</html>

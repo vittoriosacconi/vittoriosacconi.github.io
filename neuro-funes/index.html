@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Neuro Funes · Rehabilitación integral en Funes</title>
+<meta name="description" content="Neuro Funes: consultorios de rehabilitación integral para pacientes con secuelas neurológicas y motoras. Área de adultos y área pediátrica. Roberto Mattietto 612, Funes.">
+<meta property="og:title" content="Neuro Funes · Neuro rehabilitación">
+<meta property="og:description" content="Rehabilitación integral para adultos y niños en Funes.">
+<meta property="og:image" content="https://vittoriosacconi.github.io/neuro-funes/frente.jpg">
+<meta name="theme-color" content="#173a5e">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#173a5e;--azul2:#24507d;--verde:#2f8f6b;--verdeclaro:#e5f2ec;--naranja:#ee7d2f;--fondo:#f6f8f9;--blanco:#fff;--tinta:#1a2733;--gris:#5a6a78;--linea:#dbe3e8;--fs:17px}
+html.grande{--fs:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--blanco);color:var(--tinta);font:300 var(--fs)/1.65 Lexend,sans-serif;-webkit-font-smoothing:antialiased}
+b,strong{font-weight:500}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-weight:500;line-height:1.12;letter-spacing:-.015em}
+h2{font-size:clamp(28px,4.4vw,40px);margin-bottom:12px;color:var(--azul)}
+.lead{color:var(--gris);max-width:58ch}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;background:var(--naranja);color:#fff;text-decoration:none;font-weight:500;padding:14px 22px;border-radius:12px;border:0;font-size:1em;cursor:pointer}
+.btn.sec{background:transparent;color:var(--azul);border:1.5px solid var(--azul)}
+:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+
+.top{border-bottom:1px solid var(--linea);background:#fff;position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marca svg{width:38px;height:30px}
+.marca b{display:block;font-weight:600;font-size:19px;color:var(--azul);line-height:1}
+.marca small{display:block;font-size:10.5px;letter-spacing:.14em;color:var(--gris);text-transform:uppercase;margin-top:3px}
+.letra{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--gris)}
+.letra button{border:1.5px solid var(--linea);background:#fff;border-radius:8px;width:36px;height:34px;cursor:pointer;color:var(--azul);font:500 14px Lexend}
+.letra button[aria-pressed=true]{background:var(--azul);color:#fff;border-color:var(--azul)}
+.letra button+button{font-size:18px}
+
+.hero{background:var(--fondo)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding-top:44px;padding-bottom:56px}
+.hero h1{font-size:clamp(36px,5.6vw,58px);color:var(--azul)}
+.hero p{font-size:1.1em;color:var(--gris);margin:16px 0 26px;max-width:34ch}
+.hero .acc{display:flex;gap:10px;flex-wrap:wrap}
+.hero figure{border-radius:24px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 1px 0 var(--linea)}
+.hero figure img{width:100%;height:100%;object-fit:cover;object-position:30% 50%}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero figure{aspect-ratio:4/3;order:-1}}
+
+section{padding:68px 0}
+.como{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.como div{background:var(--verdeclaro);border-radius:18px;padding:22px}
+.como h3{font-size:1.15em;color:var(--azul);margin-bottom:6px}
+.como p{color:#3f5160;font-size:.95em}
+@media(max-width:820px){.como{grid-template-columns:1fr}}
+
+.areas{background:var(--azul);color:#dbe6f0}
+.areas h2{color:#fff}
+.areas .lead{color:#b5c7d8}
+.areas .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+.area{background:var(--azul2);border-radius:20px;overflow:hidden}
+.area img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.area .t{padding:22px}
+.area h3{color:#fff;font-size:1.4em;margin-bottom:10px}
+.area ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.area li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 12px;font-size:.88em;color:#fff}
+.area a{color:#fff;font-weight:500}
+@media(max-width:820px){.areas .grid{grid-template-columns:1fr}}
+
+.os{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:var(--fondo);border:1px solid var(--linea);border-radius:20px;padding:26px}
+.os h3{font-size:1.3em;color:var(--azul)}
+
+.inst .grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:230px;gap:10px;margin-top:24px}
+.inst img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+.inst .h2{grid-row:span 2}
+@media(max-width:720px){.inst .grid{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.inst .h2{grid-column:span 2;grid-row:span 1}}
+
+.res .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.res blockquote{border-left:4px solid var(--verde);padding:4px 0 4px 18px;font-size:1.02em}
+.res cite{display:block;margin-top:10px;color:var(--gris);font-style:normal;font-size:.85em}
+@media(max-width:820px){.res .grid{grid-template-columns:1fr}}
+
+.cons{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+@media(max-width:860px){.cons{grid-template-columns:1fr}}
+.panel{background:var(--fondo);border:1px solid var(--linea);border-radius:20px;padding:24px}
+.q{margin-bottom:18px}
+.q>p,.q>label{display:block;font-weight:500;margin-bottom:8px;font-size:.95em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{border:1.5px solid var(--linea);border-radius:12px;padding:9px 14px;font-size:.92em;cursor:pointer;background:#fff}
+.chips input:checked+label{background:var(--azul);border-color:var(--azul);color:#fff}
+.chips input:focus-visible+label{outline:3px solid var(--verde);outline-offset:2px}
+.q input[type=text]{width:100%;font:inherit;padding:11px 12px;border:1.5px solid var(--linea);border-radius:12px;background:#fff;color:var(--tinta)}
+.prev{background:#fff;border:1px dashed var(--linea);border-radius:12px;padding:12px 14px;font-size:.92em;margin:14px 0;color:#3f5160}
+.panel .btn{width:100%}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.datos dl{margin-top:22px;display:grid;gap:12px}
+.datos dt{font-size:.8em;color:var(--gris)}
+.datos dd{font-size:1.05em;color:var(--azul);font-weight:500}
+footer{background:var(--azul);color:#b5c7d8;font-size:.85em;padding:24px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="marca" href="#"><svg viewBox="0 0 38 30" aria-hidden="true"><path d="M3 22c4-10 12-14 19-12 5 1.5 9 5 13 3" fill="none" stroke="#173a5e" stroke-width="4" stroke-linecap="round"/><path d="M3 15c5-8 12-11 19-9 4 1 8 3.5 13 2" fill="none" stroke="#2f8f6b" stroke-width="4" stroke-linecap="round"/><path d="M5 28c4-5 10-7 16-6 5 1 8 3 12 2" fill="none" stroke="#ee7d2f" stroke-width="3.4" stroke-linecap="round"/></svg><span><b>Neuro Funes</b><small>Neuro rehabilitación</small></span></a>
+  <div class="letra" role="group" aria-label="Tamaño de letra"><span>Letra</span><button type="button" id="ln" aria-pressed="true" aria-label="Letra normal">A</button><button type="button" id="lg" aria-pressed="false" aria-label="Letra grande">A</button></div>
+</div></header>
+
+<section class="hero" style="padding:0"><div class="wrap">
+  <div>
+    <h1>Rehabilitación integral en Funes</h1>
+    <p>Consultorios de rehabilitación para pacientes con secuelas neurológicas y motoras. Un equipo de profesionales que acompaña todo el proceso, para adultos y para chicos.</p>
+    <div class="acc"><a class="btn" href="#contacto">Hacer una consulta</a><a class="btn sec" href="#areas">Ver las áreas</a></div>
+  </div>
+  <figure><img src="noche.jpg" alt="Frente del centro Neuro Funes iluminado al atardecer"></figure>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Cómo trabajamos</h2>
+  <p class="lead">Lo que destacan los pacientes y sus familias.</p>
+  <div class="como">
+    <div><h3>Un gimnasio abierto</h3><p>Sin boxes cerrados: un espacio amplio donde los kinesiólogos acompañan cada ejercicio y los pacientes comparten el día.</p></div>
+    <div><h3>Espacios individuales</h3><p>Consultorios propios para las áreas que lo necesitan, como nutrición y terapias especiales.</p></div>
+    <div><h3>Más que sesiones</h3><p>Cumpleaños, día del amigo y fiesta de fin de año: momentos para compartir con todos los que forman parte.</p></div>
+  </div>
+</div></section>
+
+<section class="areas" id="areas"><div class="wrap">
+  <h2>Nuestras áreas</h2>
+  <p class="lead">Un equipo interdisciplinario para adultos y un área pediátrica con su propio equipo.</p>
+  <div class="grid">
+    <article class="area"><img src="recepcion2.jpg" alt="Recepción de Neuro Funes" loading="lazy"><div class="t"><h3>Adultos</h3><p>Rehabilitación de secuelas neurológicas y motoras, con seguimiento constante del equipo.</p><ul><li>Kinesiología</li><li>Nutrición</li><li>Terapias especiales</li></ul><a href="#contacto">Consultar</a></div></article>
+    <article class="area"><img src="consultorio2.jpg" alt="Consultorio con mesa y sillas" loading="lazy" style="object-position:50% 55%"><div class="t"><h3>Área pediátrica</h3><p>Abordaje de los más chicos con su propio espacio y su propio WhatsApp.</p><ul><li>Fisiatría</li><li>Kinesiología</li><li>Terapia ocupacional</li><li>Fonoaudiología</li><li>Psicología</li><li>Psiquiatría</li><li>Psicopedagogía</li></ul><a href="#contacto" data-ped>Consultar por pediatría</a></div></article>
+  </div>
+</div></section>
+
+<section style="padding-bottom:0"><div class="wrap">
+  <div class="os"><div><h3>Obras sociales</h3><p class="lead">Escribinos con el nombre de la tuya y te decimos cómo seguir.</p></div><a class="btn sec" href="#contacto">Consultar mi obra social</a></div>
+</div></section>
+
+<section class="inst"><div class="wrap">
+  <h2>Las instalaciones</h2>
+  <p class="lead">Un espacio luminoso y accesible, en Roberto Mattietto 612.</p>
+  <div class="grid">
+    <img class="h2" src="frente.jpg" alt="Frente del edificio de Neuro Funes" loading="lazy">
+    <img src="recepcion.jpg" alt="Recepción y pasillo" loading="lazy">
+    <img src="consultorio.jpg" alt="Consultorio luminoso" loading="lazy">
+    <img src="pasillo.jpg" alt="Pasillo amplio" loading="lazy">
+    <img src="consultorio2.jpg" alt="Consultorio con escritorio" loading="lazy">
+  </div>
+</div></section>
+
+<section class="res" style="padding-top:0"><div class="wrap">
+  <h2>5,0 ★ en Google · 75 opiniones</h2>
+  <div class="grid">
+    <blockquote>“Muy buen centro de rehabilitación. Excelentes profesionales, y más que profesionales son familia. Es lo mejor que me pasó.”<cite>Opinión en Google</cite></blockquote>
+    <blockquote>“Un verdadero hogar. Los titulares y todo el grupo de profesionales se destacan por su dedicación y sobre todo por su calidad humana.”<cite>Opinión en Google</cite></blockquote>
+  </div>
+</div></section>
+
+<section id="contacto" style="padding-top:0"><div class="wrap cons">
+  <div class="datos">
+    <h2>Hacé tu consulta</h2>
+    <p class="lead">Contanos para quién es y te llega el mensaje armado por WhatsApp. Las consultas de pediatría van directo al área pediátrica.</p>
+    <dl><dt>Dirección</dt><dd>Roberto Mattietto 612 A, Funes</dd><dt>WhatsApp adultos</dt><dd>341 334-2836</dd><dt>WhatsApp área pediátrica</dt><dd>341 503-9483</dd><dt>Instagram</dt><dd>@neurofunes</dd></dl>
+  </div>
+  <form class="panel" id="f" onsubmit="return false">
+    <div class="q"><p>¿Para quién es la consulta?</p><div class="chips">
+      <input type="radio" name="quien" id="p1" value="para mí"><label for="p1">Para mí</label>
+      <input type="radio" name="quien" id="p2" value="para un familiar"><label for="p2">Para un familiar</label>
+      <input type="radio" name="quien" id="p3" value="para mi hijo o hija"><label for="p3">Para un nene o nena</label></div></div>
+    <div class="q"><label for="motivo">Motivo (opcional)</label><input type="text" id="motivo" placeholder="Ej: rehabilitación después de un ACV"></div>
+    <div class="q"><label for="os">Obra social (opcional)</label><input type="text" id="os" placeholder="Ej: OSDE, IAPOS, particular"></div>
+    <p class="prev" id="prev">Elegí para quién es la consulta.</p>
+    <a class="btn" id="enviar" aria-disabled="true" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+  </form>
+</div></section>
+
+<footer><div class="wrap"><span>Neuro Funes · Neuro rehabilitación · Roberto Mattietto 612 A, Funes</span><span>@neurofunes</span></div></footer>
+
+<script>
+const $=id=>document.getElementById(id),f=$('f');
+function letra(g){document.documentElement.classList.toggle('grande',g);$('lg').setAttribute('aria-pressed',g);$('ln').setAttribute('aria-pressed',!g)}
+$('ln').onclick=()=>letra(false);$('lg').onclick=()=>letra(true);
+document.querySelectorAll('[data-ped]').forEach(a=>a.addEventListener('click',()=>{$('p3').checked=true;arma()}));
+function arma(){const q=(f.querySelector('[name=quien]:checked')||{}).value,m=$('motivo').value.trim(),o=$('os').value.trim(),btn=$('enviar');
+ if(!q){$('prev').textContent='Elegí para quién es la consulta.';btn.setAttribute('aria-disabled','true');return}
+ const ped=q==='para mi hijo o hija';
+ let t='Hola! Quería hacer una consulta '+q+(ped?' en el área pediátrica':'')+'.';if(m)t+=' El motivo: '+m+'.';if(o)t+=' Obra social: '+o+'.';
+ $('prev').textContent=t;btn.setAttribute('aria-disabled','false');btn.href='https://api.whatsapp.com/send?phone='+(ped?'5493415039483':'5493413342836')+'&text='+encodeURIComponent(t)}
+f.addEventListener('change',arma);$('motivo').addEventListener('input',arma);$('os').addEventListener('input',arma);arma();
+</script>
+</body>
+</html>

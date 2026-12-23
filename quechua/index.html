@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cabañas Quechua · Cabañas con pileta en Funes</title>
+<meta name="description" content="Cabañas Quechua, Funes: cabañas equipadas con pileta, parrilla y parque. Av. Santa Fe 2341. Consultá disponibilidad por WhatsApp.">
+<meta property="og:title" content="Cabañas Quechua · Funes">
+<meta property="og:description" content="Cabañas en Funes, el jardín de la provincia. Pileta, parrilla y parque.">
+<meta property="og:image" content="https://vittoriosacconi.github.io/quechua/pileta.jpg">
+<meta name="theme-color" content="#3a2a1f">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--tronco:#3a2a1f;--tronco2:#5a4232;--ladrillo:#b04a2e;--pasto:#4f6b3a;--agua:#1f86c0;--crema:#f5efe4;--papel:#fbf8f2;--tinta:#2a211b;--gris:#6d6157;--linea:#e2d8c8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--papel);color:var(--tinta);font:400 17px/1.6 'Public Sans',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:'Zilla Slab',serif;font-weight:700;line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(30px,5vw,44px);margin-bottom:12px}
+.lead{color:var(--gris);max-width:58ch}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ladrillo);color:#fff;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:6px;border:0;font-size:16px;cursor:pointer}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--agua);outline-offset:2px}
+
+/* hero */
+.hero{position:relative;min-height:88svh;display:flex;flex-direction:column;color:#fff;background:var(--tronco)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,20,12,.55) 0%,rgba(30,20,12,0) 30%,rgba(30,20,12,0) 45%,rgba(30,20,12,.78) 100%)}
+.hero nav,.hero .txt{position:relative;z-index:1}
+.hero nav{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;max-width:1120px;margin:0 auto;width:100%}
+.marca{font-family:'Zilla Slab',serif;font-weight:700;font-size:22px;letter-spacing:.01em}
+.marca small{display:block;font:500 12px 'Public Sans',sans-serif;opacity:.85;letter-spacing:.02em}
+.hero nav a.ws{font-weight:600;text-decoration:none;font-size:15px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);padding:9px 14px;border-radius:6px;backdrop-filter:blur(4px)}
+.hero .txt{margin-top:auto;padding:0 20px 34px;max-width:1120px;margin-left:auto;margin-right:auto;width:100%}
+.hero h1{font-size:clamp(44px,9vw,92px);max-width:11ch}
+.hero p{font-size:19px;margin:14px 0 22px;max-width:34ch;opacity:.95}
+
+/* datos */
+.datos{background:var(--tronco);color:var(--crema)}
+.datos ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.datos li{padding:18px 16px;border-left:1px solid rgba(255,255,255,.12);font-size:15px;line-height:1.35}
+.datos li:first-child{border-left:0}
+.datos b{display:block;font-family:'Zilla Slab',serif;font-size:21px;color:#fff}
+@media(max-width:720px){.datos ul{grid-template-columns:1fr 1fr}.datos li:nth-child(3){border-left:0}.datos li{border-top:1px solid rgba(255,255,255,.12)}}
+
+section{padding:72px 0}
+/* cabañas */
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:30px}
+.cab .fotos{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:6px;aspect-ratio:4/3;border-radius:8px;overflow:hidden}
+.cab .fotos img{width:100%;height:100%;object-fit:cover}
+.cab .fotos img:first-child{grid-row:span 2}
+.cab h3{font-size:28px;margin:16px 0 6px}
+.cab p{color:var(--gris)}
+.cab .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.cab .tags span{font-size:13.5px;background:var(--crema);border:1px solid var(--linea);padding:5px 10px;border-radius:99px}
+@media(max-width:820px){.dos{grid-template-columns:1fr}}
+
+/* parque */
+.parque{background:var(--crema)}
+.tira{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:28px}
+.tira figure{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:3/4}
+.tira figure:nth-child(1){grid-column:span 2;aspect-ratio:auto}
+.tira img{width:100%;height:100%;object-fit:cover}
+.tira figcaption{position:absolute;left:10px;bottom:10px;background:rgba(251,248,242,.94);font-size:13.5px;font-weight:600;padding:5px 10px;border-radius:4px}
+@media(max-width:720px){.tira{grid-template-columns:1fr 1fr}.tira figure:nth-child(1){grid-column:span 2;aspect-ratio:16/10}}
+
+/* consulta */
+.consulta{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:start}
+@media(max-width:860px){.consulta{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid var(--linea);border-radius:10px;padding:24px}
+.fechas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+label.l{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+input[type=date]{width:100%;min-width:0;-webkit-appearance:none;appearance:none;min-height:46px;font:inherit;padding:11px 12px;border:1px solid var(--linea);border-radius:6px;background:var(--papel);color:var(--tinta)}
+.cont{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--linea)}
+.cont small{display:block;color:var(--gris);font-size:13.5px}
+.step{display:flex;align-items:center;gap:12px}
+.step button{width:38px;height:38px;border-radius:50%;border:1px solid var(--linea);background:var(--papel);font-size:20px;line-height:1;cursor:pointer;color:var(--tinta)}
+.step output{min-width:22px;text-align:center;font-weight:600;font-size:18px}
+.noches{margin:16px 0 6px;font-family:'Zilla Slab',serif;font-size:22px;color:var(--tronco)}
+.prev{background:var(--crema);border-radius:6px;padding:12px 14px;font-size:15px;color:var(--tronco2);margin:12px 0 16px;min-height:48px}
+.panel .btn{width:100%;justify-content:center}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+
+/* reseñas */
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:26px}
+.res blockquote{border-top:3px solid var(--ladrillo);padding-top:14px;font-size:16.5px}
+.res cite{display:block;margin-top:10px;color:var(--gris);font-style:normal;font-size:14px}
+@media(max-width:820px){.res{grid-template-columns:1fr}}
+.estrellas{font-family:'Zilla Slab',serif;font-size:20px;color:var(--tronco)}
+
+/* donde */
+.donde{background:var(--tronco);color:var(--crema)}
+.donde .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
+.donde img{border-radius:8px;aspect-ratio:16/10;object-fit:cover;width:100%}
+.donde h2{color:#fff}
+.donde dl{margin:18px 0 22px}
+.donde dt{font-size:13.5px;opacity:.75}
+.donde dd{font-size:19px;margin-bottom:12px;color:#fff}
+@media(max-width:820px){.donde .wrap{grid-template-columns:1fr}}
+footer{background:#2a1e16;color:#b9a998;font-size:14px;padding:22px 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img src="pileta.jpg" alt="La pileta y las cabañas de troncos de Quechua, rodeadas de palmeras">
+  <nav><span class="marca">Cabañas Quechua<small>Funes · Santa Fe</small></span><a class="ws" href="#consulta">Consultar fechas</a></nav>
+  <div class="txt">
+    <h1>Cabañas con pileta en Funes</h1>
+    <p>Cabañas equipadas, parque con palmeras, parrilla y pileta. Sobre Av. Santa Fe.</p>
+    <a class="btn" href="#consulta">Ver disponibilidad</a>
+  </div>
+</header>
+
+<div class="datos"><ul class="wrap">
+  <li><b>4,6 ★</b>170 opiniones en Google</li>
+  <li><b>Pileta</b>en el parque, con reposeras</li>
+  <li><b>Parrillas</b>en el parque</li>
+  <li><b>Ropa blanca</b>toallas y sábanas incluidas</li>
+</ul></div>
+
+<section id="cabanas"><div class="wrap">
+  <h2>Las cabañas</h2>
+  <p class="lead">Dos estilos, los dos con cocina equipada, baño propio y salida al parque.</p>
+  <div class="dos">
+    <article class="cab">
+      <div class="fotos"><img src="tronco.jpg" alt="Cabaña de troncos" loading="lazy"><img src="cama.jpg" alt="Dormitorio con revestimiento de madera" loading="lazy"><img src="cocina.jpg" alt="Cocina comedor de la cabaña" loading="lazy"></div>
+      <h3>De troncos</h3>
+      <p>Las clásicas: troncos por dentro y por fuera, cocina comedor y su propia mesa en el pasto.</p>
+      <div class="tags"><span>Cocina equipada</span><span>Baño propio</span><span>Mesa afuera</span></div>
+    </article>
+    <article class="cab">
+      <div class="fotos"><img src="roja.jpg" alt="Cabaña de ladrillo con galería" loading="lazy"><img src="living.jpg" alt="Living con sillón y cocina" loading="lazy"><img src="cuarto.jpg" alt="Dormitorio con dos camas" loading="lazy"></div>
+      <h3>De ladrillo</h3>
+      <p>Más luminosas, con living y patio frente a la pileta.</p>
+      <div class="tags"><span>Living</span><span>Patio</span><span>Frente a la pileta</span></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="parque"><div class="wrap">
+  <h2>El parque</h2>
+  <p class="lead">Pasto, palmeras y sombra. Para quedarse todo el día sin salir del lugar.</p>
+  <div class="tira">
+    <figure><img src="atardecer.jpg" alt="La pileta iluminada al atardecer" loading="lazy"><figcaption>La pileta al atardecer</figcaption></figure>
+    <figure><img src="parrilla.jpg" alt="Parrilla de ladrillo" loading="lazy"><figcaption>Parrilla</figcaption></figure>
+    <figure><img src="galeria.jpg" alt="Galería con sombra" loading="lazy"><figcaption>Galería</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="consulta"><div class="wrap consulta">
+  <div>
+    <h2>Consultá disponibilidad</h2>
+    <p class="lead">Elegí las fechas y cuántos son. Te llega el mensaje armado por WhatsApp y te respondemos con lo que tenemos libre.</p>
+    <img src="parque.jpg" alt="Parque con camino entre las cabañas" style="border-radius:8px;margin-top:24px;aspect-ratio:16/10;object-fit:cover;width:100%" loading="lazy">
+  </div>
+  <form class="panel" id="f" onsubmit="return false">
+    <div class="fechas">
+      <div><label class="l" for="in">Llegada</label><input type="date" id="in"></div>
+      <div><label class="l" for="out">Salida</label><input type="date" id="out"></div>
+    </div>
+    <p class="noches" id="noches" aria-live="polite">Elegí las fechas</p>
+    <div class="cont"><div>Adultos</div><div class="step"><button type="button" data-k="ad" data-d="-1" aria-label="Un adulto menos">−</button><output id="ad">2</output><button type="button" data-k="ad" data-d="1" aria-label="Un adulto más">+</button></div></div>
+    <div class="cont"><div>Chicos</div><div class="step"><button type="button" data-k="ch" data-d="-1" aria-label="Un chico menos">−</button><output id="ch">0</output><button type="button" data-k="ch" data-d="1" aria-label="Un chico más">+</button></div></div>
+    <p class="prev" id="prev"></p>
+    <a class="btn" id="enviar" aria-disabled="true" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+  </form>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <p class="estrellas">4,6 ★ · 170 opiniones en Google</p>
+  <div class="res">
+    <blockquote>“Lindo lugar, las cabañas muy lindas y confortables. Excelente atención por parte del dueño. Lo recomiendo.”<cite>Opinión en Google</cite></blockquote>
+    <blockquote>“Fuimos dos veces con mi familia. Las instalaciones son limpias, te dejan toallas, sábanas. En las habitaciones hay cocina, vasijas y todo lo necesario. Un buen precio y lugar cómodo.”<cite>Opinión en Google</cite></blockquote>
+  </div>
+</div></section>
+
+<section class="donde"><div class="wrap">
+  <img src="pileta2.jpg" alt="La pileta larga con las cabañas al fondo" loading="lazy">
+  <div>
+    <h2>Dónde estamos</h2>
+    <p>Funes, el jardín de la provincia, a un paso de Rosario.</p>
+    <dl><dt>Dirección</dt><dd>Av. Santa Fe 2341, Funes</dd><dt>WhatsApp</dt><dd>341 576-9041</dd><dt>Instagram</dt><dd>@quechuafunes</dd></dl>
+    <a class="btn" href="https://maps.app.goo.gl/?q=Quechua+Caba%C3%B1as+Funes" id="mapa" target="_blank" rel="noopener">Cómo llegar</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>Cabañas Quechua · Av. Santa Fe 2341, Funes, Santa Fe</span><span>@quechuafunes</span></div></footer>
+
+<script>
+document.getElementById('mapa').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Quechua Cabañas Funes Rosario, Av. Santa Fe 2341, Funes');
+const st={ad:2,ch:0},$=id=>document.getElementById(id);
+const hoy=new Date(Date.now()-3*3600e3).toISOString().slice(0,10);$('in').min=hoy;$('out').min=hoy;
+const fmt=s=>{const [y,m,d]=s.split('-');return d+'/'+m};
+document.querySelectorAll('.step button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;st[k]=Math.max(k=='ad'?1:0,Math.min(12,st[k]+ +b.dataset.d));$(k).textContent=st[k];arma()}));
+$('in').addEventListener('change',()=>{if($('in').value){$('out').min=$('in').value;if($('out').value&&$('out').value<=$('in').value)$('out').value=''}arma()});
+$('out').addEventListener('change',arma);
+function arma(){const a=$('in').value,b=$('out').value,btn=$('enviar');
+ let n=0;if(a&&b){n=Math.round((new Date(b)-new Date(a))/864e5)}
+ $('noches').textContent=n>0?n+(n==1?' noche':' noches'):(a?'Elegí la salida':'Elegí las fechas');
+ const gente=st.ad+(st.ad==1?' adulto':' adultos')+(st.ch?' y '+st.ch+(st.ch==1?' chico':' chicos'):'');
+ if(n<=0){$('prev').textContent='Para '+gente+'.';btn.setAttribute('aria-disabled','true');return}
+ const t='Hola! Quería consultar disponibilidad de una cabaña del '+fmt(a)+' al '+fmt(b)+' ('+n+(n==1?' noche':' noches')+') para '+gente+'.';
+ $('prev').textContent=t;btn.setAttribute('aria-disabled','false');btn.href='https://api.whatsapp.com/send?phone=5493415769041&text='+encodeURIComponent(t)}
+arma();
+</script>
+</body>
+</html>
