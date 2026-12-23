@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Refrimap Climatización · Aire acondicionado en Funes</title>
+<meta name="description" content="Refrimap Climatización, Funes: instalación, reparación y mantenimiento de aire acondicionado split, piso techo y centrales. Hogares, comercios e industrias.">
+<meta property="og:title" content="Refrimap Climatización · Funes">
+<meta property="og:description" content="Instalación, reparación y mantenimiento de aire acondicionado y calefacción central.">
+<meta property="og:image" content="https://vittoriosacconi.github.io/refrimap/acindar.jpg">
+<meta name="theme-color" content="#0f6f7c">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--petroleo:#0f6f7c;--petroleo2:#0b5560;--hielo:#e8f4f5;--blanco:#ffffff;--tinta:#13262a;--gris:#5b6e72;--linea:#d4e3e5;--sol:#f2a33a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--blanco);color:var(--tinta);font:400 17px/1.55 'Red Hat Text',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.top{background:var(--petroleo2);color:#d7ecef;font-size:14.5px}
+.top .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 20px}
+.top a{color:#fff;font-weight:700;text-decoration:none}
+nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+.logo{font:900 24px/1 'Red Hat Display',sans-serif;color:var(--petroleo);letter-spacing:.01em}
+.logo small{display:block;font:500 13px/1.2 'Red Hat Text',sans-serif;color:var(--gris);letter-spacing:.02em;margin-top:2px}
+nav .btn{padding:11px 16px}
+.btn{display:inline-block;background:var(--petroleo);color:#fff;text-decoration:none;font-weight:700;padding:14px 20px;border-radius:8px}
+.hero{display:grid;gap:26px;padding:16px 0 56px;align-items:center}
+h1{font:900 clamp(40px,9.5vw,76px)/1 'Red Hat Display',sans-serif;letter-spacing:-.02em}
+.bajada{font-size:19px;color:var(--gris);max-width:30em;margin-top:16px}
+.acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;align-items:center}
+.acc .tel{font-weight:700;text-decoration:none;border-bottom:2px solid var(--sol)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{background:var(--hielo);color:var(--petroleo2);font-weight:700;font-size:14px;border-radius:999px;padding:6px 12px}
+.hero img{width:100%;height:clamp(300px,80vw,480px);object-fit:cover;border-radius:16px;display:block}
+.hero figcaption{font-size:14px;color:var(--gris);margin-top:8px}
+@media(min-width:880px){.hero{grid-template-columns:1.1fr 1fr;padding:30px 0 80px}}
+section{padding:66px 0}
+section.hielo{background:var(--hielo)}
+h2{font:900 clamp(30px,6vw,46px)/1.05 'Red Hat Display',sans-serif;letter-spacing:-.015em}
+.sub{color:var(--gris);margin-top:10px;max-width:34em}
+.tres{margin-top:30px;display:grid;gap:14px}
+@media(min-width:760px){.tres{grid-template-columns:repeat(3,1fr)}}
+.c{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:22px}
+.c h3{font:700 22px/1.15 'Red Hat Display',sans-serif;color:var(--petroleo2)}
+.c p{color:var(--gris);margin-top:8px;font-size:16px}
+.equipos{margin-top:22px;display:grid;gap:10px}
+@media(min-width:760px){.equipos{grid-template-columns:repeat(3,1fr)}}
+.e{border-left:4px solid var(--petroleo);background:#fff;padding:14px 16px;border-radius:0 10px 10px 0}
+.e b{font:700 18px/1.2 'Red Hat Display',sans-serif}
+.e span{display:block;color:var(--gris);font-size:15px;margin-top:2px}
+/* calculadora */
+.calc{margin-top:28px;display:grid;gap:22px}
+@media(min-width:880px){.calc{grid-template-columns:1.2fr 1fr;align-items:start}}
+.campo{margin-bottom:20px}
+.campo>span{display:block;font:700 18px/1.1 'Red Hat Display',sans-serif;margin-bottom:10px}
+.rng{display:flex;align-items:center;gap:14px}
+input[type=range]{flex:1;accent-color:var(--petroleo)}
+.rng b{min-width:70px;text-align:right;font:900 24px/1 'Red Hat Display',sans-serif}
+.op{display:flex;flex-wrap:wrap;gap:8px}
+.op label{cursor:pointer}
+.op input{position:absolute;opacity:0;pointer-events:none}
+.op i{font-style:normal;display:inline-block;background:#fff;border:1px solid var(--linea);border-radius:8px;padding:9px 14px;font-size:15.5px}
+.op input:checked+i{background:var(--petroleo);color:#fff;border-color:var(--petroleo)}
+.op input:focus-visible+i{outline:2px solid var(--sol);outline-offset:2px}
+.res{background:var(--petroleo2);color:#dbeef0;border-radius:16px;padding:24px}
+.res .num{font:900 52px/1 'Red Hat Display',sans-serif;color:#fff;margin-top:6px}
+.res .num small{font-size:20px;font-weight:700}
+.res p{margin-top:8px;font-size:15.5px}
+.res .btn{background:#fff;color:var(--petroleo2);margin-top:16px}
+.res small.nota{display:block;margin-top:12px;color:#a9cfd4;font-size:13.5px}
+/* trabajos */
+.trab{margin-top:28px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:760px){.trab{grid-template-columns:repeat(4,1fr)}}
+.trab img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;display:block}
+.trab p{font-size:14.5px;color:var(--gris);margin-top:8px}
+.resenas{margin-top:28px;display:grid;gap:14px}
+@media(min-width:760px){.resenas{grid-template-columns:repeat(3,1fr)}}
+blockquote{border-top:3px solid var(--sol);padding-top:14px;font:700 20px/1.3 'Red Hat Display',sans-serif}
+blockquote small{display:block;margin-top:8px;font:400 14px/1.4 'Red Hat Text',sans-serif;color:var(--gris)}
+.donde{display:grid;gap:22px;margin-top:22px}
+@media(min-width:760px){.donde{grid-template-columns:1fr 1fr}}
+iframe{width:100%;height:300px;border:0;border-radius:14px}
+footer{background:var(--tinta);color:#b6c7ca;padding:34px 0 46px;font-size:15px}
+footer b{display:block;font:900 22px/1 'Red Hat Display',sans-serif;color:#fff;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>San José 3347, Funes</span><span>WhatsApp: <a href="https://wa.me/5493413412754">341 341-2754</a></span></div></div>
+<div class="wrap">
+ <nav><div class="logo">REFRI M.A.P<small>Climatización</small></div><a class="btn" href="#presupuesto">Presupuesto</a></nav>
+ <header class="hero">
+  <div>
+   <h1>Aire acondicionado que funciona cuando más lo necesitás</h1>
+   <p class="bajada">Instalación, reparación y mantenimiento de equipos split, piso techo y centrales. Para casas, comercios e industrias.</p>
+   <div class="acc"><a class="btn" href="#presupuesto">Calcular mi equipo</a><a class="tel" href="https://wa.me/5493413412754">Escribinos por WhatsApp</a></div>
+   <div class="chips"><span>5,0 en Google · 69 opiniones</span><span>Calefacción central</span><span>Industria</span></div>
+  </div>
+  <figure><img src="acindar.jpg" alt="Técnico trabajando con hidroelevador en la fachada de RedAcindar"><figcaption>Mantenimiento en altura en RedAcindar.</figcaption></figure>
+ </header>
+</div>
+
+<section class="hielo">
+ <div class="wrap">
+  <h2>Qué hacemos</h2>
+  <div class="tres">
+   <div class="c"><h3>Instalación</h3><p>Elegimos el equipo correcto para tu ambiente y lo instalamos con todo lo necesario.</p></div>
+   <div class="c"><h3>Reparación</h3><p>Equipos que no enfrían, pierden agua o hacen ruido. Diagnóstico y arreglo.</p></div>
+   <div class="c"><h3>Mantenimiento</h3><p>Limpieza y control de equipos en casas, comercios e industrias.</p></div>
+  </div>
+  <div class="equipos">
+   <div class="e"><b>Split</b><span>Para habitaciones y livings.</span></div>
+   <div class="e"><b>Piso techo</b><span>Para locales y espacios grandes.</span></div>
+   <div class="e"><b>Centrales</b><span>Climatización y calefacción central.</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="presupuesto">
+ <div class="wrap">
+  <h2>¿Qué equipo necesitás?</h2>
+  <p class="sub">Una cuenta rápida para orientarte. Después te asesoramos con la medida justa.</p>
+  <div class="calc">
+   <form id="f" onsubmit="return false">
+    <div class="campo"><span>Tamaño del ambiente</span><div class="rng"><input type="range" id="m2" min="8" max="80" value="20" aria-label="Metros cuadrados"><b id="m2v">20 m²</b></div></div>
+    <div class="campo"><span>¿Le da mucho el sol?</span><div class="op">
+     <label><input type="radio" name="sol" value="1" checked><i>Poco</i></label>
+     <label><input type="radio" name="sol" value="1.2"><i>Bastante</i></label>
+    </div></div>
+    <div class="campo"><span>¿Qué necesitás?</span><div class="op">
+     <label><input type="radio" name="que" value="instalar un equipo nuevo" checked><i>Instalar</i></label>
+     <label><input type="radio" name="que" value="reparar mi equipo"><i>Reparar</i></label>
+     <label><input type="radio" name="que" value="hacerle mantenimiento a mi equipo"><i>Mantenimiento</i></label>
+    </div></div>
+   </form>
+   <div class="res" aria-live="polite">
+    <span>Equipo aproximado</span>
+    <div class="num" id="frig">3.000 <small>frigorías</small></div>
+    <p id="desc">Un split de 3.000 frigorías alcanza para este ambiente.</p>
+    <a id="enviar" class="btn" href="#">Pedir presupuesto por WhatsApp</a>
+    <small class="nota">Es una estimación. La medida final depende de la orientación, las ventanas y la altura del techo.</small>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="hielo">
+ <div class="wrap">
+  <h2>Trabajos</h2>
+  <div class="trab">
+   <div><img src="acindar.jpg" alt="Trabajo en altura en RedAcindar"><p>Mantenimiento en altura en RedAcindar.</p></div>
+   <div><img src="condensadora.jpg" alt="Condensadoras Westric con el tablero abierto"><p>Condensadoras industriales.</p></div>
+   <div><img src="york.jpg" alt="Equipo York abierto con manómetros conectados"><p>Diagnóstico de un equipo central.</p></div>
+   <div><img src="evaporador.jpg" alt="Evaporador instalado en el techo"><p>Evaporador instalado.</p></div>
+  </div>
+  <div class="resenas">
+   <blockquote>"Excelente atención, puntualidad."<small>Reseña en Google</small></blockquote>
+   <blockquote>"Excelente servicio, muy serios."<small>Reseña en Google</small></blockquote>
+   <blockquote>"Super profesionales y responsables."<small>Reseña en Google</small></blockquote>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>Contacto</h2>
+  <div class="donde">
+   <div>
+    <p>San José 3347, Funes</p>
+    <p style="margin-top:8px">WhatsApp y teléfono: <a href="https://wa.me/5493413412754">341 341-2754</a></p>
+    <p style="margin-top:8px">Instagram: <a href="https://www.instagram.com/refrimap_climatizacion/">@refrimap_climatizacion</a></p>
+    <p style="margin-top:8px;color:var(--gris)">"Su consulta no molesta."</p>
+   </div>
+   <iframe title="Mapa de Refrimap" loading="lazy" src="https://www.google.com/maps?q=Refrimap+Climatizaci%C3%B3n+Funes&output=embed"></iframe>
+  </div>
+ </div>
+</section>
+
+<footer><div class="wrap"><b>Refri M.A.P Climatización</b>Aire acondicionado y calefacción central · Funes</div></footer>
+
+<script>
+const S=[2250,3000,4500,5500,6000,7500,9000,12000,15000,18000];
+const f=document.getElementById('f'),m2=document.getElementById('m2'),m2v=document.getElementById('m2v'),fr=document.getElementById('frig'),de=document.getElementById('desc'),btn=document.getElementById('enviar');
+function calc(){const m=+m2.value,k=+f.querySelector('[name=sol]:checked').value,q=f.querySelector('[name=que]:checked').value;m2v.textContent=m+' m²';
+ const need=m*50*k;const eq=S.find(s=>s>=need)||S[S.length-1];const tipo=eq>=7500?'un piso techo o dos splits':'un split';
+ fr.innerHTML=eq.toLocaleString('es-AR')+' <small>frigorías</small>';de.textContent='Para '+m+' m², te conviene '+tipo+' de unas '+eq.toLocaleString('es-AR')+' frigorías.';
+ const t='Hola, quería '+q+'. Es un ambiente de unos '+m+' m²'+(k>1?' que le da bastante el sol':'')+'.';
+ btn.href='https://api.whatsapp.com/send?phone=5493413412754&text='+encodeURIComponent(t)}
+f.addEventListener('input',calc);f.addEventListener('change',calc);calc();
+</script>
+</body>
+</html>

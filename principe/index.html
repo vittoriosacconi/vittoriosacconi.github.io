@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Principe Car Detail · Estética vehicular en Funes</title>
+<meta name="description" content="Principe Car Detail, Pedro A. Ríos 1058, Funes: detallado integral, tratamiento cerámico, limpieza de tapizados, pulido de ópticas, PPF y motos.">
+<meta property="og:title" content="Principe Car Detail · Funes">
+<meta property="og:description" content="Detallado integral, tratamiento cerámico, tapizados, ópticas y PPF. Turnos por WhatsApp.">
+<meta property="og:image" content="https://vittoriosacconi.github.io/principe/bmw.jpg">
+<meta name="theme-color" content="#0d0d0e">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--negro:#0d0d0e;--carbon:#18181a;--gris:#2a2a2d;--plata:#c9c9cc;--niebla:#8d8d93;--naranja:#f07a1a;--blanco:#f4f3f0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--negro);color:var(--blanco);font:400 16.5px/1.6 Archivo,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px/1 Cinzel,serif;letter-spacing:.14em}
+.logo svg{width:26px;height:18px}
+nav a{font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--gris);padding:10px 14px;border-radius:2px}
+.hero{display:grid;gap:28px;padding:20px 0 56px}
+.hero .t{order:2}
+.kicker{color:var(--naranja);font-weight:600;font-size:15px}
+h1{font:500 clamp(42px,9.5vw,82px)/1 Cinzel,serif;letter-spacing:.02em;margin-top:10px}
+.bajada{color:var(--plata);font-size:18px;max-width:30em;margin-top:18px}
+.acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-block;background:var(--naranja);color:#1a0d02;text-decoration:none;font-weight:600;padding:14px 20px;border-radius:2px}
+.btn2{display:inline-block;color:var(--blanco);text-decoration:none;font-weight:600;padding:14px 4px;border-bottom:1px solid var(--naranja)}
+.rate{display:flex;gap:10px;align-items:center;margin-top:24px;color:var(--niebla);font-size:15px}
+.rate b{color:var(--blanco);font-size:22px;font-family:Cinzel,serif}
+.hero figure{position:relative}
+.hero img{width:100%;height:clamp(320px,90vw,560px);object-fit:cover;display:block}
+.hero figure::after{content:"";position:absolute;left:0;bottom:0;width:38%;height:4px;background:var(--naranja)}
+@media(min-width:880px){.hero{grid-template-columns:1.05fr 1fr;align-items:center;padding:36px 0 80px}.hero .t{order:0}}
+section{padding:70px 0;border-top:1px solid var(--gris)}
+h2{font:500 clamp(30px,6vw,46px)/1.05 Cinzel,serif;letter-spacing:.02em}
+.sub{color:var(--niebla);margin-top:10px;max-width:34em}
+/* servicios */
+.serv{margin-top:34px;display:grid;gap:0}
+.s{display:grid;grid-template-columns:44px 1fr;gap:4px 16px;padding:20px 0;border-bottom:1px solid var(--gris)}
+.s .n{font:500 15px/1 Cinzel,serif;color:var(--naranja);padding-top:6px}
+.s h3{font:600 21px/1.2 Archivo,sans-serif}
+.s p{grid-column:2;color:var(--plata);font-size:16px}
+@media(min-width:880px){.serv{grid-template-columns:1fr 1fr;column-gap:56px}}
+/* antes/despues */
+.ad{margin-top:30px;display:grid;gap:14px}
+@media(min-width:760px){.ad{grid-template-columns:1fr 1fr}}
+.ad figure{position:relative}
+.ad img{width:100%;height:420px;object-fit:cover;display:block}
+.ad figcaption{position:absolute;left:12px;top:12px;background:var(--negro);padding:6px 10px;font-weight:600;font-size:14px}
+.ad figcaption.listo{background:var(--naranja);color:#1a0d02}
+.trab{margin-top:14px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.trab img{width:100%;height:260px;object-fit:cover;display:block}
+.trab p{font-size:14.5px;color:var(--niebla);margin-top:8px}
+/* resenas */
+.res{margin-top:30px;display:grid;gap:14px}
+@media(min-width:760px){.res{grid-template-columns:repeat(3,1fr)}}
+blockquote{background:var(--carbon);padding:24px 22px;font:500 20px/1.35 Cinzel,serif;letter-spacing:.01em}
+blockquote small{display:block;margin-top:12px;font:400 14px/1.4 Archivo,sans-serif;color:var(--niebla)}
+/* turno */
+.turno{margin-top:30px;display:grid;gap:24px}
+@media(min-width:880px){.turno{grid-template-columns:1.2fr 1fr;align-items:start}}
+.g{margin-bottom:22px}
+.g>span{display:block;font:500 18px/1.1 Cinzel,serif;letter-spacing:.04em;margin-bottom:12px}
+.op{display:flex;flex-wrap:wrap;gap:8px}
+.op label{cursor:pointer}
+.op input{position:absolute;opacity:0;pointer-events:none}
+.op i{font-style:normal;display:inline-block;border:1px solid var(--gris);padding:10px 14px;font-size:15px;color:var(--plata);border-radius:2px}
+.op input:checked+i{border-color:var(--naranja);color:var(--blanco);background:rgba(240,122,26,.12)}
+.op input:focus-visible+i{outline:2px solid var(--naranja);outline-offset:2px}
+input[type=text]{width:100%;background:var(--carbon);border:1px solid var(--gris);color:var(--blanco);font:inherit;padding:12px 14px;border-radius:2px}
+input[type=text]:focus{outline:2px solid var(--naranja);outline-offset:1px}
+.ficha{background:var(--blanco);color:var(--negro);padding:24px}
+.ficha h3{font:700 22px/1 Cinzel,serif;letter-spacing:.06em}
+.ficha pre{white-space:pre-wrap;font:400 16px/1.5 Archivo,sans-serif;margin-top:12px;min-height:5em;color:#2a2a2d}
+.ficha .btn[aria-disabled=true]{opacity:.4;pointer-events:none}
+.ficha small{display:block;margin-top:12px;color:#5d5d63;font-size:14px}
+.donde{display:grid;gap:22px;margin-top:24px}
+@media(min-width:760px){.donde{grid-template-columns:1fr 1fr}}
+.donde iframe{width:100%;height:300px;border:0;filter:grayscale(1) invert(.9) contrast(.9)}
+.h div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--gris)}
+.h div.hoy{color:var(--naranja);font-weight:600}
+footer{border-top:1px solid var(--gris);padding:34px 0 46px;color:var(--niebla);font-size:15px}
+footer b{display:block;font:700 22px/1 Cinzel,serif;letter-spacing:.14em;color:var(--blanco);margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+ <div class="logo"><svg viewBox="0 0 26 18" aria-hidden="true"><path d="M1 16 L2 3 L8 9 L13 1 L18 9 L24 3 L25 16 Z" fill="none" stroke="#f4f3f0" stroke-width="1.6" stroke-linejoin="round"/></svg>PRINCIPE</div>
+ <a href="#turno">Pedir turno</a>
+</nav>
+<header class="hero">
+ <div class="t">
+  <p class="kicker">Estética vehicular en Funes</p>
+  <h1>Tu auto, tratado como se merece</h1>
+  <p class="bajada">Detallado integral, tratamiento cerámico, limpieza de tapizados, pulido de ópticas y PPF. Autos, camionetas y motos, con productos de primer nivel.</p>
+  <div class="acc"><a class="btn" href="#turno">Pedir turno</a><a class="btn2" href="#servicios">Ver servicios</a></div>
+  <div class="rate"><b>5,0</b> en Google · 39 opiniones</div>
+ </div>
+ <figure><img src="bmw.jpg" alt="BMW X1 blanco recién terminado en el taller de Principe"></figure>
+</header>
+</div>
+
+<section id="servicios">
+ <div class="wrap">
+  <h2>Servicios</h2>
+  <p class="sub">Cada auto se trabaja a mano y sin apuro.</p>
+  <div class="serv">
+   <div class="s"><span class="n">I</span><h3>Detallado integral</h3><p>Lavado profundo por dentro y por fuera, de llantas a tablero.</p></div>
+   <div class="s"><span class="n">II</span><h3>Tratamiento cerámico</h3><p>Corrección de pintura, preparación y aplicación del cerámico para un brillo que dura.</p></div>
+   <div class="s"><span class="n">III</span><h3>Limpieza de tapizados</h3><p>Asientos, alfombras y techo, para que el interior quede como recién salido de fábrica.</p></div>
+   <div class="s"><span class="n">IV</span><h3>Pulido de ópticas</h3><p>Faros opacos y amarillentos que vuelven a ser transparentes.</p></div>
+   <div class="s"><span class="n">V</span><h3>PPF y WPF</h3><p>Film de protección para la pintura y los vidrios contra piedras y rayones.</p></div>
+   <div class="s"><span class="n">VI</span><h3>Motos y motores</h3><p>Pulido de motos, PPF y limpieza de vano motor.</p></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>Del barro al brillo</h2>
+  <p class="sub">Algunos de los trabajos que pasaron por el taller.</p>
+  <div class="ad">
+   <figure><img src="toyota_espuma.jpg" alt="Toyota FJ cubierta de espuma durante el lavado"><figcaption>Durante</figcaption></figure>
+   <figure><img src="mercedes.jpg" alt="Mercedes negro terminado en el taller"><figcaption class="listo">Terminado</figcaption></figure>
+  </div>
+  <div class="trab">
+   <div><img src="uno_espuma.jpg" alt="Fiat Uno sobre caballetes con espuma"><p>Detallado integral, hasta los pasaruedas.</p></div>
+   <div><img src="entrega.jpg" alt="Entrega de llaves en la puerta del taller"><p>Y la mejor parte: la entrega de las llaves.</p></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>Lo que dicen</h2>
+  <div class="res">
+   <blockquote>"No confío en nadie más para dejarle mi auto."<small>Reseña en Google</small></blockquote>
+   <blockquote>"Llevar el auto a su local es un spa para el auto."<small>Reseña en Google</small></blockquote>
+   <blockquote>"Lo dejaron literalmente como recién salido de fábrica."<small>Reseña en Google, sobre la limpieza de tapizados</small></blockquote>
+  </div>
+ </div>
+</section>
+
+<section id="turno">
+ <div class="wrap">
+  <h2>Pedí tu turno</h2>
+  <p class="sub">Elegí qué le hacemos y te confirmamos el día por WhatsApp.</p>
+  <div class="turno">
+   <form id="f" onsubmit="return false">
+    <div class="g"><span>Vehículo</span><div class="op">
+     <label><input type="radio" name="veh" value="un auto"><i>Auto</i></label>
+     <label><input type="radio" name="veh" value="una camioneta"><i>Camioneta</i></label>
+     <label><input type="radio" name="veh" value="una moto"><i>Moto</i></label>
+    </div></div>
+    <div class="g"><span>Servicio</span><div class="op">
+     <label><input type="checkbox" name="srv" value="detallado integral"><i>Detallado integral</i></label>
+     <label><input type="checkbox" name="srv" value="tratamiento cerámico"><i>Tratamiento cerámico</i></label>
+     <label><input type="checkbox" name="srv" value="limpieza de tapizados"><i>Tapizados</i></label>
+     <label><input type="checkbox" name="srv" value="pulido de ópticas"><i>Ópticas</i></label>
+     <label><input type="checkbox" name="srv" value="PPF"><i>PPF</i></label>
+     <label><input type="checkbox" name="srv" value="limpieza de motor"><i>Motor</i></label>
+    </div></div>
+    <div class="g"><span>Modelo</span><input type="text" id="mod" placeholder="Ej.: Toyota Hilux 2022"></div>
+    <div class="g"><span>Día que te queda mejor</span><div class="op">
+     <label><input type="radio" name="dia" value="lunes"><i>Lun</i></label>
+     <label><input type="radio" name="dia" value="martes"><i>Mar</i></label>
+     <label><input type="radio" name="dia" value="miércoles"><i>Mié</i></label>
+     <label><input type="radio" name="dia" value="jueves"><i>Jue</i></label>
+     <label><input type="radio" name="dia" value="viernes"><i>Vie</i></label>
+    </div></div>
+   </form>
+   <div class="ficha" aria-live="polite">
+    <h3>Tu pedido</h3>
+    <pre id="msg">Elegí al menos un servicio.</pre>
+    <a id="enviar" class="btn" aria-disabled="true" href="#">Enviar por WhatsApp</a>
+    <small>Atendemos de lunes a viernes, de 10 a 17.</small>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>El taller</h2>
+  <div class="donde">
+   <div>
+    <p>Pedro A. Ríos 1058, Funes</p>
+    <div class="h" id="h" style="margin-top:14px">
+     <div data-d="1,2,3,4,5"><span>Lunes a viernes</span><span>10 a 17</span></div>
+     <div data-d="6,0"><span>Sábados y domingos</span><span>Cerrado</span></div>
+    </div>
+    <p style="margin-top:14px">WhatsApp <a href="https://wa.me/5493417301500">341 730-1500</a><br>Instagram <a href="https://www.instagram.com/principecardetail/">@principecardetail</a></p>
+   </div>
+   <iframe title="Mapa de Principe Car Detail" loading="lazy" src="https://www.google.com/maps?q=Principe+Car+Detail+Funes&output=embed"></iframe>
+  </div>
+ </div>
+</section>
+
+<footer><div class="wrap"><b>PRINCIPE</b>Car Detail · Estética vehicular · Funes</div></footer>
+
+<script>
+(function(){const d=new Date(Date.now()-3*3600e3).getUTCDay();document.querySelectorAll('#h [data-d]').forEach(r=>{if(r.dataset.d.split(',').includes(String(d)))r.classList.add('hoy')})})();
+const f=document.getElementById('f'),msg=document.getElementById('msg'),btn=document.getElementById('enviar'),mod=document.getElementById('mod');
+function arma(){const v=(f.querySelector('[name=veh]:checked')||{}).value,s=[...f.querySelectorAll('[name=srv]:checked')].map(i=>i.value),d=(f.querySelector('[name=dia]:checked')||{}).value,m=mod.value.trim();
+ if(!s.length){msg.textContent='Elegí al menos un servicio.';btn.setAttribute('aria-disabled','true');return}
+ let t='Hola, quería pedir un turno para '+s.join(', ')+(v?' de '+v:'')+'.';if(m)t+=' Es un '+m+'.';if(d)t+=' Me queda mejor el '+d+'.';
+ msg.textContent=t;btn.setAttribute('aria-disabled','false');btn.href='https://api.whatsapp.com/send?phone=5493417301500&text='+encodeURIComponent(t)}
+f.addEventListener('change',arma);mod.addEventListener('input',arma);
+</script>
+</body>
+</html>
