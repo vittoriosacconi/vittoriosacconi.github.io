@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift cards · Café Orilla (muestra)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b2a41;--ink2:#41506a;--paper:#eef1ea;--card:#fff;--line:#d5dbd0;--sun:#f2c14e;--sage:#7f9c84;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.demo-bar{background:var(--ink);color:#e9edf3;font-size:14px;padding:10px 16px;text-align:center}
+.demo-bar b{color:var(--sun)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap;font-family:"Young Serif",serif;font-size:22px}
+.brand svg{flex:none}
+.tabs{display:flex;background:#dfe5da;border-radius:999px;padding:4px}
+.tabs button{border:0;background:none;padding:8px 16px;border-radius:999px;cursor:pointer;font-weight:600;font-size:14px;color:var(--ink2)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+.hero{padding:28px 0 8px}
+.hero h1{font-size:clamp(34px,6vw,56px);line-height:1.05;max-width:14ch}
+.hero p{max-width:52ch;color:var(--ink2);margin:14px 0 0;font-size:18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;padding:28px 0 60px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.step{margin-bottom:26px}
+.step h2{font-size:22px;margin-bottom:12px}
+.step h2 small{font-family:"Instrument Sans";font-size:14px;color:var(--sage);font-weight:600;margin-right:8px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;text-align:left;width:100%}
+.opt[aria-pressed="true"]{border-color:var(--ink)}
+.opt .t{font-weight:600}
+.opt .d{font-size:14px;color:var(--ink2)}
+.opt .p{font-family:"Young Serif",serif;font-size:20px;white-space:nowrap}
+.libre{display:none;margin-top:10px}
+.libre.on{display:block}
+.designs{display:flex;gap:10px;flex-wrap:wrap}
+.sw{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:6px 12px 6px 6px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;font-size:14px}
+.sw i{width:30px;height:30px;border-radius:8px;display:block}
+.sw[aria-pressed="true"]{border-color:var(--ink)}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+input,textarea{width:100%;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:11px 13px}
+textarea{resize:vertical;min-height:76px}
+.preview{position:sticky;top:16px}
+.preview canvas{width:100%;height:auto;border-radius:18px;box-shadow:0 18px 40px -18px rgba(27,42,65,.45);display:block}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 12px;font-size:15px;color:var(--ink2)}
+.total b{font-family:"Young Serif",serif;font-weight:400;font-size:28px;color:var(--ink)}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px 18px;font-weight:700;cursor:pointer;font-size:16px;text-align:center;text-decoration:none}
+.btn.pay{background:var(--sun);color:var(--ink)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.ghost{background:transparent;border:2px solid var(--ink);color:var(--ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.fine{font-size:13px;color:var(--ink2);margin-top:10px}
+.how{border-top:1px solid var(--line);padding:30px 0 50px}
+.how ol{padding-left:20px;max-width:62ch}
+.how li{margin:8px 0}
+/* modal */
+dialog{border:0;border-radius:20px;padding:0;max-width:440px;width:calc(100% - 32px);color:var(--ink)}
+dialog::backdrop{background:rgba(27,42,65,.55)}
+.mp{padding:24px}
+.mp .mph{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:14px}
+.mp .mph span{background:#009ee3;color:#fff;border-radius:8px;padding:3px 8px;font-size:13px}
+.mp p{margin:8px 0}
+.mp .amount{font-family:"Young Serif",serif;font-size:34px}
+.mp .stack{display:grid;gap:10px;margin-top:18px}
+.msg{background:#e7f8e9;border-radius:12px;padding:12px 14px;white-space:pre-wrap;font-size:14px;margin:12px 0}
+/* panel local */
+.panel{display:none;padding:10px 0 60px}
+.panel.on{display:block}
+.shop{display:none}
+.shop.on{display:block}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border-radius:18px;padding:20px;margin-bottom:22px}
+.box h2{font-size:22px;margin-bottom:6px}
+.box > p{color:var(--ink2);margin:0 0 12px;font-size:15px}
+.ped{border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}
+.ped .r{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.ped .s{font-size:14px;color:var(--ink2)}
+.ped .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.ped .acts button{border:0;border-radius:10px;padding:9px 12px;font-weight:700;cursor:pointer;font-size:14px}
+.empty{color:var(--ink2);font-size:15px;border:2px dashed var(--line);border-radius:14px;padding:16px;text-align:center}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--ink2)}
+.tag{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
+.tag.a{background:#e3efdf;color:#2f5b33}
+.tag.u{background:#ececec;color:#666}
+.canje{display:flex;gap:8px}
+.canje input{flex:1}
+.canje button{border:0;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;padding:0 16px;cursor:pointer}
+.res{margin-top:12px;border-radius:12px;padding:12px 14px;font-size:15px;display:none}
+.res.on{display:block}
+.res.ok{background:#e3efdf}
+.res.no{background:#f9e2dc}
+.gen canvas{width:100%;border-radius:14px;display:block;margin:12px 0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:480px){.brand{font-size:18px}.tabs button{padding:7px 10px;font-size:13px}}
+</style>
+</head>
+<body>
+<div class="demo-bar">Muestra con un negocio <b>inventado</b> para ver cómo funciona. Los pagos y los WhatsApp son simulados.</div>
+
+<div class="wrap">
+<header class="top">
+  <div class="brand">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#1b2a41"/><path d="M8 20c3-3 6-3 9 0s6 3 9 0" stroke="#f2c14e" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M8 14c3-3 6-3 9 0s6 3 9 0" stroke="#7f9c84" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+    Café Orilla
+  </div>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-cli" aria-selected="true">Vista del cliente</button>
+    <button role="tab" id="t-loc" aria-selected="false">Vista del local</button>
+  </div>
+</header>
+
+<!-- ================= CLIENTE ================= -->
+<section class="shop on" id="v-cli">
+  <div class="hero">
+    <h1>Regalá un rato en Orilla.</h1>
+    <p>Elegí la gift card, escribile un mensaje y pagala online. Te la mandamos por WhatsApp lista para regalar.</p>
+  </div>
+  <div class="grid">
+    <div>
+      <div class="step">
+        <h2><small>1</small>Qué querés regalar</h2>
+        <div class="opts" id="opts">
+          <button class="opt" data-k="desayuno" aria-pressed="true"><span><span class="t">Desayuno para dos</span><br><span class="d">Dos cafés, tostados y algo dulce</span></span><span class="p">$18.000</span></button>
+          <button class="opt" data-k="merienda" aria-pressed="false"><span><span class="t">Merienda para dos</span><br><span class="d">Dos bebidas y una porción de torta cada uno</span></span><span class="p">$16.000</span></button>
+          <button class="opt" data-k="libre" aria-pressed="false"><span><span class="t">Monto libre</span><br><span class="d">Para que elija lo que quiera</span></span><span class="p">Vos elegís</span></button>
+        </div>
+        <div class="libre" id="libreBox">
+          <label for="libre">Monto (desde $10.000)</label>
+          <input id="libre" type="number" min="10000" step="1000" value="25000" inputmode="numeric">
+        </div>
+      </div>
+      <div class="step">
+        <h2><small>2</small>El diseño</h2>
+        <div class="designs" id="designs">
+          <button class="sw" data-d="orilla" aria-pressed="true"><i style="background:#1b2a41"></i>Clásica</button>
+          <button class="sw" data-d="amor" aria-pressed="false"><i style="background:#c8475a"></i>San Valentín</button>
+          <button class="sw" data-d="cumple" aria-pressed="false"><i style="background:#f2c14e"></i>Cumpleaños</button>
+        </div>
+      </div>
+      <div class="step">
+        <h2><small>3</small>Para quién es</h2>
+        <div class="row2">
+          <div><label for="para">Para</label><input id="para" value="Sofi" maxlength="22"></div>
+          <div><label for="de">De parte de</label><input id="de" value="Juan" maxlength="22"></div>
+        </div>
+        <label for="msj">Mensaje</label>
+        <textarea id="msj" maxlength="90">¡Feliz cumple! Para que te tomes un rato para vos.</textarea>
+        <label for="tel">Tu WhatsApp (para mandarte la tarjeta)</label>
+        <input id="tel" value="341 555-0000" inputmode="tel">
+      </div>
+    </div>
+    <div class="preview">
+      <canvas id="cv" width="1080" height="660" aria-label="Vista previa de la gift card"></canvas>
+      <div class="total"><span>Total</span><b id="tot">$18.000</b></div>
+      <button class="btn pay" id="pagar">Pagar con Mercado Pago</button>
+      <p class="fine">El pago va directo a la cuenta de Mercado Pago del café. Vence a los 6 meses de la compra. Se usa en una sola visita.</p>
+    </div>
+  </div>
+  <div class="how">
+    <h2>Cómo funciona</h2>
+    <ol>
+      <li>Elegís la tarjeta, el diseño y escribís el mensaje.</li>
+      <li>Pagás con Mercado Pago (tarjeta, débito o dinero en cuenta).</li>
+      <li>El café confirma el pago y te manda la gift card por WhatsApp con un código.</li>
+      <li>Se la reenviás a quien quieras. Para usarla, muestra el código en el café.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= LOCAL ================= -->
+<section class="panel" id="v-loc">
+  <div class="hero" style="padding-top:8px">
+    <h1 style="font-size:clamp(30px,5vw,44px)">Panel del café</h1>
+    <p>Esto lo usa solo el negocio. En la versión real, la lista de tarjetas vive en una planilla de Google.</p>
+  </div>
+  <div class="cols" style="margin-top:24px">
+    <div>
+      <div class="box">
+        <h2>Pedidos nuevos</h2>
+        <p>Llegan por WhatsApp. Antes de mandar la tarjeta, fijate en Mercado Pago que el pago haya entrado.</p>
+        <div id="pedidos"></div>
+      </div>
+      <div class="box gen" id="genBox" hidden>
+        <h2>Tarjeta lista para mandar</h2>
+        <p id="genTxt"></p>
+        <canvas id="cv2" width="1080" height="660"></canvas>
+        <div class="row2">
+          <button class="btn dark" id="bajar">Descargar imagen</button>
+          <button class="btn ghost" id="mandar">Mandar por WhatsApp</button>
+        </div>
+        <p class="fine">La imagen se adjunta en el chat del cliente. El texto con el código va armado.</p>
+      </div>
+    </div>
+    <div>
+      <div class="box">
+        <h2>Canjear una gift card</h2>
+        <p>Cuando alguien viene a usarla, buscá el código.</p>
+        <div class="canje"><input id="cod" placeholder="Ej.: ORI-4821" autocapitalize="characters"><button id="buscar">Buscar</button></div>
+        <div class="res" id="res" role="status"></div>
+      </div>
+      <div class="box">
+        <h2>Gift cards vendidas</h2>
+        <div id="lista"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<dialog id="dlg"><div class="mp" id="dlgBody"></div></dialog>
+
+<script>
+const $=s=>document.querySelector(s);
+const PR={desayuno:{t:'Desayuno para dos',p:18000},merienda:{t:'Merienda para dos',p:16000},libre:{t:'Gift card',p:0}};
+const D={
+ orilla:{bg:'#1b2a41',fg:'#eef1ea',acc:'#f2c14e',sub:'#9fb1c9'},
+ amor:{bg:'#c8475a',fg:'#fff6f2',acc:'#ffd9c9',sub:'#ffd0c4'},
+ cumple:{bg:'#f2c14e',fg:'#1b2a41',acc:'#1b2a41',sub:'#5b4a1c'}
+};
+const st={k:'desayuno',d:'orilla'};
+const money=n=>'$'+Math.round(n).toLocaleString('es-AR');
+const store={get(){try{return JSON.parse(localStorage.getItem('orillaGC')||'null')}catch(e){return null}},set(v){try{localStorage.setItem('orillaGC',JSON.stringify(v))}catch(e){}}};
+let db=store.get()||{pedidos:[],cards:[
+  {code:'ORI-3170',t:'Merienda para dos',m:16000,para:'Caro',de:'Mamá',vence:'12/05/2027',usada:false},
+  {code:'ORI-2954',t:'Desayuno para dos',m:18000,para:'Nico',de:'Laura',vence:'02/04/2027',usada:true}
+]};
+const save=()=>store.set(db);
+
+function amount(){return st.k==='libre'?Math.max(10000,+$('#libre').value||10000):PR[st.k].p}
+function title(){return st.k==='libre'?'Gift card':PR[st.k].t}
+
+function wrap(ctx,text,x,y,maxW,lh,maxLines){
+  const words=text.split(/\s+/);let line='',lines=[];
+  for(const w of words){const t=line?line+' '+w:w;if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=w}else line=t}
+  if(line)lines.push(line);
+  const L=lines.slice(0,maxLines);L.forEach((l,i)=>ctx.fillText(l,x,y+i*lh));return L.length;
+}
+function drawCard(cv,o){
+  const c=cv.getContext('2d'),W=cv.width,H=cv.height,t=D[o.d];
+  c.clearRect(0,0,W,H);
+  c.fillStyle=t.bg;c.beginPath();c.roundRect(0,0,W,H,44);c.fill();
+  // olas
+  c.save();c.globalAlpha=.18;c.strokeStyle=t.fg;c.lineWidth=10;c.lineCap='round';
+  for(let i=0;i<6;i++){c.beginPath();const y=H-60-i*34;for(let x=-20;x<=W+40;x+=10){const yy=y+Math.sin((x/W)*Math.PI*3+i)*14;x===-20?c.moveTo(x,yy):c.lineTo(x,yy)}c.stroke()}
+  c.restore();
+  if(o.d==='amor'){c.fillStyle=t.acc;c.globalAlpha=.9;heart(c,W-150,120,46);c.globalAlpha=.5;heart(c,W-235,190,24);c.globalAlpha=1}
+  if(o.d==='cumple'){const cols=['#1b2a41','#c8475a','#7f9c84','#fff'];for(let i=0;i<26;i++){c.fillStyle=cols[i%4];c.save();c.translate(W-330+((i*97)%300),40+((i*53)%200));c.rotate(i);c.fillRect(-8,-4,16,8);c.restore()}}
+  c.fillStyle=t.sub;c.font='600 30px "Instrument Sans"';c.fillText('CAFÉ ORILLA · GIFT CARD',64,92);
+  c.fillStyle=t.fg;c.font='76px "Young Serif"';const nl=wrap(c,o.title,64,190,W-300,84,2);
+  const ya=190+(nl-1)*84+86;
+  c.fillStyle=t.acc;c.font='58px "Young Serif"';c.fillText(money(o.m),64,ya);
+  c.fillStyle=t.fg;c.font='500 34px "Instrument Sans"';
+  const y0=ya+72;
+  c.fillText('Para '+(o.para||'…')+', de '+(o.de||'…'),64,y0);
+  c.globalAlpha=.85;c.font='italic 30px "Instrument Sans"';wrap(c,o.msj?'“'+o.msj+'”':'',64,y0+50,W-130,40,2);c.globalAlpha=1;
+  c.font='600 28px "Instrument Sans"';c.fillStyle=t.sub;
+  c.fillText(o.code?('Código '+o.code+'  ·  Vence '+o.vence):'El código llega cuando se confirma el pago',64,H-50);
+}
+function heart(c,x,y,s){c.beginPath();c.moveTo(x,y+s*.3);c.bezierCurveTo(x,y-s*.4,x-s*1.2,y-s*.4,x-s*1.2,y+s*.3);c.bezierCurveTo(x-s*1.2,y+s,x,y+s*1.3,x,y+s*1.7);c.bezierCurveTo(x,y+s*1.3,x+s*1.2,y+s,x+s*1.2,y+s*.3);c.bezierCurveTo(x+s*1.2,y-s*.4,x,y-s*.4,x,y+s*.3);c.fill()}
+
+function render(){
+  $('#libreBox').classList.toggle('on',st.k==='libre');
+  $('#tot').textContent=money(amount());
+  drawCard($('#cv'),{d:st.d,title:title(),m:amount(),para:$('#para').value.trim(),de:$('#de').value.trim(),msj:$('#msj').value.trim()});
+}
+document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{st.k=b.dataset.k;document.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{st.d=b.dataset.d;document.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+['#libre','#para','#de','#msj'].forEach(s=>$(s).addEventListener('input',render));
+
+const dlg=$('#dlg');
+function openDlg(html){$('#dlgBody').innerHTML=html;dlg.showModal()}
+$('#pagar').onclick=()=>{
+  const m=amount();
+  openDlg(`<div class="mph"><span>Mercado Pago</span> Link de pago del café</div>
+  <p>${title()} · diseño ${({orilla:'Clásica',amor:'San Valentín',cumple:'Cumpleaños'})[st.d]}</p>
+  <div class="amount">${money(m)}</div>
+  <p class="fine">En la página real, este botón abre el link de Mercado Pago que creó el café para esta tarjeta. Acá lo simulamos.</p>
+  <div class="stack"><button class="btn pay" id="okPay">Simular pago aprobado</button><button class="btn ghost" id="cancel">Cancelar</button></div>`);
+  $('#cancel').onclick=()=>dlg.close();
+  $('#okPay').onclick=()=>{
+    const p={id:Date.now(),t:title(),m,d:st.d,para:$('#para').value.trim()||'—',de:$('#de').value.trim()||'—',msj:$('#msj').value.trim(),tel:$('#tel').value.trim(),hora:new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})};
+    db.pedidos.unshift(p);save();renderLocal();
+    const txt=`Hola Café Orilla! Compré una gift card:\n• ${p.t} – ${money(p.m)}\n• Para: ${p.para} · De: ${p.de}\n• Mensaje: ${p.msj||'(sin mensaje)'}\n• Mi WhatsApp: ${p.tel}\nTe adjunto el comprobante de Mercado Pago.`;
+    openDlg(`<div class="mph">✓ Pago aprobado</div>
+    <p>Último paso: avisale al café. Se abre WhatsApp con este mensaje listo:</p>
+    <div class="msg">${txt.replace(/</g,'&lt;')}</div>
+    <div class="stack"><button class="btn dark" id="verLoc">Ver cómo le llega al café</button><button class="btn ghost" id="cerrar">Cerrar</button></div>
+    <p class="fine">En la muestra no se abre WhatsApp: en la real va directo al número del café.</p>`);
+    $('#cerrar').onclick=()=>dlg.close();
+    $('#verLoc').onclick=()=>{dlg.close();tab('loc')};
+  };
+};
+
+function vence(){const d=new Date();d.setMonth(d.getMonth()+6);return d.toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'numeric'})}
+function newCode(){let c;do{c='ORI-'+(1000+Math.floor(Math.random()*9000))}while(db.cards.some(x=>x.code===c));return c}
+let lastCard=null;
+function renderLocal(){
+  const P=$('#pedidos');
+  P.innerHTML=db.pedidos.length?'':'<div class="empty">No hay pedidos nuevos. Probá comprar una tarjeta en la vista del cliente.</div>';
+  db.pedidos.forEach(p=>{
+    const el=document.createElement('div');el.className='ped';
+    el.innerHTML=`<div class="r"><span>${p.t}</span><span>${money(p.m)}</span></div>
+    <div class="s">Para ${p.para}, de ${p.de} · WhatsApp ${p.tel} · ${p.hora}</div>
+    <div class="acts"><button style="background:#f2c14e">Ya vi el pago: generar tarjeta</button><button style="background:#eee">Descartar</button></div>`;
+    const [ok,no]=el.querySelectorAll('button');
+    ok.onclick=()=>{
+      const card={code:newCode(),t:p.t,m:p.m,para:p.para,de:p.de,vence:vence(),usada:false,d:p.d,msj:p.msj,tel:p.tel};
+      db.cards.unshift(card);db.pedidos=db.pedidos.filter(x=>x.id!==p.id);save();lastCard=card;
+      drawCard($('#cv2'),{d:card.d,title:card.t,m:card.m,para:card.para,de:card.de,msj:card.msj,code:card.code,vence:card.vence});
+      $('#genTxt').textContent=`Código ${card.code}, vence el ${card.vence}. Ya quedó anotada en la lista.`;
+      $('#genBox').hidden=false;renderLocal();$('#genBox').scrollIntoView({behavior:'smooth',block:'start'});
+    };
+    no.onclick=()=>{db.pedidos=db.pedidos.filter(x=>x.id!==p.id);save();renderLocal()};
+    P.appendChild(el);
+  });
+  const L=$('#lista');
+  L.innerHTML=`<table><thead><tr><th>Código</th><th>Tarjeta</th><th>Para</th><th>Estado</th></tr></thead><tbody>${db.cards.map(c=>`<tr><td><b>${c.code}</b></td><td>${c.t}<br><span style="color:#41506a">${money(c.m)} · vence ${c.vence}</span></td><td>${c.para}</td><td><span class="tag ${c.usada?'u':'a'}">${c.usada?'Usada':'Activa'}</span></td></tr>`).join('')}</tbody></table>`;
+}
+$('#bajar').onclick=()=>{if(!lastCard)return;const a=document.createElement('a');a.download='giftcard-'+lastCard.code+'.png';a.href=$('#cv2').toDataURL('image/png');a.click()};
+$('#mandar').onclick=()=>{if(!lastCard)return;const c=lastCard;
+  openDlg(`<div class="mph">Mensaje para el cliente</div><div class="msg">¡Hola! Ya está tu gift card de Café Orilla 🎁\n${c.t} – ${money(c.m)}\nCódigo: ${c.code}\nVence el ${c.vence}. Para usarla, mostrá el código en el café.\n¡Gracias!</div><p class="fine">Se manda junto con la imagen de la tarjeta al WhatsApp ${c.tel||'del cliente'}.</p><div class="stack"><button class="btn dark" id="cerrar2">Listo</button></div>`);
+  $('#cerrar2').onclick=()=>dlg.close();};
+$('#buscar').onclick=()=>{
+  const q=$('#cod').value.trim().toUpperCase(),r=$('#res'),c=db.cards.find(x=>x.code===q);
+  r.className='res on '+(c&&!c.usada?'ok':'no');
+  if(!c){r.textContent='No existe ese código. Revisá que esté bien escrito.';return}
+  if(c.usada){r.textContent=`${c.code} ya se usó. No se puede volver a canjear.`;return}
+  r.innerHTML=`<b>${c.code}</b> es válida: ${c.t} (${money(c.m)}) para ${c.para}. Vence el ${c.vence}.<br><button class="btn dark" style="margin-top:10px" id="usar">Marcar como usada</button>`;
+  $('#usar').onclick=()=>{c.usada=true;save();renderLocal();r.className='res on ok';r.textContent=`Listo: ${c.code} quedó marcada como usada.`};
+};
+$('#cod').addEventListener('keydown',e=>{if(e.key==='Enter')$('#buscar').click()});
+
+function tab(w){
+  const cli=w==='cli';
+  $('#t-cli').setAttribute('aria-selected',cli);$('#t-loc').setAttribute('aria-selected',!cli);
+  $('#v-cli').classList.toggle('on',cli);$('#v-loc').classList.toggle('on',!cli);
+  window.scrollTo({top:0});
+}
+$('#t-cli').onclick=()=>tab('cli');$('#t-loc').onclick=()=>tab('loc');
+document.fonts.ready.then(render);render();renderLocal();
+</script>
+</body>
+</html>
