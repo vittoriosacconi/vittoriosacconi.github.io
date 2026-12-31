@@ -2,7 +2,7 @@
 
 `dominio.py` arma la versión para el dominio propio a partir de la carpeta `gts/`, sin modificarla:
 rutas desde la raíz, vista previa al compartir, `sitemap.xml`, `robots.txt` y `404.html`.
-También oculta el ícono "Cuenta", porque ese ingreso todavía no envía ningún correo.
+Los estilos y ajustes del 31/12/2026 están en `gts/assets/gts-mejoras.css`.
 
 Configuración en Cloudflare Pages (conectado a este repositorio):
 

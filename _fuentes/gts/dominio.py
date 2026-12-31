@@ -5,6 +5,7 @@ Uso, desde la raíz del repositorio:  python3 _fuentes/gts/dominio.py dist
 No modifica gts/ (la versión de vittoriosacconi.github.io/gts/).
 """
 import html
+import json
 import re
 import shutil
 import sys
@@ -28,9 +29,18 @@ def cabecera(texto, ruta, imagen):
         f'<meta property="og:description" content="{desc}">\n'
         f'<meta property="og:url" content="{url}">\n'
         f'<meta property="og:image" content="{DOMINIO}{html.escape(imagen)}">\n'
-        # El ingreso con correo todavía no está conectado: no se muestra.
-        '<style>[data-panel="conta"]{display:none!important}</style>\n'
     )
+    precio = re.search(r'<p class="pp__price"[^>]*>\$ ([\d.]+)', texto)
+    if precio:
+        datos = {
+            "@context": "https://schema.org", "@type": "Product",
+            "name": html.unescape(re.search(r'<h1 class="pp__name"[^>]*>(.*?)</h1>', texto).group(1)),
+            "description": html.unescape(desc), "image": DOMINIO + imagen,
+            "brand": {"@type": "Brand", "name": "GTS"},
+            "offers": {"@type": "Offer", "url": url, "priceCurrency": "ARS",
+                       "price": precio.group(1).replace(".", "")},
+        }
+        extra += f'<script type="application/ld+json">{json.dumps(datos, ensure_ascii=False)}</script>\n'
     return texto.replace("</head>", extra + "</head>", 1)
 
 
@@ -55,7 +65,7 @@ def main():
         ruta = "/" if carpeta == "." else f"/{carpeta}/"
         texto = f.read_text("utf-8")
         if ruta == "/":
-            imagen = "/img/hero/h1.webp"
+            imagen = "/img/og.jpg"
         else:
             imagen = re.search(r'data-zoom="0".*?<img src="([^"?]+)', texto, re.S).group(1)
         f.write_text(cabecera(texto, ruta, imagen), "utf-8")
