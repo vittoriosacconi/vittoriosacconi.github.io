@@ -11,3 +11,10 @@ Configuración en Cloudflare Pages (conectado a este repositorio):
 - Build output directory: `dist`
 - Build watch paths: `gts/*` y `_fuentes/gts/*`
 - Dominios: `gtsbikes.com.ar` y `www.gtsbikes.com.ar`
+
+## Tienda WooCommerce
+
+1. `python3 _fuentes/gts/exportar_woocommerce.py productos.csv` arma el archivo para Productos > Importar.
+2. La dirección de la tienda va en `gts/assets/tienda.js`. Sin ella, el carrito arma el pedido por correo.
+
+El SKU de cada color en WooCommerce tiene que ser el código GTS (por ejemplo, 3351).
